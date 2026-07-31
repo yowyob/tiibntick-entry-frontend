@@ -3,10 +3,15 @@
 import { useTranslations } from 'next-intl'
 import clsx from 'clsx'
 import { Link } from '@/i18n/navigation'
-import { PLATFORM_LANDING_THEMES, type PlatformSlug } from '@/lib/platforms'
+import {
+  PLATFORM_LANDING_THEMES,
+  type PlatformSlug,
+} from '@/lib/platforms'
 import { PLATFORM_LANDING_ICONS, ArrowLeft, ArrowRight } from '@/lib/platformLandingIcons'
 import { useSiteConfig } from '@/components/providers/SiteConfigProvider'
 import { ButtonLink } from '@/components/ui/Button'
+import Reveal from '@/components/ui/Reveal'
+import PlatformIllustration from '@/components/home/PlatformIllustration'
 
 type InnovationItem = { category: string; title: string; description: string }
 type WorkflowStep = { title: string; description: string }
@@ -39,7 +44,6 @@ export default function PlatformLandingDetail({ slug }: { slug: PlatformSlug }) 
   const trustBadges = t.raw('trustBadges') as string[]
   const innovationItems = t.raw('innovation.items') as InnovationItem[]
   const workflowSteps = t.raw('workflow.steps') as WorkflowStep[]
-  const HeroCardIcon = icons.heroCard
   const SecondaryCtaIcon = icons.secondaryCta
 
   return (
@@ -108,29 +112,11 @@ export default function PlatformLandingDetail({ slug }: { slug: PlatformSlug }) 
             </div>
 
             <div className="relative">
-              <div className={clsx('glass-card p-6 sm:p-8 animate-float', theme.cardBorder)}>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-stone-500 text-sm">{t('heroCard.processing')}</span>
-                  <span className={clsx('font-bold text-sm', theme.text)}>{t('heroCard.progress')}</span>
+              <Reveal delay={40}>
+                <div className="aspect-[5/3.5] w-full overflow-hidden rounded-3xl shadow-lg shadow-stone-900/10 ring-1 ring-stone-200/70">
+                  <PlatformIllustration slug={slug} />
                 </div>
-
-                <div className="h-2 rounded-full bg-stone-100 mb-6 overflow-hidden">
-                  <div className={clsx('h-full w-3/4 rounded-full bg-gradient-to-r', theme.progress)} />
-                </div>
-
-                <div className="flex items-center gap-3 mb-4">
-                  <div className={clsx('w-10 h-10 rounded-xl border flex items-center justify-center', theme.bg, theme.border)}>
-                    <HeroCardIcon size={20} className={theme.text} />
-                  </div>
-                  <div>
-                    <p className="text-stone-900 font-semibold">{t('heroCard.title')}</p>
-                    <p className="text-stone-500 text-sm">{t('heroCard.subtitle')}</p>
-                  </div>
-                </div>
-
-                <p className="text-stone-500 text-sm leading-relaxed">{t('heroCard.description')}</p>
-              </div>
-
+              </Reveal>
               <div className={clsx('absolute -top-4 -right-4 w-24 h-24 rounded-full blur-2xl pointer-events-none', theme.blurOrb)} />
               <div className={clsx('absolute -bottom-6 -left-6 w-32 h-32 rounded-full blur-3xl pointer-events-none', theme.blurOrbSecondary)} />
             </div>
