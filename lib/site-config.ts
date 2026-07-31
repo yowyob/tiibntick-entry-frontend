@@ -68,10 +68,10 @@ export function getSiteConfig(): SiteConfig {
       coreDocs: env('NEXT_PUBLIC_CORE_DOCS_URL', 'https://docs.tiibntick.cm/core'),
       confidence: env('NEXT_PUBLIC_CONFIDENCE_URL', 'https://confidence.tiibntick.cm'),
       legal: {
-        mentions: env('NEXT_PUBLIC_LEGAL_MENTIONS_URL', 'https://tiibntick.cm/mentions-legales'),
-        terms: env('NEXT_PUBLIC_TERMS_URL', 'https://tiibntick.cm/cgu'),
-        privacy: env('NEXT_PUBLIC_PRIVACY_URL', 'https://tiibntick.cm/confidentialite'),
-        cookies: env('NEXT_PUBLIC_COOKIES_URL', 'https://tiibntick.cm/cookies'),
+        mentions: env('NEXT_PUBLIC_LEGAL_MENTIONS_URL', '/confidentialite'),
+        terms: env('NEXT_PUBLIC_TERMS_URL', '/cgu'),
+        privacy: env('NEXT_PUBLIC_PRIVACY_URL', '/confidentialite'),
+        cookies: env('NEXT_PUBLIC_COOKIES_URL', '/cookies'),
       },
       social: {
         facebook: env('NEXT_PUBLIC_FACEBOOK_URL', 'https://facebook.com/tiibntick'),

@@ -11,6 +11,9 @@
   "hero": {
     "seasonalBadge": "Christmas Logistics Africa",
     "seasonalOffer": "Holiday Special Offer",
+    "sceneLabel": "Live maquette · Agency",
+    "sceneAgency": "TiiBnTick Agency",
+    "sceneSoon": "Point & Go soon",
     "titleLine1": "Send. Receive.",
     "titleLine2": "Celebrate without limits.",
     "subtitle": "A unified logistics platform for Africa.",
@@ -123,19 +126,56 @@
     "proSpace": "PRO Space",
     "trackParcel": "Track a parcel",
     "legal": "Legal",
-    "legalMentions": "Legal Notice",
     "terms": "Terms of Use",
-    "privacy": "Privacy Policy",
-    "cookies": "Cookie Policy",
+    "privacy": "Privacy Notice",
+    "cookies": "Cookies & Ads Notice",
+    "cookiePreferences": "Cookie preferences",
     "followUs": "Follow us",
     "copyright": "© {year} TiiBnTick Cameroon. All rights reserved."
   },
   "cookieConsent": {
     "title": "We use cookies",
-    "description": "This site uses cookies to ensure proper operation and improve your browsing experience. You can accept or decline non-essential cookies. Learn more in our",
+    "description": "TiiBnTick uses cookies and similar technologies: some are required for the service to work; others (preferences, analytics, advertising) need your choice. Read our",
     "accept": "Accept all",
-    "reject": "Decline",
-    "policy": "cookie policy"
+    "reject": "Reject all",
+    "save": "Save my choices",
+    "customize": "Customize",
+    "hidePreferences": "Hide options",
+    "alwaysOn": "Always on",
+    "policy": "Cookies, Trackers and Advertising Notice",
+    "categories": {
+      "necessary": "Strictly necessary",
+      "necessaryHint": "Session, security, consent and requested features. Always active.",
+      "preferences": "Preferences",
+      "preferencesHint": "Language, display, favourites and functional personalisation.",
+      "analytics": "Audience measurement",
+      "analyticsHint": "Aggregated statistics, performance and service improvement.",
+      "advertising": "Advertising & marketing",
+      "advertisingHint": "Campaign measurement and sponsored content when used."
+    }
+  },
+  "legalPages": {
+    "backHome": "Back to home",
+    "toc": "Table of contents",
+    "meta": {
+      "version": "Version",
+      "effectiveDate": "Effective date",
+      "status": "Status",
+      "code": "Document code",
+      "publisher": "Publisher"
+    },
+    "cgu": {
+      "metaTitle": "Terms of Use — TiiBnTick",
+      "metaDescription": "Terms of use and services for the TiiBnTick ecosystem (Yowyob Inc. Ltd), published beta."
+    },
+    "cookies": {
+      "metaTitle": "Cookies, Trackers and Advertising Notice — TiiBnTick",
+      "metaDescription": "Cookies, SDKs, local storage, audience measurement and advertising on TiiBnTick platforms."
+    },
+    "privacy": {
+      "metaTitle": "Privacy Notice — TiiBnTick",
+      "metaDescription": "TiiBnTick privacy and personal data protection notice (Cameroon Law 2024/017)."
+    }
   },
   "commencer": {
     "metaTitle": "Create an account — TiiBnTick",

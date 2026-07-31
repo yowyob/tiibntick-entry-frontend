@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { Package, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { useSiteConfig } from '@/components/providers/SiteConfigProvider'
+import { openCookiePreferences } from '@/lib/cookie-consent'
 
 export default function Footer() {
   const t = useTranslations('footer')
@@ -58,24 +59,28 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5">
               <li>
-                <a href={urls.legal.mentions} className="text-stone-500 hover:text-brand-600 text-sm transition-colors">
-                  {t('legalMentions')}
-                </a>
-              </li>
-              <li>
-                <a href={urls.legal.terms} className="text-stone-500 hover:text-brand-600 text-sm transition-colors">
+                <Link href="/cgu" className="text-stone-500 hover:text-brand-600 text-sm transition-colors">
                   {t('terms')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href={urls.legal.privacy} className="text-stone-500 hover:text-brand-600 text-sm transition-colors">
+                <Link href="/confidentialite" className="text-stone-500 hover:text-brand-600 text-sm transition-colors">
                   {t('privacy')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href={urls.legal.cookies} className="text-stone-500 hover:text-brand-600 text-sm transition-colors">
+                <Link href="/cookies" className="text-stone-500 hover:text-brand-600 text-sm transition-colors">
                   {t('cookies')}
-                </a>
+                </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="text-stone-500 hover:text-brand-600 text-sm transition-colors text-left"
+                >
+                  {t('cookiePreferences')}
+                </button>
               </li>
             </ul>
           </div>

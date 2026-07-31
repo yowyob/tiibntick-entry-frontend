@@ -11,6 +11,9 @@
   "hero": {
     "seasonalBadge": "Noël Logistique Afrique",
     "seasonalOffer": "Offre Spéciale Fêtes",
+    "sceneLabel": "Maquette live · Agency",
+    "sceneAgency": "TiiBnTick Agency",
+    "sceneSoon": "Point & Go bientôt",
     "titleLine1": "Envoyez. Recevez.",
     "titleLine2": "Célébrez sans limite.",
     "subtitle": "Une plateforme logistique unifiée pour l'Afrique.",
@@ -123,19 +126,56 @@
     "proSpace": "Espace PRO",
     "trackParcel": "Suivre un colis",
     "legal": "Légal",
-    "legalMentions": "Mentions Légales",
-    "terms": "Conditions d'Utilisation",
-    "privacy": "Politique de Confidentialité",
-    "cookies": "Politique de Cookies",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Avis de confidentialité",
+    "cookies": "Avis cookies & publicités",
+    "cookiePreferences": "Préférences cookies",
     "followUs": "Suivez-nous",
     "copyright": "© {year} TiiBnTick Cameroun. Tous droits réservés."
   },
   "cookieConsent": {
     "title": "Nous utilisons des cookies",
-    "description": "Ce site utilise des cookies pour assurer son bon fonctionnement et améliorer votre expérience de navigation. Vous pouvez accepter ou refuser les cookies non essentiels. En savoir plus dans notre",
+    "description": "TiiBnTick utilise des cookies et technologies similaires : certains sont nécessaires au fonctionnement du service ; d'autres (préférences, mesure d'audience, publicité) nécessitent votre choix. Consultez notre",
     "accept": "Tout accepter",
-    "reject": "Refuser",
-    "policy": "politique de cookies"
+    "reject": "Tout refuser",
+    "save": "Enregistrer mes choix",
+    "customize": "Personnaliser",
+    "hidePreferences": "Masquer les options",
+    "alwaysOn": "Toujours actif",
+    "policy": "avis cookies, traceurs et publicités",
+    "categories": {
+      "necessary": "Strictement nécessaires",
+      "necessaryHint": "Session, sécurité, consentement et fonctions demandées. Toujours actifs.",
+      "preferences": "Préférences",
+      "preferencesHint": "Langue, affichage, favoris et personnalisation fonctionnelle.",
+      "analytics": "Mesure d'audience",
+      "analyticsHint": "Statistiques agrégées, performance et amélioration du service.",
+      "advertising": "Publicité & marketing",
+      "advertisingHint": "Mesure de campagnes et contenus sponsorisés lorsque utilisés."
+    }
+  },
+  "legalPages": {
+    "backHome": "Retour à l'accueil",
+    "toc": "Sommaire",
+    "meta": {
+      "version": "Version",
+      "effectiveDate": "Entrée en vigueur",
+      "status": "Statut",
+      "code": "Code document",
+      "publisher": "Éditeur"
+    },
+    "cgu": {
+      "metaTitle": "Conditions générales d'utilisation — TiiBnTick",
+      "metaDescription": "CGU et conditions de services de l'écosystème TiiBnTick (Yowyob Inc. Ltd), version bêta publiée."
+    },
+    "cookies": {
+      "metaTitle": "Avis cookies, traceurs et publicités — TiiBnTick",
+      "metaDescription": "Cookies, SDK, stockage local, mesure d'audience et publicités sur les plateformes TiiBnTick."
+    },
+    "privacy": {
+      "metaTitle": "Avis de confidentialité — TiiBnTick",
+      "metaDescription": "Avis de confidentialité et de protection des données personnelles de TiiBnTick (loi camerounaise 2024/017)."
+    }
   },
   "commencer": {
     "metaTitle": "Créer un compte — TiiBnTick",
