@@ -17,7 +17,7 @@ jobs:
       contents: write
     env:
       UPSTREAM: https://github.com/tiibntick-org/TiiBnTick-Entry-Frontend.git
-      UPSTREAM_BRANCH: master
+      UPSTREAM_BRANCH: main
     steps:
       - uses: actions/checkout@v4
         with:
