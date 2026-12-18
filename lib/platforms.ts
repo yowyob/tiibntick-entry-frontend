@@ -3,7 +3,6 @@ export type PlatformSlug =
   | 'go'
   | 'agency'
   | 'point'
-  | 'freelancer'
   | 'market'
 
 export const PLATFORM_SLUGS: PlatformSlug[] = [
@@ -11,7 +10,6 @@ export const PLATFORM_SLUGS: PlatformSlug[] = [
   'go',
   'agency',
   'point',
-  'freelancer',
   'market',
 ]
 
@@ -39,17 +37,17 @@ export const PLATFORM_ACCENTS: Record<PlatformSlug, PlatformAccent> = {
     border: 'border-sky-500/30',
     cardBorder: '!border-sky-500/40 hover:!border-sky-500/60',
     bg: 'bg-sky-500/10',
-    text: 'text-sky-600',
+    text: 'text-sky-600 dark:text-sky-400',
     glow: 'hover:shadow-[0_0_30px_-5px_rgba(14,165,233,0.2)]',
-    badge: 'bg-sky-500/15 text-sky-700',
+    badge: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
   },
   go: {
     border: 'border-emerald-500/30',
     cardBorder: '!border-emerald-500/40 hover:!border-emerald-500/60',
     bg: 'bg-emerald-500/10',
-    text: 'text-emerald-600',
+    text: 'text-emerald-600 dark:text-emerald-400',
     glow: 'hover:shadow-[0_0_30px_-5px_rgba(16,185,129,0.2)]',
-    badge: 'bg-emerald-500/15 text-emerald-700',
+    badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
   },
   agency: {
     border: 'border-brand-500/30',
@@ -63,25 +61,17 @@ export const PLATFORM_ACCENTS: Record<PlatformSlug, PlatformAccent> = {
     border: 'border-red-500/30',
     cardBorder: '!border-red-500/40 hover:!border-red-500/60',
     bg: 'bg-red-500/10',
-    text: 'text-red-600',
+    text: 'text-red-600 dark:text-red-400',
     glow: 'hover:shadow-[0_0_30px_-5px_rgba(239,68,68,0.2)]',
-    badge: 'bg-red-500/15 text-red-700',
-  },
-  freelancer: {
-    border: 'border-violet-500/30',
-    cardBorder: '!border-violet-500/40 hover:!border-violet-500/60',
-    bg: 'bg-violet-500/10',
-    text: 'text-violet-600',
-    glow: 'hover:shadow-[0_0_30px_-5px_rgba(139,92,246,0.2)]',
-    badge: 'bg-violet-500/15 text-violet-700',
+    badge: 'bg-red-500/15 text-red-700 dark:text-red-300',
   },
   market: {
     border: 'border-amber-500/30',
     cardBorder: '!border-amber-500/40 hover:!border-amber-500/60',
     bg: 'bg-amber-500/10',
-    text: 'text-amber-600',
+    text: 'text-amber-600 dark:text-amber-400',
     glow: 'hover:shadow-[0_0_30px_-5px_rgba(245,158,11,0.2)]',
-    badge: 'bg-amber-500/15 text-amber-700',
+    badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
   },
 }
 
@@ -95,7 +85,7 @@ export type AccountTypeId =
 
 export const ACCOUNT_TYPE_PLATFORM: Record<AccountTypeId, PlatformSlug> = {
   particulier: 'link',
-  freelance: 'freelancer',
+  freelance: 'go',
   pointRelais: 'point',
   agence: 'agency',
   commercant: 'go',
@@ -151,15 +141,6 @@ export const PLATFORM_LANDING_THEMES: Record<PlatformSlug, PlatformLandingTheme>
     backHover: 'hover:text-red-600',
     blurOrb: 'bg-red-500/10',
     blurOrbSecondary: 'bg-red-500/5',
-  },
-  freelancer: {
-    ...PLATFORM_ACCENTS.freelancer,
-    gradient: 'from-violet-500 to-violet-400',
-    cardShadow: 'hover:shadow-[0_0_30px_-5px_rgba(139,92,246,0.15)]',
-    progress: 'from-violet-500 to-violet-400',
-    backHover: 'hover:text-violet-600',
-    blurOrb: 'bg-violet-500/10',
-    blurOrbSecondary: 'bg-violet-500/5',
   },
   market: {
     ...PLATFORM_ACCENTS.market,

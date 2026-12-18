@@ -1,4 +1,10 @@
 {
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "system": "System",
+    "dark": "Dark"
+  },
   "meta": {
     "title": "TiiBnTick — Unified Logistics for Africa",
     "description": "A unified logistics platform for Africa. From the neighborhood to the village, we connect everyone."
@@ -48,12 +54,6 @@
       "category": "Relay Point Management",
       "tagline": "Instantly turn shops, stations or cybercafés into legitimate logistics actors. Manage inbound/outbound, validate parcels and track commissions.",
       "features": ["Quick Registration", "Queue Management", "Automatic Commissions", "Daily Reports"]
-    },
-    "freelancer": {
-      "name": "TiiBnTick Freelancer",
-      "category": "For Independent Couriers",
-      "tagline": "The dedicated app to professionalize benskinneurs and individual carriers. Build credibility with a pro profile, ride history and secure payments.",
-      "features": ["Pro Profile & Reputation", "Mission Management", "Route Optimization", "Structured Income"]
     },
     "market": {
       "name": "TiiBnTick Market",
@@ -219,7 +219,8 @@
     "login": "Sign in",
     "noAccount": "Don't have an account yet?",
     "createAccount": "Create an account",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "admin": { "name": "Administration Platform", "category": "Reserved for TiiBnTick administrators" }
   },
   "platformPage": {
     "featuresTitle": "Key features",
@@ -523,80 +524,6 @@
         "contact": "Contact"
       }
     },
-    "freelancer": {
-      "metaTitle": "TiiBnTick Freelancer — Independent Couriers",
-      "metaDescription": "The app to professionalize independent couriers.",
-      "heroTitle": "TiiBnTick Freelancer",
-      "heroSubtitle": "For Independent Couriers",
-      "heroDescription": "The dedicated app to professionalize benskinneurs and individual carriers. Build credibility with a pro profile, ride history and secure payments.",
-      "solutionBadge": "TiiBnTick Solution",
-      "heroTitleLine1": "Professionalize",
-      "heroTitleLine2": "your deliveries.",
-      "primaryCta": "Create My Pro Profile",
-      "secondaryCta": "View Missions",
-      "trustBadges": ["Certified Profile", "Local Missions", "Secure Payments"],
-      "heroCard": {
-        "processing": "Processing...",
-        "progress": "75%",
-        "title": "Pro Courier Space",
-        "subtitle": "Mobile",
-        "description": "Manage missions, optimize routes and track earnings from your smartphone."
-      },
-      "innovation": {
-        "sectionLabel": "Features",
-        "sectionTitle": "The independent courier's tool",
-        "items": [
-          {
-            "category": "Profile",
-            "title": "Pro Profile & Reputation",
-            "description": "Verified badge, client ratings and ride history to build trust."
-          },
-          {
-            "category": "Missions",
-            "title": "Mission Management",
-            "description": "Accept, track and complete deliveries in real time from the app."
-          },
-          {
-            "category": "Routes",
-            "title": "Route Optimization",
-            "description": "Route suggestions and batch deliveries to maximize earnings."
-          },
-          {
-            "category": "Revenue",
-            "title": "Structured Revenue",
-            "description": "Payment tracking, commissions and transparent financial history."
-          }
-        ]
-      },
-      "workflow": {
-        "sectionLabel": "Workflow",
-        "sectionTitle": "Your courier journey",
-        "steps": [
-          {
-            "title": "1. Registration",
-            "description": "Create your professional profile with documents and service area."
-          },
-          {
-            "title": "2. Mission",
-            "description": "Receive and accept deliveries from Go or partner agencies."
-          },
-          {
-            "title": "3. Delivery",
-            "description": "Collect, transport and deliver with real-time GPS tracking."
-          },
-          {
-            "title": "4. Payment",
-            "description": "Delivery validation and secure credit of your payment."
-          }
-        ]
-      },
-      "cta": {
-        "title": "Ready to transform your logistics?",
-        "description": "Join the platform and get immediate access to the tools.",
-        "getStarted": "Get started",
-        "contact": "Contact"
-      }
-    },
     "market": {
       "metaTitle": "TiiBnTick Market — Showcase & Search",
       "metaDescription": "Find and compare logistics services.",
@@ -674,5 +601,15 @@
   },
   "common": {
     "learnMore": "Learn more"
+  },
+  "system": {
+    "loading": "Loading the page…",
+    "slow": "This page is taking longer than expected. One moment…",
+    "errorTitle": "The page could not be displayed",
+    "errorText": "Something went wrong on our side. Retry; if it persists, come back in a few minutes.",
+    "retry": "Retry",
+    "notFoundTitle": "This page does not exist",
+    "notFoundText": "The address may be mistyped, or the page has moved.",
+    "home": "Back to home"
   }
 }

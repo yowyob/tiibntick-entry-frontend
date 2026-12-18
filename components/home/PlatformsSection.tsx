@@ -18,7 +18,7 @@ export default function PlatformsSection() {
   const icons = usePlatformIcons()
 
   return (
-    <section id="platforms" className="bg-[#F7F6F4]">
+    <section id="platforms" className="bg-canvas">
       <div className="container-main max-w-2xl mx-auto pt-20 sm:pt-24 lg:pt-28 pb-6 text-center">
         <p className="text-brand-600 font-semibold text-sm uppercase tracking-wider mb-3">
           {t('sectionLabel')}
@@ -63,7 +63,7 @@ function PlatformBand({
     <article
       className={clsx(
         'relative overflow-hidden border-t border-stone-200/80',
-        index % 2 === 0 ? 'bg-white' : 'bg-[#F7F6F4]',
+        index % 2 === 0 ? 'bg-surface' : 'bg-canvas',
       )}
     >
       <div className="container-main py-14 sm:py-16 lg:py-20">

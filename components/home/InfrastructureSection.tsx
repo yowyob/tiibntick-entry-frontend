@@ -11,7 +11,7 @@ export default function InfrastructureSection() {
   const icons = useInfrastructureIcons()
 
   return (
-    <section id="infrastructure" className="section-padding bg-[#F7F6F4] relative overflow-hidden">
+    <section id="infrastructure" className="section-padding bg-canvas relative overflow-hidden">
       <div className="absolute inset-0 bg-hero-gradient opacity-70" />
 
       <div className="container-main relative z-10">

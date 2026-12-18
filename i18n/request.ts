@@ -7,8 +7,9 @@ export default getRequestConfig(async ({ requestLocale }) => {
     locale = routing.defaultLocale
   }
 
-  return {
-    locale,
-    messages: (await import(`../messages/${locale}.json`)).default,
-  }
+  // Le site vitrine et la plateforme d'administration ont chacun leur fichier de messages.
+  const site = (await import(`../messages/${locale}.json`)).default
+  const admin = (await import(`../messages/admin.${locale}.json`)).default
+
+  return { locale, messages: { ...site, ...admin } }
 })

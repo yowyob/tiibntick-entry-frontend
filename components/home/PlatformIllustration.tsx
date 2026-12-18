@@ -9,7 +9,6 @@ const PALETTE: Record<PlatformSlug, C> = {
   go: { main: '#10b981', soft: '#d1fae5', deep: '#047857', glow: '#6ee7b7', ink: '#064e3b' },
   agency: { main: '#f97316', soft: '#ffedd5', deep: '#c2410c', glow: '#fdba74', ink: '#7c2d12' },
   point: { main: '#ef4444', soft: '#fee2e2', deep: '#b91c1c', glow: '#fca5a5', ink: '#7f1d1d' },
-  freelancer: { main: '#8b5cf6', soft: '#ede9fe', deep: '#6d28d9', glow: '#c4b5fd', ink: '#4c1d95' },
   market: { main: '#f59e0b', soft: '#fef3c7', deep: '#b45309', glow: '#fcd34d', ink: '#78350f' },
 }
 
@@ -266,18 +265,6 @@ function ScenePoint({ slug, c }: { slug: PlatformSlug; c: C }) {
   )
 }
 
-function SceneFreelancer({ slug, c }: { slug: PlatformSlug; c: C }) {
-  return (
-    <g>
-      <Sky slug={slug} c={c} />
-      <House x={28} y={140} scale={0.9} c={c} />
-      <Building x={118} y={100} w={58} h={130} c={c} windows={2} />
-      <MotoCourier x={200} y={130} scale={1.25} c={c} />
-      <BikeCourier x={40} y={188} scale={0.7} c={c} />
-    </g>
-  )
-}
-
 function SceneMarket({ slug, c }: { slug: PlatformSlug; c: C }) {
   return (
     <g>
@@ -374,7 +361,6 @@ const SCENES: Record<PlatformSlug, (p: { slug: PlatformSlug; c: C }) => React.JS
   go: SceneGo,
   agency: SceneAgency,
   point: ScenePoint,
-  freelancer: SceneFreelancer,
   market: SceneMarket,
 }
 
@@ -394,7 +380,7 @@ export default function PlatformIllustration({
       <svg
         viewBox="0 0 420 300"
         preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
+        className="illu-invert absolute inset-0 h-full w-full"
         role="img"
         aria-hidden
       >

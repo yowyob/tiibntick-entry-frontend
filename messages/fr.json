@@ -1,4 +1,10 @@
 {
+  "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "system": "Système",
+    "dark": "Sombre"
+  },
   "meta": {
     "title": "TiiBnTick — Logistique unifiée pour l'Afrique",
     "description": "Une plateforme logistique unifiée pour l'Afrique. Du quartier au village, nous connectons tout le monde."
@@ -48,12 +54,6 @@
       "category": "Gestion Points Relais",
       "tagline": "Convertissez instantanément boutiques, stations ou cybercafés en acteurs logistiques légitimes. Gérez les entrées/sorties, validez les colis et suivez vos commissions.",
       "features": ["Enregistrement Rapide", "Gestion files d'attente", "Commissions automatiques", "Rapports journaliers"]
-    },
-    "freelancer": {
-      "name": "TiiBnTick Freelancer",
-      "category": "Pour Livreurs Indépendants",
-      "tagline": "L'application dédiée pour professionnaliser les benskinneurs et transporteurs individuels. Gagnez en crédibilité avec un profil pro, un historique de course et des paiements sécurisés.",
-      "features": ["Profil Pro & Réputation", "Gestion des missions", "Optimisation trajets", "Revenus structurés"]
     },
     "market": {
       "name": "TiiBnTick Market",
@@ -219,7 +219,8 @@
     "login": "Se connecter",
     "noAccount": "Pas encore de compte ?",
     "createAccount": "Créer un compte",
-    "backHome": "Retour à l'accueil"
+    "backHome": "Retour à l'accueil",
+    "admin": { "name": "Plateforme d'Administration", "category": "Réservée aux administrateurs de TiiBnTick" }
   },
   "platformPage": {
     "featuresTitle": "Fonctionnalités clés",
@@ -523,80 +524,6 @@
         "contact": "Contact"
       }
     },
-    "freelancer": {
-      "metaTitle": "TiiBnTick Freelancer — Livreurs Indépendants",
-      "metaDescription": "L'application pour professionnaliser les livreurs indépendants.",
-      "heroTitle": "TiiBnTick Freelancer",
-      "heroSubtitle": "Pour Livreurs Indépendants",
-      "heroDescription": "L'application dédiée pour professionnaliser les benskinneurs et transporteurs individuels. Gagnez en crédibilité avec un profil pro, un historique de course et des paiements sécurisés.",
-      "solutionBadge": "Solution TiiBnTick",
-      "heroTitleLine1": "Professionnalisez",
-      "heroTitleLine2": "vos courses.",
-      "primaryCta": "Créer mon Profil Pro",
-      "secondaryCta": "Voir les Missions",
-      "trustBadges": ["Profil Certifié", "Missions Locales", "Paiements Sécurisés"],
-      "heroCard": {
-        "processing": "Traitement...",
-        "progress": "75%",
-        "title": "Espace Livreur Pro",
-        "subtitle": "Mobile",
-        "description": "Gérez vos missions, optimisez vos trajets et suivez vos revenus depuis votre smartphone."
-      },
-      "innovation": {
-        "sectionLabel": "Fonctionnalités",
-        "sectionTitle": "L'outil des livreurs indépendants",
-        "items": [
-          {
-            "category": "Profil",
-            "title": "Profil Pro & Réputation",
-            "description": "Badge vérifié, notes clients et historique de courses pour gagner la confiance."
-          },
-          {
-            "category": "Missions",
-            "title": "Gestion des Missions",
-            "description": "Acceptation, suivi et clôture des courses en temps réel depuis l'application."
-          },
-          {
-            "category": "Trajets",
-            "title": "Optimisation Trajets",
-            "description": "Suggestions d'itinéraires et regroupement de courses pour maximiser vos gains."
-          },
-          {
-            "category": "Revenus",
-            "title": "Revenus Structurés",
-            "description": "Suivi des paiements, commissions et historique financier transparent."
-          }
-        ]
-      },
-      "workflow": {
-        "sectionLabel": "Workflow",
-        "sectionTitle": "Votre parcours livreur",
-        "steps": [
-          {
-            "title": "1. Inscription",
-            "description": "Créez votre profil professionnel avec documents et zone d'intervention."
-          },
-          {
-            "title": "2. Mission",
-            "description": "Recevez et acceptez des courses depuis Go ou les agences partenaires."
-          },
-          {
-            "title": "3. Course",
-            "description": "Collectez, transportez et livrez avec suivi GPS en temps réel."
-          },
-          {
-            "title": "4. Paiement",
-            "description": "Validation de la livraison et crédit sécurisé de votre rémunération."
-          }
-        ]
-      },
-      "cta": {
-        "title": "Prêt à transformer votre logistique ?",
-        "description": "Rejoignez la plateforme et accédez immédiatement aux outils.",
-        "getStarted": "Commencer",
-        "contact": "Contact"
-      }
-    },
     "market": {
       "metaTitle": "TiiBnTick Market — Vitrine & Recherche",
       "metaDescription": "Trouvez et comparez les services logistiques.",
@@ -674,5 +601,15 @@
   },
   "common": {
     "learnMore": "En savoir plus"
+  },
+  "system": {
+    "loading": "Chargement de la page…",
+    "slow": "La page met plus de temps que prévu à arriver. Un instant…",
+    "errorTitle": "La page n’a pas pu s’afficher",
+    "errorText": "Un problème est survenu de notre côté. Réessayez ; si cela persiste, revenez dans quelques minutes.",
+    "retry": "Réessayer",
+    "notFoundTitle": "Cette page n’existe pas",
+    "notFoundText": "L’adresse est peut-être mal saisie, ou la page a été déplacée.",
+    "home": "Retour à l’accueil"
   }
 }

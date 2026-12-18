@@ -6,6 +6,7 @@ import { Menu, X, Package } from 'lucide-react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { ButtonLink } from '@/components/ui/Button'
 import LocaleSwitcher from './LocaleSwitcher'
+import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
   const t = useTranslations('nav')
@@ -15,7 +16,7 @@ export default function Navbar() {
   const isHome = pathname === '/'
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-stone-200/80 bg-white/90 backdrop-blur-xl">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-stone-200/80 bg-surface/90 backdrop-blur-xl">
       <div className="container-main">
         <div className="flex items-center justify-between h-16 lg:h-18">
           <Link href="/" className="flex items-center gap-2.5 group">
@@ -33,6 +34,7 @@ export default function Navbar() {
                 {t('discover')}
               </a>
             )}
+            <ThemeToggle />
             <LocaleSwitcher />
             <Link href="/login" className="btn-ghost">
               {t('login')}
@@ -61,6 +63,7 @@ export default function Navbar() {
               {t('login')}
             </Link>
             <div className="pt-2 flex items-center gap-2">
+              <ThemeToggle />
               <LocaleSwitcher />
               <ButtonLink href="/start" className="flex-1">
                 {t('getStarted')}

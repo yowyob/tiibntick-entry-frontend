@@ -19,7 +19,7 @@ export default function LocaleSwitcher() {
   }
 
   return (
-    <div className="flex items-center rounded-lg border border-stone-200 overflow-hidden text-xs font-semibold bg-white">
+    <div className="flex items-center rounded-lg border border-stone-200 overflow-hidden text-xs font-semibold bg-surface">
       {locales.map(({ code, label }) => (
         <button
           key={code}

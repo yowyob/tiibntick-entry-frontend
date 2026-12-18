@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react'
 import clsx from 'clsx'
 import { Link } from '@/i18n/navigation'
 import {
@@ -112,7 +112,7 @@ function LoginPlatformGrid({
               href={loginUrl}
               className={clsx(
                 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all',
-                'border border-stone-200 bg-white hover:bg-stone-50 text-stone-800 shadow-sm',
+                'border border-stone-200 bg-surface hover:bg-stone-50 text-stone-800 shadow-sm',
               )}
             >
               {t('login')}
@@ -121,6 +121,20 @@ function LoginPlatformGrid({
           </article>
         )
       })}
+      <article className="relative flex flex-col overflow-hidden rounded-2xl border border-[#2b2825] bg-[#1c1917] p-6 shadow-sm">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/5">
+          <ShieldCheck size={22} className="text-white" />
+        </div>
+        <h3 className="mb-1 text-lg font-bold text-white">{t('admin.name')}</h3>
+        <p className="mb-5 flex-1 text-sm text-[#a8a29e]">{t('admin.category')}</p>
+        <Link
+          href="/admin/login"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#1c1917] transition-all hover:bg-stone-100 dark:hover:bg-white/90"
+        >
+          {t('login')}
+          <ArrowRight size={14} />
+        </Link>
+      </article>
     </div>
   )
 }

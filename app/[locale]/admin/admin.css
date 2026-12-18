@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/*
+ * Plateforme d'administration — thème « papier » : fond chaud, encre presque noire, filets fins,
+ * une seule couleur d'accent (l'orange TiiBnTick) réservée aux états actifs et au focus.
+ * Tout est limité à .adm : rien ne déborde sur le site vitrine.
+ */
+.adm {
+  --adm-paper: 246 245 241;
+  --adm-panel: 255 255 255;
+  --adm-sunken: 240 238 232;
+  --adm-ink: 20 19 15;
+  --adm-mute: 95 92 82;
+  --adm-faint: 143 139 126;
+  --adm-line: 228 225 216;
+  --adm-hair: 236 233 225;
+  --adm-accent: 234 88 12;
+  --adm-accent-soft: 255 241 230;
+  --adm-ok: 31 122 77;
+  --adm-warn: 168 100 0;
+  --adm-bad: 180 35 24;
+  --adm-info: 43 95 168;
+  --adm-scrim: 20 19 15;
+  color-scheme: light;
+
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: rgb(var(--adm-ink));
+  background: rgb(var(--adm-paper));
+  font-size: 14px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+.dark .adm {
+  /* Papier de nuit : noir chaud (jamais pur), encre crème, filets très discrets. L'accent garde sa teinte : il tient sur fond sombre. */
+  --adm-paper: 17 16 14;
+  --adm-panel: 25 24 21;
+  --adm-sunken: 34 32 28;
+  --adm-ink: 240 238 231;
+  --adm-mute: 170 166 154;
+  --adm-faint: 124 120 108;
+  --adm-line: 52 49 43;
+  --adm-hair: 40 38 33;
+  --adm-accent: 234 88 12;
+  --adm-accent-soft: 56 32 18;
+  --adm-ok: 82 196 134;
+  --adm-warn: 228 168 58;
+  --adm-bad: 242 118 106;
+  --adm-info: 118 166 238;
+  --adm-scrim: 0 0 0;
+  color-scheme: dark;
+}
+
+.adm ::selection {
+  background: rgb(var(--adm-accent) / 0.18);
+}
+
+.adm :focus-visible {
+  outline: 2px solid rgb(var(--adm-accent) / 0.6);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.adm input[type='datetime-local'],
+.adm input[type='date'] {
+  font-family: inherit;
+}
+
+.adm ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.adm ::-webkit-scrollbar-thumb {
+  background: rgb(var(--adm-line));
+  border-radius: 999px;
+  border: 3px solid rgb(var(--adm-paper));
+}
+.adm ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Entrée en douceur : chaque bloc monte de quelques pixels, l'un après l'autre (--i). */
+@keyframes adm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes adm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes adm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes adm-slide {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes adm-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.adm .adm-rise {
+  animation: adm-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.adm .adm-fade {
+  animation: adm-fade 0.25s ease both;
+}
+.adm .adm-pop {
+  animation: adm-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.adm .adm-slide {
+  animation: adm-slide 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.adm .adm-skeleton {
+  background: linear-gradient(90deg, rgb(var(--adm-hair)) 25%, rgb(var(--adm-sunken)) 50%, rgb(var(--adm-hair)) 75%);
+  background-size: 200% 100%;
+  animation: adm-shimmer 1.6s linear infinite;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm .adm-rise,
+  .adm .adm-fade,
+  .adm .adm-pop,
+  .adm .adm-slide,
+  .adm .adm-skeleton {
+    animation: none;
+  }
+}
+
+/* Chiffres tabulaires pour les colonnes de montants et de compteurs. */
+.adm .tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Attente longue : un colis parcourt une route en pointillés. */
+@keyframes adm-travel {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 26px);
+  }
+}
+.adm .adm-route {
+  position: relative;
+  height: 26px;
+}
+.adm .adm-route::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 12px;
+  border-top: 2px dashed rgb(var(--adm-line));
+}
+.adm .adm-route-parcel {
+  position: absolute;
+  top: 0;
+  display: flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgb(var(--adm-accent));
+  color: #fff;
+  animation: adm-travel 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm .adm-route-parcel {
+    animation: none;
+    left: calc(50% - 13px);
+  }
+}

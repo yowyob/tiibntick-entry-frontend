@@ -232,7 +232,7 @@ export default function CtaSection() {
       <div className="absolute inset-0 bg-gradient-to-t from-brand-700/30 via-transparent to-brand-500/10" />
 
       <div className="container-main relative z-10">
-        <div className="max-w-2xl mx-auto text-center rounded-2xl border border-white/50 bg-white/95 p-10 sm:p-14 shadow-glow backdrop-blur-sm">
+        <div className="max-w-2xl mx-auto text-center rounded-2xl border border-surface/50 bg-surface/95 p-10 sm:p-14 shadow-glow backdrop-blur-sm">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-4">
             {t('title')}
           </h2>

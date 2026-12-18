@@ -24,7 +24,6 @@ export function usePlatformIcons() {
     go: Zap,
     agency: Building2,
     point: MapPin,
-    freelancer: Bike,
     market: Store,
   }
   return icons

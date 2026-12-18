@@ -1,0 +1,2941 @@
+{
+  "admin": {
+    "meta": {
+      "title": "Administration — TiiBnTick",
+      "description": "TiiBnTick platform administration console."
+    },
+    "role": "Platform administrator",
+    "logout": "Sign out",
+    "config": {
+      "title": "Configuration required",
+      "text": "The administration platform is not yet connected to the TiiBnTick Core: some server environment variables are missing.",
+      "hint": "Set TNT_CORE_URL, TNT_ADMIN_CLIENT_ID, TNT_ADMIN_API_KEY and ADMIN_SESSION_SECRET, then restart the application."
+    },
+    "shell": {
+      "tag": "Administration",
+      "role": "Platform administrator",
+      "logout": "Sign out",
+      "backToSite": "Back to the site",
+      "breadcrumbRoot": "Administration"
+    },
+    "nav": {
+      "overview": "Overview",
+      "audit": "Audit log",
+      "deliveries": "Deliveries",
+      "announcements": "Announcements",
+      "couriers": "Couriers",
+      "customers": "Customers",
+      "relayPoints": "Relay points",
+      "agencies": "Agencies",
+      "money": "Money",
+      "billingTemplates": "Billing templates",
+      "moderation": "Moderation",
+      "administrators": "Administrators",
+      "platformClients": "Platform clients",
+      "access": "Roles and access",
+      "settings": "Settings",
+      "notifications": "Notifications",
+      "messages": "Texts and translations",
+      "operations": "Operations",
+      "groups": {
+        "overview": "Overview",
+        "operations": "Activity",
+        "finance": "Finance",
+        "moderation": "Moderation",
+        "platform": "Platform",
+        "agency": "Agency",
+        "relay": "Relay points",
+        "market": "Market"
+      },
+      "compliance": "Compliance",
+      "disputes": "Disputes and incidents",
+      "marketplace": "Listings and reviews",
+      "agencyMissions": "Missions and requests",
+      "agencyNetwork": "Branches and hubs",
+      "agencyWorkforce": "Teams",
+      "agencyFleet": "Fleet",
+      "agencyFinance": "Commissions and billing",
+      "agencyOversight": "Oversight",
+      "relayHubs": "Core hubs",
+      "marketOrders": "Orders",
+      "marketCampaigns": "Campaigns",
+      "marketContracts": "Contracts and quotes",
+      "marketStats": "Indicators",
+      "parcels": "Parcels",
+      "chat": "Chat"
+    },
+    "common": {
+      "all": "All",
+      "cancel": "Cancel",
+      "close": "Close",
+      "copy": "Copy",
+      "copied": "Copied",
+      "details": "Details",
+      "done": "Done",
+      "open": "Open",
+      "refresh": "Refresh",
+      "retry": "Try again",
+      "seeAll": "See all",
+      "yes": "Yes",
+      "no": "No",
+      "next": "Next",
+      "previous": "Previous",
+      "page": "Page {page}",
+      "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
+      "showRaw": "Show raw data",
+      "hideRaw": "Hide raw data",
+      "loadFailed": "Could not load the data",
+      "emptyTitle": "Nothing to show",
+      "emptyText": "No item matches these criteria.",
+      "fieldsRequired": "Fill in all required fields.",
+      "reasonRequired": "Reason (required)",
+      "reasonOptional": "Reason (optional)",
+      "reasonHint": "This reason is kept in the audit log, together with your identifier and the time of the action.",
+      "partialLoad": "Partially loaded",
+      "partialLoadText": "Some data could not be loaded. The rest of the page is accurate.",
+      "invalidUuid": "Invalid identifier (UUID expected).",
+      "invalidNumber": "Enter a number.",
+      "save": "Save",
+      "sending": "Sending your request…",
+      "refused": "The request did not go through",
+      "matching": "{shown} of {total}"
+    },
+    "fields": {
+      "yes": "Yes",
+      "no": "No",
+      "id": "Identifier",
+      "status": "Status",
+      "createdAt": "Created on",
+      "updatedAt": "Updated on",
+      "created_at": "Created on",
+      "updated_at": "Updated on",
+      "name": "Name",
+      "title": "Title",
+      "tracking_code": "Tracking code",
+      "commercialName": "Trade name",
+      "availabilityStatus": "Availability",
+      "totalDeliveries": "Deliveries",
+      "totalOrders": "Orders",
+      "loyaltyStatus": "Loyalty",
+      "parcelCapacity": "Capacity (parcels)",
+      "parcelsHeld": "Parcels held",
+      "totalDeposits": "Deposits",
+      "agreed_amount": "Agreed amount",
+      "agreed_currency": "Currency",
+      "delivery_person_id": "Courier",
+      "pickup_city": "Pickup city",
+      "delivery_city": "Delivery city",
+      "reason": "Reason",
+      "description": "Description"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "SUSPENDED": "Suspended",
+      "REJECTED": "Rejected",
+      "REVOKED": "Revoked",
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "DECOMMISSIONED": "Decommissioned",
+      "ROTATING": "Rotating",
+      "EXPIRED": "Expired",
+      "CREATED": "Created",
+      "ASSIGNED": "Assigned",
+      "PICKED_UP": "Picked up",
+      "IN_TRANSIT": "In transit",
+      "AT_RELAY_HUB": "At relay point",
+      "OUT_FOR_DELIVERY": "Out for delivery",
+      "DELIVERY_ATTEMPT_FAILED": "Attempt failed",
+      "DELIVERED": "Delivered",
+      "FAILED": "Failed",
+      "CANCELLED": "Cancelled",
+      "INCIDENT_REPORTED": "Incident reported",
+      "PAUSED_BY_INCIDENT": "Paused (incident)",
+      "INCIDENT_HANDOVER": "Resumed after incident",
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published",
+      "IN_NEGOTIATION": "In negotiation",
+      "COMPLETED": "Completed",
+      "OPEN": "Open",
+      "REPAID": "Repaid",
+      "HELD": "Held",
+      "FROZEN": "Frozen",
+      "RELEASED": "Released",
+      "REFUNDED": "Refunded",
+      "POSTED": "Posted",
+      "VALIDATED": "Validated",
+      "SKIPPED": "Skipped",
+      "SUCCESS": "Succeeded",
+      "INVALID_KEY": "Invalid key",
+      "UNKNOWN_CLIENT": "Unknown client",
+      "FORBIDDEN_SCOPE": "Scope refused",
+      "AVAILABLE": "Available",
+      "BUSY": "Busy",
+      "OFFLINE": "Offline",
+      "PROVISIONED": "Provisioned",
+      "UNDER_REVIEW": "Under review",
+      "MEDIATION": "In mediation",
+      "ESCALATED": "Escalated",
+      "PENDING_COMPENSATION": "Compensation due",
+      "RESOLVED": "Resolved",
+      "CLOSED": "Closed",
+      "PENDING_AGENCY_ASSIGNMENT": "No agency",
+      "AGENCY_HANDLING": "Being handled",
+      "AWAITING_HANDOVER": "Awaiting handover",
+      "AUTO_RESOLUTION_FAILED": "Auto-resolution failed",
+      "REPORTED": "Reported",
+      "TRIAGED": "Triaged",
+      "PENDING_CONFIRMATION": "To confirm",
+      "ACKNOWLEDGED": "Acknowledged",
+      "PENDING_REVIEW": "To review",
+      "VERIFIED": "Verified",
+      "FLAGGED": "Flagged",
+      "DELIVERY_FAILED": "Hand-over failed",
+      "UNDER_DISPUTE": "Under dispute",
+      "RETURNED": "Returned",
+      "RETURN_REQUESTED": "Return requested",
+      "RETURN_IN_TRANSIT": "Return in transit",
+      "LOST": "Lost",
+      "DAMAGED": "Damaged",
+      "OUTBOUND": "Outbound",
+      "RETURN": "Return",
+      "REDELIVERY": "Redelivery",
+      "SENDER": "Sender",
+      "COURIER": "Courier",
+      "RELAY": "Relay point",
+      "RECIPIENT": "Recipient",
+      "NONE": "Nobody",
+      "NOT_HANDLED": "Not handled",
+      "CAPTURED": "Captured"
+    },
+    "login": {
+      "metaTitle": "Sign in — TiiBnTick Administration",
+      "tag": "Administration",
+      "back": "Back to platform choice",
+      "eyebrow": "Restricted access",
+      "title": "Sign in to administration",
+      "subtitle": "Use your TiiBnTick account. Only platform administrators can enter.",
+      "email": "Email address or username",
+      "password": "Password",
+      "signIn": "Sign in",
+      "mfaTitle": "Two-step verification",
+      "mfaText": "Enter the 6-digit code sent by {channel}.",
+      "channelEmail": "email",
+      "code": "Verification code",
+      "devCode": "Test code: {code}",
+      "verify": "Verify",
+      "contextTitle": "Choose your space",
+      "contextText": "Your account belongs to several spaces. Select the administration one.",
+      "changeAccount": "Use another account",
+      "restricted": "Every administration action is recorded in an immutable log.",
+      "panelTitle": "Run TiiBnTick with rigor.",
+      "points": {
+        "journal": {
+          "title": "Immutable log",
+          "text": "Who did what, on which object, and when: nothing is erased."
+        },
+        "reason": {
+          "title": "Mandatory reason",
+          "text": "Every sensitive decision requires a written, preserved justification."
+        },
+        "access": {
+          "title": "Controlled access",
+          "text": "Reserved for platform administrators, with two-step verification."
+        }
+      },
+      "errors": {
+        "generic": "Something went wrong. Please try again in a moment.",
+        "network": "The server is unreachable. Check your connection.",
+        "NOT_PLATFORM_ADMIN": "This account is not a platform administrator.",
+        "CORE_UNAVAILABLE": "The TiiBnTick Core is temporarily unavailable. Try again later.",
+        "CORE_UNREACHABLE": "The TiiBnTick Core is unreachable.",
+        "ADMIN_NOT_CONFIGURED": "Administration is not configured on this server.",
+        "MISSING_CREDENTIALS": "Enter your username and password.",
+        "MISSING_CODE": "Enter the verification code.",
+        "MISSING_CONTEXT": "Select a space to continue.",
+        "NO_CONTEXT": "No space is available for this account.",
+        "LOGIN_FAILED": "Incorrect username or password.",
+        "MFA_FAILED": "Incorrect or expired code.",
+        "SESSION_EXPIRED": "Your session has expired. Sign in again.",
+        "NO_SESSION": "Your session has expired. Sign in again.",
+        "CROSS_SITE": "Request refused for security reasons.",
+        "BAD_AUTH_RESPONSE": "Unexpected response from the Core.",
+        "login_expired": "Signing in took too long. Please start again.",
+        "invalid_state": "The sign-in response is not valid. Please start again.",
+        "invalid_grant": "The sign-in code has expired or was already used. Please start again.",
+        "invalid_client": "Yowyob One ID does not recognise this site. Please tell the technical team.",
+        "access_denied": "Yowyob One ID refused the sign-in.",
+        "token_error": "Sign-in could not be completed. Please start again.",
+        "sso_failed": "Sign-in could not be completed. Please start again.",
+        "sso_unavailable": "Yowyob sign-in is not configured on this server.",
+        "SSO_REQUIRED": "Sign-in goes through Yowyob One ID."
+      },
+      "idleOut": "You were signed out after a long period of inactivity. Sign in again to continue.",
+      "sso": {
+        "subtitle": "Sign in with your Yowyob account. Only platform administrators can get in.",
+        "button": "Sign in with Yowyob",
+        "redirecting": "Opening Yowyob One ID…",
+        "otherAccount": "Use another account",
+        "spaceHint": "Your password and verification code are entered on Yowyob One ID, never here. If you are asked to pick a space, choose the TiiBnTick administration space."
+      }
+    },
+    "overview": {
+      "title": "Overview",
+      "description": "The state of the platform at a glance, and what is waiting for a decision.",
+      "stats": {
+        "deliveries": "Deliveries",
+        "deliveriesHint": "Since launch",
+        "announcements": "Announcements",
+        "announcementsHint": "Published on the marketplace",
+        "couriers": "Couriers",
+        "couriersHint": "Registered profiles",
+        "relays": "Relay points",
+        "relaysHint": "Registered profiles",
+        "pending": "{count, plural, one {# pending} other {# pending}}"
+      },
+      "queue": {
+        "title": "To review",
+        "description": "Requests waiting for a decision.",
+        "couriers": "Couriers to validate",
+        "couriersHint": "Profiles awaiting approval",
+        "relays": "Relay points to validate",
+        "relaysHint": "Opening requests awaiting approval",
+        "wallet": "Platform wallet",
+        "walletHint": "Not configured: to be set on the server",
+        "emptyTitle": "All caught up",
+        "emptyText": "No request is waiting for your decision."
+      },
+      "deliveriesByStatus": "Deliveries by status",
+      "announcementsByStatus": "Announcements by status",
+      "directory": {
+        "title": "Directory",
+        "description": "Profiles by status.",
+        "couriers": "Couriers",
+        "customers": "Customers"
+      },
+      "wallet": {
+        "title": "Platform wallet",
+        "unavailable": "The balance is not available right now.",
+        "balance": "Balance",
+        "missingTitle": "Wallet not configured",
+        "missingText": "Set the platform wallet identifier on the Core to display the balance."
+      },
+      "activity": {
+        "title": "Recent activity",
+        "empty": "No administration action recorded yet."
+      }
+    },
+    "deliveries": {
+      "eyebrow": "Activity",
+      "title": "Deliveries",
+      "description": "Follow every delivery on the platform and cancel those that need to be.",
+      "detail": "Delivery",
+      "filters": {
+        "status": "Status",
+        "trackingCode": "Tracking code"
+      },
+      "cols": {
+        "code": "Code",
+        "status": "Status",
+        "route": "Route",
+        "courier": "Courier",
+        "amount": "Amount",
+        "created": "Created on"
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "cancelTitle": "Cancel this delivery?",
+        "cancelText": "The delivery is cancelled for all parties. This decision is logged.",
+        "cancelConfirm": "Cancel the delivery",
+        "cancelDone": "Delivery cancelled."
+      }
+    },
+    "announcements": {
+      "eyebrow": "Activity",
+      "title": "Announcements",
+      "description": "Announcements published on the marketplace and how they are progressing.",
+      "detail": "Announcement",
+      "filters": {
+        "status": "Status"
+      },
+      "cols": {
+        "title": "Title",
+        "status": "Status",
+        "urgency": "Urgency",
+        "route": "Route",
+        "amount": "Offered amount",
+        "created": "Created on",
+        "client": "Customer"
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "cancelTitle": "Cancel this announcement?",
+        "cancelText": "The announcement will no longer be visible and ongoing negotiations will be closed.",
+        "cancelConfirm": "Cancel the announcement",
+        "cancelDone": "Announcement cancelled."
+      }
+    },
+    "couriers": {
+      "eyebrow": "Activity",
+      "title": "Couriers",
+      "description": "Validate, suspend or revoke courier profiles.",
+      "autoApprove": "Couriers who meet the automatic criteria are approved without intervention. This list shows those that remain to be reviewed.",
+      "detail": "Courier",
+      "filters": {
+        "status": "Status"
+      },
+      "cols": {
+        "name": "Name",
+        "status": "Status",
+        "availability": "Availability",
+        "rating": "Rating",
+        "deliveries": "Deliveries",
+        "created": "Joined on"
+      },
+      "actions": {
+        "approve": "Approve",
+        "approveTitle": "Approve this courier?",
+        "approveText": "The courier will be able to accept missions immediately.",
+        "approveDone": "Courier approved.",
+        "reject": "Reject",
+        "rejectTitle": "Reject this profile?",
+        "rejectText": "The courier will be told about the rejection and its reason.",
+        "rejectDone": "Profile rejected.",
+        "suspend": "Suspend",
+        "suspendTitle": "Suspend this courier?",
+        "suspendText": "They will not receive missions while suspended.",
+        "suspendDone": "Courier suspended.",
+        "reactivate": "Reactivate",
+        "reactivateTitle": "Reactivate this courier?",
+        "reactivateText": "The profile goes back to approved.",
+        "reactivateDone": "Courier reactivated.",
+        "price": "Set rate",
+        "priceTitle": "Set the courier's rate",
+        "priceText": "This rate replaces the one the courier had entered.",
+        "priceField": "Rate",
+        "priceConfirm": "Save",
+        "priceDone": "Rate saved.",
+        "revoke": "Revoke",
+        "revokeTitle": "Revoke this courier?",
+        "revokeText": "Revocation permanently removes access to the courier role.",
+        "revokeDone": "Courier revoked.",
+        "delete": "Delete",
+        "deleteTitle": "Delete this profile?",
+        "deleteText": "The profile will be deleted. A reason is required and kept in the log.",
+        "deleteDone": "Profile deleted."
+      },
+      "queue": {
+        "tab": "To validate",
+        "all": "All couriers",
+        "emptyTitle": "No pending sign-ups",
+        "emptyText": "Each courier request appears here as soon as it is filed, oldest first.",
+        "lookup": "Courier identifier"
+      }
+    },
+    "customers": {
+      "eyebrow": "Activity",
+      "title": "Customers",
+      "description": "Manage customers' access to the platform.",
+      "detail": "Customer",
+      "filters": {
+        "status": "Status"
+      },
+      "cols": {
+        "id": "Identifier",
+        "status": "Status",
+        "loyalty": "Loyalty",
+        "orders": "Orders",
+        "created": "Joined on"
+      },
+      "actions": {
+        "suspend": "Suspend",
+        "suspendTitle": "Suspend this customer?",
+        "suspendText": "The customer will no longer be able to place orders.",
+        "suspendDone": "Customer suspended.",
+        "activate": "Reactivate",
+        "activateTitle": "Reactivate this customer?",
+        "activateText": "The customer regains access to the platform.",
+        "activateDone": "Customer reactivated.",
+        "revoke": "Revoke",
+        "revokeTitle": "Revoke this customer?",
+        "revokeText": "The customer permanently loses access to their profile.",
+        "revokeDone": "Customer revoked.",
+        "delete": "Delete",
+        "deleteTitle": "Delete this customer profile?",
+        "deleteText": "The profile will be deleted. This action is logged with your reason.",
+        "deleteDone": "Profile deleted."
+      }
+    },
+    "relayPoints": {
+      "eyebrow": "Relay points",
+      "title": "Relay points",
+      "description": "Validate opening requests and follow relay point occupancy.",
+      "autoApprove": "Compliant relay points are approved automatically. Only requests that need review appear as pending.",
+      "detail": "Relay point",
+      "filters": {
+        "status": "Status"
+      },
+      "cols": {
+        "name": "Name",
+        "status": "Status",
+        "occupancy": "Occupancy",
+        "deposits": "Deposits",
+        "created": "Created on"
+      },
+      "actions": {
+        "approve": "Approve",
+        "approveTitle": "Approve this relay point?",
+        "approveText": "The relay point will be able to receive parcels.",
+        "approveDone": "Relay point approved.",
+        "reject": "Reject",
+        "rejectTitle": "Reject this request?",
+        "rejectText": "The manager will be told about the rejection and its reason.",
+        "rejectDone": "Request rejected.",
+        "suspend": "Suspend",
+        "suspendTitle": "Suspend this relay point?",
+        "suspendText": "It will no longer receive new parcels.",
+        "suspendDone": "Relay point suspended.",
+        "activate": "Reactivate",
+        "activateTitle": "Reactivate this relay point?",
+        "activateText": "The relay point is operational again.",
+        "activateDone": "Relay point reactivated.",
+        "revoke": "Revoke",
+        "revokeTitle": "Revoke this relay point?",
+        "revokeText": "Revocation is final and requires a reason.",
+        "revokeDone": "Relay point revoked."
+      },
+      "tabs": {
+        "list": "Relay points",
+        "core": "Core hubs and places",
+        "tools": "Pricing and subscriptions"
+      },
+      "core": {
+        "tenantId": "Space (tenant)",
+        "hubId": "Hub identifier",
+        "poiId": "Place identifier",
+        "revoke": {
+          "title": "Revoke a core relay hub",
+          "text": "Permanent revocation of a hub, reason required. It removes the linked relay point.",
+          "confirm": "Revoke",
+          "done": "Hub revoked."
+        },
+        "poi": {
+          "title": "Verify a place",
+          "text": "Marks a geographic point of interest as verified.",
+          "confirm": "Verify",
+          "done": "Place verified."
+        }
+      },
+      "queue": {
+        "tab": "To validate",
+        "all": "All relay points",
+        "emptyTitle": "No relay point waiting",
+        "emptyText": "New relay points to validate appear here, oldest first.",
+        "lookup": "Relay point identifier",
+        "owner": "Owner",
+        "contact": "Contact"
+      },
+      "tools": {
+        "note": "Pick a relay point to see and decide its storage pricing, its service subscription and its profile.",
+        "relay": "Relay point",
+        "open": "Open",
+        "pricing": {
+          "title": "Storage pricing",
+          "description": "What the relay charges to keep a parcel.",
+          "edit": "Edit",
+          "none": "No pricing set.",
+          "editTitle": "Edit the storage pricing",
+          "done": "Pricing saved",
+          "fields": {
+            "baseFee": "Base fee",
+            "pricePerKg": "Per kg",
+            "pricePerCbm": "Per m³",
+            "pricePerDay": "Per day",
+            "gracePeriodDays": "Grace days",
+            "penaltyPerDay": "Penalty per day",
+            "fragileSurcharge": "Fragile surcharge",
+            "perishableSurcharge": "Perishable surcharge",
+            "currency": "Currency"
+          }
+        },
+        "subscription": {
+          "title": "Service subscription",
+          "description": "The relay's plan and deposit quota.",
+          "noCore": "This relay has no core identifier yet: no subscription possible.",
+          "subscribe": "Subscribe / renew",
+          "cancel": "Cancel",
+          "none": "No subscription.",
+          "subscribeTitle": "Subscribe the relay",
+          "subscribeText": "Staff only: choose the plan and the payment method.",
+          "subscribeDone": "Subscription saved",
+          "plan": "Plan",
+          "payment": "Payment",
+          "cancelTitle": "Cancel the subscription",
+          "cancelText": "The relay loses its subscription.",
+          "cancelDone": "Subscription cancelled"
+        },
+        "profile": {
+          "title": "Relay profile",
+          "description": "The profile as the Core keeps it.",
+          "sync": "Sync contact",
+          "delete": "Delete profile",
+          "syncTitle": "Sync the owner contact",
+          "syncText": "Copies the owner's phone, email and name into the profile.",
+          "syncDone": "Contact synced",
+          "deleteTitle": "Delete the relay profile",
+          "deleteText": "The profile is deleted. This cannot be undone from the console.",
+          "deleteDone": "Profile deleted"
+        },
+        "emptyTitle": "No relay point open",
+        "emptyText": "Pick a relay point above to see its pricing and subscription."
+      }
+    },
+    "agencies": {
+      "eyebrow": "Agency",
+      "title": "Agencies",
+      "description": "Agency registration requests, from submission to opening.",
+      "note": "Approval creates the agency's organisation and prepares its owner's identity. A rejection is notified with your reason.",
+      "detail": "Agency request",
+      "cols": {
+        "agency": "Agency",
+        "owner": "Owner",
+        "application": "Request",
+        "agencyStatus": "Agency",
+        "identity": "Identity",
+        "submitted": "Submitted on"
+      },
+      "identityReady": "Ready",
+      "identityPending": "In progress",
+      "actions": {
+        "approve": "Approve",
+        "approveTitle": "Approve this agency?",
+        "approveText": "The agency's organisation is created and its owner is notified.",
+        "approveDone": "Agency approved.",
+        "reject": "Reject",
+        "rejectTitle": "Reject this request?",
+        "rejectText": "The owner is told about the rejection with your reason.",
+        "rejectDone": "Request rejected."
+      },
+      "tabs": {
+        "requests": "Registration requests",
+        "registry": "Agencies",
+        "byId": "By identifier"
+      },
+      "registry": {
+        "detail": "Agency",
+        "cols": {
+          "name": "Agency",
+          "status": "Status",
+          "city": "City",
+          "created": "Created on",
+          "contact": "Contact",
+          "registration": "Registration"
+        },
+        "actions": {
+          "suspend": "Suspend",
+          "suspendTitle": "Suspend this agency?",
+          "suspendText": "The agency cannot operate while suspended. A reason is required.",
+          "suspendDone": "Agency suspended.",
+          "activate": "Activate",
+          "activateTitle": "Activate this agency?",
+          "activateText": "The agency can operate again.",
+          "activateDone": "Agency activated.",
+          "sync": "Sync with the core",
+          "syncTitle": "Sync the agency with the platform core",
+          "syncText": "Copies the agency into the platform core.",
+          "syncDone": "Agency synced",
+          "ensureOrg": "Ensure the Kernel organisation",
+          "ensureOrgTitle": "Ensure the link with the Kernel organisation",
+          "ensureOrgText": "To do before a sensitive operation: creates or finds the agency's Kernel organisation.",
+          "ensureOrgDone": "Kernel organisation verified"
+        },
+        "count": "{n, plural, =0 {No agencies} one {# agency} other {# agencies}}",
+        "emptyTitle": "No agencies",
+        "emptyText": "No agency is registered yet.",
+        "lookup": "Agency identifier"
+      },
+      "byId": {
+        "tenantId": "Agency space",
+        "tenantHint": "Identifier of the space (tenant) where the agency lives.",
+        "intakeId": "Request identifier",
+        "delivererId": "Courier identifier",
+        "vehicleId": "Vehicle identifier",
+        "targetHubId": "Target hub identifier",
+        "memberId": "Member identifier",
+        "intakeApprove": {
+          "title": "Approve an intake request",
+          "text": "Brings a courier into the agency. Courier, vehicle and hub are optional.",
+          "confirm": "Approve",
+          "done": "Request approved."
+        },
+        "intakeReject": {
+          "title": "Reject an intake request",
+          "text": "The request is rejected with your reason.",
+          "confirm": "Reject",
+          "done": "Request rejected."
+        },
+        "delivererSuspend": {
+          "title": "Suspend an agency courier",
+          "text": "The courier no longer receives missions from the agency.",
+          "confirm": "Suspend",
+          "done": "Courier suspended."
+        },
+        "delivererReactivate": {
+          "title": "Reactivate an agency courier",
+          "text": "The courier gets their missions back.",
+          "confirm": "Reactivate",
+          "done": "Courier reactivated."
+        },
+        "staffSuspend": {
+          "title": "Suspend a staff member",
+          "text": "The member loses access to the agency.",
+          "confirm": "Suspend",
+          "done": "Member suspended."
+        },
+        "staffReactivate": {
+          "title": "Reactivate a staff member",
+          "text": "The member gets their access back.",
+          "confirm": "Reactivate",
+          "done": "Member reactivated."
+        }
+      },
+      "queue": {
+        "emptyTitle": "No sign-up requests",
+        "emptyText": "Agency requests to review appear here."
+      },
+      "case": {
+        "tabs": {
+          "intake": "Intake requests",
+          "deliverers": "Couriers",
+          "staff": "Staff",
+          "incidents": "Incidents"
+        },
+        "intake": {
+          "approve": "Accept",
+          "approveTitle": "Accept the intake request",
+          "approveText": "The agency takes the parcel in charge. You may pick the courier, vehicle and hub; otherwise the agency decides.",
+          "approveDone": "Request accepted",
+          "reject": "Decline",
+          "rejectTitle": "Decline the request",
+          "rejectText": "The customer is told about the refusal and its reason.",
+          "rejectDone": "Request declined",
+          "delivererId": "Courier (optional)",
+          "vehicleId": "Vehicle (optional)",
+          "targetHubId": "Destination hub (optional)",
+          "detail": "Intake request",
+          "emptyTitle": "No intake requests",
+          "emptyText": "This agency has no pending request.",
+          "mode": "Mode",
+          "branch": "Branch",
+          "reference": "Reference"
+        },
+        "deliverers": {
+          "suspend": "Suspend",
+          "suspendTitle": "Suspend the courier",
+          "suspendText": "The courier no longer receives missions from this agency.",
+          "suspendDone": "Courier suspended",
+          "reactivate": "Reactivate",
+          "reactivateTitle": "Reactivate the courier",
+          "reactivateText": "The courier can receive missions again.",
+          "reactivateDone": "Courier reactivated",
+          "detail": "Courier",
+          "phone": "Phone",
+          "status": "Status",
+          "joined": "Joined"
+        },
+        "staff": {
+          "suspend": "Suspend",
+          "suspendTitle": "Suspend the member",
+          "suspendText": "The member loses access to the agency until reactivated.",
+          "suspendDone": "Member suspended",
+          "reactivate": "Reactivate",
+          "reactivateTitle": "Reactivate the member",
+          "reactivateText": "The member regains access to the agency.",
+          "reactivateDone": "Member reactivated",
+          "detail": "Staff member",
+          "name": "Name",
+          "role": "Role",
+          "status": "Status"
+        },
+        "incidents": {
+          "detail": "Incident",
+          "reference": "Reference",
+          "status": "Status",
+          "type": "Type",
+          "at": "Reported"
+        }
+      }
+    },
+    "audit": {
+      "eyebrow": "Overview",
+      "title": "Audit log",
+      "description": "Every administration action, with its author, its object and its reason.",
+      "immutable": "This log is read-only: no entry can be edited or deleted.",
+      "detail": "Log entry",
+      "filters": {
+        "action": "Action",
+        "objectType": "Object type",
+        "objectId": "Object identifier",
+        "actor": "Author (identifier)",
+        "from": "From",
+        "to": "To"
+      },
+      "cols": {
+        "when": "Date",
+        "action": "Action",
+        "object": "Object",
+        "actor": "Author",
+        "reason": "Reason"
+      }
+    },
+    "billingTemplates": {
+      "eyebrow": "Finance",
+      "title": "Billing templates",
+      "description": "Turn on or off the pricing templates offered to organisations.",
+      "detail": "Template",
+      "cols": {
+        "code": "Code",
+        "name": "Name",
+        "category": "Category",
+        "applicable": "Applies to",
+        "state": "State"
+      },
+      "actions": {
+        "activate": "Activate",
+        "activateTitle": "Activate this template?",
+        "activateText": "It becomes available to the organisations concerned.",
+        "activateDone": "Template activated.",
+        "deactivate": "Deactivate",
+        "deactivateTitle": "Deactivate this template?",
+        "deactivateText": "It is no longer offered. Rates already created are not changed.",
+        "deactivateDone": "Template deactivated."
+      }
+    },
+    "operations": {
+      "eyebrow": "Platform",
+      "title": "Operations",
+      "description": "Technical tasks that need manual intervention.",
+      "detail": "Failed operation",
+      "cols": {
+        "operation": "Operation",
+        "aggregate": "Object",
+        "attempts": "Attempts",
+        "error": "Last error",
+        "created": "Created on"
+      },
+      "outbox": {
+        "title": "Failed role synchronisations",
+        "description": "Role synchronisation operations with the Kernel that ran out of retries.",
+        "emptyTitle": "Nothing failed",
+        "emptyText": "All role synchronisations are up to date."
+      },
+      "kafka": {
+        "title": "Message replay",
+        "text": "Manual replay of failed Kafka messages is not yet exposed by the Core. It will appear here as soon as it is."
+      },
+      "actions": {
+        "supersede": "Mark as handled",
+        "supersedeTitle": "Mark this operation as handled?",
+        "supersedeText": "The operation leaves the failure list without being replayed. Only do this if the result was obtained another way.",
+        "supersedeDone": "Operation marked as handled."
+      },
+      "maintenance": {
+        "provision": {
+          "title": "Provision roles",
+          "text": "Creates the standard TiiBnTick roles for the current space. Harmless if already done.",
+          "confirm": "Provision",
+          "done": "Roles provisioned."
+        },
+        "options": {
+          "title": "Initialise options",
+          "text": "Writes the default platform options for the current space.",
+          "confirm": "Initialise",
+          "done": "Options initialised."
+        },
+        "resolve": {
+          "title": "Look up a permission in the Kernel",
+          "text": "Returns the Kernel identifier of a TiiBnTick permission code.",
+          "confirm": "Look up",
+          "done": "Permission found.",
+          "code": "Permission code",
+          "resultTitle": "Permission in the Kernel",
+          "close": "Close"
+        }
+      }
+    },
+    "money": {
+      "eyebrow": "Finance",
+      "title": "Money",
+      "description": "Escrows, the platform wallet, debts and failed accounting entries.",
+      "tabs": {
+        "escrows": "Escrows",
+        "wallet": "Wallet",
+        "debts": "Debts",
+        "accounting": "Accounting"
+      },
+      "escrows": {
+        "detail": "Escrow",
+        "filters": {
+          "status": "Status"
+        },
+        "cols": {
+          "delivery": "Delivery",
+          "status": "Status",
+          "amount": "Amount",
+          "payer": "Payer",
+          "courier": "Courier",
+          "created": "Created on"
+        },
+        "actions": {
+          "release": "Release",
+          "releaseTitle": "Release this escrow?",
+          "releaseText": "The funds are paid to the courier. This decision involves money and cannot be undone.",
+          "releaseDone": "Escrow released.",
+          "refund": "Refund",
+          "refundTitle": "Refund this escrow?",
+          "refundText": "The funds go back to the payer. This decision involves money and cannot be undone.",
+          "refundDone": "Escrow refunded."
+        }
+      },
+      "wallet": {
+        "title": "Platform wallet",
+        "description": "The balance the platform holds for itself.",
+        "refresh": "Refresh",
+        "balance": "Balance",
+        "wallet": "Wallet",
+        "state": "State",
+        "valid": "Valid configuration",
+        "invalid": "Invalid configuration",
+        "found": "Wallet found",
+        "notFound": "Wallet not found",
+        "missingTitle": "Wallet not configured",
+        "missingText": "No wallet is linked to the platform. Set the identifier on the Core:"
+      },
+      "debts": {
+        "detail": "Debt",
+        "filters": {
+          "status": "Status"
+        },
+        "cols": {
+          "id": "Identifier",
+          "status": "Status",
+          "kind": "Origin",
+          "debtor": "Debtor",
+          "amount": "Amount",
+          "created": "Created on"
+        },
+        "actions": {
+          "assign": "Assign",
+          "assignTitle": "Assign this debt",
+          "assignText": "Enter the account that must repay this debt.",
+          "assignDone": "Debt assigned.",
+          "debtorId": "Debtor identifier",
+          "recovery": "Start recovery",
+          "recoveryTitle": "Start recovery?",
+          "recoveryText": "The amount is deducted from the debtor's next earnings.",
+          "recoveryDone": "Recovery started.",
+          "writeOff": "Write off",
+          "writeOffTitle": "Write off this debt?",
+          "writeOffText": "The debt is abandoned and will no longer be recovered. This decision involves money.",
+          "writeOffDone": "Debt written off."
+        }
+      },
+      "accounting": {
+        "detail": "Accounting entry",
+        "filters": {
+          "status": "Status"
+        },
+        "cols": {
+          "id": "Identifier",
+          "status": "Status",
+          "fact": "Fact",
+          "reason": "Cause of failure",
+          "created": "Created on"
+        },
+        "actions": {
+          "retry": "Replay",
+          "retryTitle": "Replay this entry?",
+          "retryText": "The entry is sent again to the Kernel accounting.",
+          "retryDone": "Entry replayed."
+        }
+      }
+    },
+    "administrators": {
+      "eyebrow": "Platform",
+      "title": "Administrators",
+      "description": "The people allowed to administer TiiBnTick.",
+      "detail": "Administration right",
+      "owner": "Owner",
+      "assigned": "Granted",
+      "filters": {
+        "show": "Show",
+        "active": "Active only",
+        "all": "Active and revoked"
+      },
+      "cols": {
+        "user": "Account",
+        "kind": "Type",
+        "state": "State",
+        "grantedBy": "Granted by",
+        "grantedAt": "Granted on"
+      },
+      "actions": {
+        "revoke": "Revoke",
+        "revokeTitle": "Revoke this administrator?",
+        "revokeText": "The account immediately loses access to the administration console.",
+        "revokeDone": "Administration right revoked."
+      },
+      "grant": {
+        "button": "Add an administrator",
+        "title": "Add an administrator",
+        "text": "The account must already exist on TiiBnTick. It will have access to every decision in the console.",
+        "userId": "Account identifier",
+        "userIdHint": "The account's identifier (UUID), shown in their profile.",
+        "email": "Email address (optional)",
+        "emailHint": "Used to tell the person about their new access.",
+        "submit": "Grant access",
+        "done": "Administrator added."
+      },
+      "claim": {
+        "button": "Become owner",
+        "title": "Claim ownership",
+        "text": "If no owner is registered, your account becomes it. Otherwise the request is refused.",
+        "confirm": "Claim",
+        "done": "Ownership recorded."
+      },
+      "bulk": {
+        "button": "Cross-space revocation",
+        "title": "Revoke rights from other spaces",
+        "text": "Removes administration rights granted from spaces other than the system space. A preview is shown first.",
+        "warning": "This operation can remove access from several accounts. Run the preview first to see what will be affected.",
+        "preview": "Show preview",
+        "confirm": "Confirm revocation",
+        "done": "Revocation done."
+      }
+    },
+    "platformClients": {
+      "eyebrow": "Platform",
+      "title": "Platform clients",
+      "description": "Applications allowed to call the Core: identifiers, keys and scopes.",
+      "filters": {
+        "platform": "Platform",
+        "environment": "Environment",
+        "status": "Status"
+      },
+      "cols": {
+        "name": "Name",
+        "platform": "Platform",
+        "environment": "Environment",
+        "status": "Status",
+        "clientId": "Client identifier",
+        "created": "Created on"
+      },
+      "detail": {
+        "clientId": "Identifier",
+        "platform": "Platform",
+        "status": "Status",
+        "contact": "Contact",
+        "description": "Description"
+      },
+      "tabs": {
+        "keys": "Keys",
+        "scopes": "Scopes",
+        "journal": "Access log"
+      },
+      "create": {
+        "button": "New client",
+        "title": "Create a platform client",
+        "text": "A first key is issued afterwards from the client's page.",
+        "name": "Name",
+        "platformCode": "Platform code",
+        "platformCodeHint": "For example AGENCY, GO, LINK, MARKET.",
+        "environment": "Environment",
+        "contactEmail": "Contact email",
+        "descriptionLabel": "Description",
+        "submit": "Create client",
+        "done": "Client created."
+      },
+      "actions": {
+        "suspend": "Suspend",
+        "suspendTitle": "Suspend this client?",
+        "suspendText": "Its keys stop working immediately.",
+        "suspendDone": "Client suspended.",
+        "activate": "Reactivate",
+        "activateTitle": "Reactivate this client?",
+        "activateText": "Its valid keys work again.",
+        "activateDone": "Client reactivated.",
+        "decommission": "Decommission",
+        "decommissionTitle": "Decommission this client?",
+        "decommissionText": "The client is retired for good. This cannot be undone.",
+        "decommissionDone": "Client decommissioned."
+      },
+      "keys": {
+        "text": "A key is only visible once, when it is created. Keep it in a secrets vault.",
+        "cols": {
+          "prefix": "Key",
+          "status": "Status",
+          "lastUsed": "Last used",
+          "expires": "Expires on"
+        },
+        "never": "Never",
+        "issue": "Issue a key",
+        "issueTitle": "Issue a new key",
+        "issueText": "The plain-text key is shown only once after it is issued.",
+        "expiresLabel": "Expiry (optional)",
+        "expiresHint": "Leave empty for a key that does not expire.",
+        "rotate": "Rotate",
+        "rotateTitle": "Rotate this key",
+        "rotateText": "A new key is issued; the old one stays valid during the grace period.",
+        "graceLabel": "Grace period (hours)",
+        "graceHint": "0 to cut off the old key right away.",
+        "revoke": "Revoke",
+        "revokeTitle": "Revoke this key?",
+        "revokeText": "Applications using it stop working immediately.",
+        "revokeDone": "Key revoked.",
+        "secretTitle": "Copy the key now",
+        "secretText": "It will never be shown again. If you lose it, you will have to issue another one.",
+        "secretDone": "I have copied the key"
+      },
+      "scopes": {
+        "text": "Scopes allow the client to call families of APIs. Tick only what it needs.",
+        "save": "Save scopes",
+        "saved": "Scopes saved.",
+        "reset": "Discard changes"
+      },
+      "journal": {
+        "when": "Date",
+        "outcome": "Outcome",
+        "endpoint": "Call",
+        "ip": "IP address"
+      }
+    },
+    "settings": {
+      "eyebrow": "Platform",
+      "title": "Settings",
+      "description": "The platform's rules. Every change is versioned and logged.",
+      "tabs": {
+        "thresholds": "Delivery thresholds",
+        "options": "Platform options"
+      },
+      "thresholds": {
+        "groups": {
+          "attempts": {
+            "title": "Attempts",
+            "text": "How many times a delivery can fail before it is handled differently."
+          },
+          "storage": {
+            "title": "Relay point storage",
+            "text": "How long parcels are kept and when reminders are sent to recipients."
+          },
+          "alerts": {
+            "title": "Delay alerts",
+            "text": "Grace periods before a delay or a lost signal is reported."
+          },
+          "fallback": {
+            "title": "Default delays",
+            "text": "Delivery time used when no estimate is available."
+          }
+        },
+        "fields": {
+          "maxDeliveryAttempts": {
+            "label": "Maximum delivery attempts",
+            "hint": "Between {min} and {max}."
+          },
+          "maxFailedReturns": {
+            "label": "Maximum failed returns",
+            "hint": "Between {min} and {max}."
+          },
+          "relayStorageDays": {
+            "label": "Storage at a relay point (days)",
+            "hint": "Between {min} and {max} days."
+          },
+          "relayStorageReminderDaysBefore": {
+            "label": "Reminder before the end (days)",
+            "hint": "Between {min} and {max}, lower than the storage duration."
+          },
+          "independentRelayStorageMinDays": {
+            "label": "Minimum storage, independent point (days)",
+            "hint": "Between {min} and {max} days."
+          },
+          "independentRelayStorageMaxDays": {
+            "label": "Maximum storage, independent point (days)",
+            "hint": "Between {min} and {max} days."
+          },
+          "pickupLateGraceMinutes": {
+            "label": "Pickup delay tolerance (min)",
+            "hint": "Between {min} and {max} minutes."
+          },
+          "deliveryLateGraceMinutes": {
+            "label": "Delivery delay tolerance (min)",
+            "hint": "Between {min} and {max} minutes."
+          },
+          "etaExceededGraceMinutes": {
+            "label": "Tolerance on estimated arrival time (min)",
+            "hint": "Between {min} and {max} minutes."
+          },
+          "gpsSignalLostMinutes": {
+            "label": "GPS signal lost (min)",
+            "hint": "Between {min} and {max} minutes."
+          },
+          "prolongedStopMinutes": {
+            "label": "Prolonged stop (min)",
+            "hint": "Between {min} and {max} minutes."
+          },
+          "deliveryLateFallbackHoursStandard": {
+            "label": "Standard delivery (hours)",
+            "hint": "Between {min} and {max} hours."
+          },
+          "deliveryLateFallbackHoursExpress": {
+            "label": "Express delivery (hours)",
+            "hint": "Between {min} and {max} hours."
+          },
+          "deliveryLateFallbackHoursSameDay": {
+            "label": "Same-day delivery (hours)",
+            "hint": "Between {min} and {max} hours."
+          }
+        },
+        "errors": {
+          "integer": "Enter a whole number.",
+          "range": "Must be between {min} and {max}.",
+          "minMax": "The minimum cannot exceed the maximum.",
+          "reminder": "The reminder must come before the end of storage."
+        },
+        "journaled": "Version {version} · every save is logged.",
+        "reset": "Discard",
+        "save": "Save",
+        "saved": "Thresholds saved.",
+        "reload": "Reload",
+        "versionConflict": "These thresholds were changed by someone else in the meantime. Reload to start again from the latest version.",
+        "overrides": {
+          "title": "Organisations with their own thresholds",
+          "text": "These organisations replaced some of the default thresholds.",
+          "empty": "No organisation has custom thresholds.",
+          "detail": "Organisation thresholds",
+          "org": "Organisation",
+          "count": "Changed thresholds",
+          "remove": "Remove override",
+          "removeTitle": "Remove this override?",
+          "removeText": "The organisation goes back to the platform thresholds.",
+          "removeDone": "Override removed."
+        }
+      },
+      "options": {
+        "switches": {
+          "title": "Features",
+          "text": "Turn capabilities on or off for the whole platform."
+        },
+        "switch": {
+          "announcementMarketplaceEnabled": {
+            "label": "Announcement marketplace",
+            "hint": "Customers publish announcements and couriers respond to them."
+          },
+          "freelancerModeEnabled": {
+            "label": "Independent courier mode",
+            "hint": "Lets couriers work on their own account."
+          },
+          "requireFreelancerApproval": {
+            "label": "Manual courier validation",
+            "hint": "Each profile must be reviewed before receiving missions."
+          },
+          "pointRelaisModeEnabled": {
+            "label": "Relay points",
+            "hint": "Allows parcel drop-off and pick-up at relay points."
+          },
+          "disputeManagementEnabled": {
+            "label": "Dispute management",
+            "hint": "Allows disputes to be opened and handled."
+          },
+          "smartDisputeResolutionEnabled": {
+            "label": "Assisted dispute resolution",
+            "hint": "Automatically suggests an outcome for simple disputes."
+          },
+          "blockchainEnabled": {
+            "label": "Blockchain anchoring",
+            "hint": "Keeps tamper-proof evidence of key events."
+          }
+        },
+        "numbers": {
+          "title": "Limits and defaults"
+        },
+        "number": {
+          "maxFreelancerConcurrentMissions": {
+            "label": "Concurrent missions per courier",
+            "hint": "Maximum number of missions in progress."
+          },
+          "maxCourierAnnouncementResponses": {
+            "label": "Responses per announcement",
+            "hint": "Maximum number of couriers who can respond to an announcement."
+          },
+          "disputeFilingWindowDays": {
+            "label": "Time to open a dispute (days)",
+            "hint": "After this period a dispute can no longer be opened."
+          },
+          "tvaRate": {
+            "label": "VAT rate",
+            "hint": "As a fraction: 0.1925 for 19.25%."
+          }
+        },
+        "defaultCurrency": "Default currency (ISO code)",
+        "blockchainNetwork": "Blockchain network",
+        "journaled": "Every save is logged.",
+        "reset": "Discard",
+        "save": "Save",
+        "saved": "Options saved."
+      }
+    },
+    "notifications": {
+      "eyebrow": "Platform",
+      "title": "Notifications",
+      "description": "Which channels are used, test delivery, and broadcast a message to users.",
+      "tabs": {
+        "plan": "Channels",
+        "broadcast": "Broadcast",
+        "probe": "Delivery test"
+      },
+      "plan": {
+        "title": "Channel plan",
+        "text": "For each notification type, the channels used and their fallback rules.",
+        "kind": "Type",
+        "channels": "Channels",
+        "rules": "Rules",
+        "smsFallback": "SMS only if WhatsApp fails",
+        "withoutAddress": "No address: in-app channel",
+        "overridden": "Customised",
+        "dedupe": "The same notification is not sent again within {seconds} seconds."
+      },
+      "probe": {
+        "title": "Test delivery",
+        "text": "Sends a test notification to an account to check that each channel works.",
+        "userId": "Account identifier",
+        "invalidUuid": "Invalid identifier (UUID expected).",
+        "email": "Or email address",
+        "channels": "Channels (optional)",
+        "channelsHint": "Comma-separated. Empty: the planned channels.",
+        "matrix": "Test every channel",
+        "matrixHint": "Sends a test on each available channel.",
+        "run": "Run the test",
+        "result": "Result"
+      },
+      "broadcast": {
+        "title": "Broadcast a message",
+        "text": "Send a platform announcement to a group of users.",
+        "audience": "Recipients",
+        "audiences": {
+          "FREELANCERS": "All couriers",
+          "CLIENTS": "All customers",
+          "ALL": "Everyone",
+          "USERS": "Specific accounts"
+        },
+        "kind": "Importance",
+        "kinds": {
+          "INFO": "Ordinary information.",
+          "IMPORTANT": "Highlighted in the app.",
+          "CRITICAL": "Interrupts the user: keep for emergencies."
+        },
+        "userIds": "Account identifiers",
+        "userIdsHint": "One UUID per line, or comma-separated.",
+        "invalidIds": "At least one identifier is invalid.",
+        "subject": "Subject",
+        "body": "Message",
+        "criticalWarning": "A critical message interrupts users. Check the text before sending.",
+        "send": "Send",
+        "confirmTitle": "Send this message?",
+        "confirmText": "The message goes out immediately to: {audience}. It cannot be recalled.",
+        "sent": "Message sent.",
+        "resultTitle": "Sending result",
+        "resultText": "{recipients} recipients · {sent} sent · {failed} failed.",
+        "addUser": "Add an account from the list"
+      }
+    },
+    "messages": {
+      "eyebrow": "Platform",
+      "title": "Texts and translations",
+      "description": "Notification and application texts, as drafts then published.",
+      "cacheReloaded": "Cache reloaded.",
+      "reloadCache": "Reload the cache",
+      "filters": {
+        "namespace": "Namespace",
+        "keyPrefix": "Key prefix",
+        "language": "Language",
+        "drafts": "Display",
+        "draftsOnly": "Drafts only"
+      },
+      "cols": {
+        "key": "Key",
+        "language": "Language",
+        "text": "Text",
+        "state": "State",
+        "updated": "Updated on"
+      },
+      "actions": {
+        "edit": "Edit",
+        "editTitle": "Edit the text",
+        "editText": "The change is saved as a draft. It is only visible once published.",
+        "text": "Text",
+        "save": "Save draft",
+        "saved": "Draft saved.",
+        "publish": "Publish",
+        "publishTitle": "Publish this text?",
+        "publishText": "The draft replaces the text currently shown to users.",
+        "published": "Text published."
+      },
+      "history": {
+        "title": "History",
+        "version": "Version",
+        "text": "Text",
+        "by": "Author",
+        "at": "Date"
+      }
+    },
+    "access": {
+      "eyebrow": "Platform",
+      "title": "Roles and access",
+      "description": "Roles, their permissions, and how they are assigned to accounts.",
+      "tabs": {
+        "roles": "Roles",
+        "definitions": "Definitions",
+        "permissions": "Permissions",
+        "manage": "Role management"
+      },
+      "filters": {
+        "module": "Module"
+      },
+      "cols": {
+        "code": "Code",
+        "name": "Name",
+        "scope": "Scope",
+        "permissions": "Permissions",
+        "kernel": "Kernel",
+        "module": "Module",
+        "description": "Description",
+        "assignable": "Assignable"
+      },
+      "synced": "Synchronised",
+      "notSynced": "Not synchronised",
+      "yes": "Yes",
+      "no": "No",
+      "assign": {
+        "button": "Assign a role",
+        "removeButton": "Remove a role",
+        "title": "Assign a role",
+        "text": "Gives a role to an account within a space.",
+        "removeTitle": "Remove an assignment",
+        "removeText": "Removes a role that was previously assigned.",
+        "tenantId": "Space identifier",
+        "targetUserId": "Account identifier",
+        "roleCode": "Role code",
+        "scopeId": "Perimeter (optional)",
+        "scopeHint": "The agency or relay point concerned, if the role is limited to a perimeter.",
+        "assignmentId": "Assignment identifier",
+        "submit": "Assign",
+        "removeSubmit": "Remove",
+        "assigned": "Role assigned.",
+        "removed": "Assignment removed."
+      },
+      "manage": {
+        "tenantId": "Space (tenant)",
+        "code": "Role code",
+        "name": "Name",
+        "scopeType": "Scope",
+        "permissions": "Permissions",
+        "permissionsHint": "Codes separated by commas or line breaks.",
+        "roleId": "Role identifier",
+        "create": {
+          "title": "Create a role",
+          "text": "Adds a role to a space's catalogue.",
+          "confirm": "Create",
+          "done": "Role created."
+        },
+        "update": {
+          "title": "Edit a role",
+          "text": "Changes the name or the permissions. Leave empty what does not change.",
+          "confirm": "Save",
+          "done": "Role updated."
+        },
+        "delete": {
+          "title": "Delete a role",
+          "text": "The role is removed from the catalogue. Protected roles are refused by the Core.",
+          "confirm": "Delete",
+          "done": "Role deleted."
+        }
+      }
+    },
+    "moderation": {
+      "eyebrow": "Moderation",
+      "title": "Moderation",
+      "description": "Remove a review or a message that breaks the platform's rules.",
+      "audited": "Every consultation and every removal is recorded in the audit log, with your reason.",
+      "ratings": {
+        "title": "Reviews",
+        "text": "Find a review by its identifier to view or remove it.",
+        "id": "Review identifier",
+        "find": "Search",
+        "remove": "Remove the review",
+        "removeTitle": "Remove this review?",
+        "removeText": "The review disappears and the average rating is recalculated.",
+        "removed": "Review removed."
+      },
+      "chats": {
+        "title": "Conversations",
+        "text": "Read a conversation between two users to handle a report.",
+        "announcementId": "Announcement identifier",
+        "userId": "Other participant's identifier",
+        "reason": "Reason for reading",
+        "reasonHint": "Required: reading a private conversation is traced.",
+        "read": "Read the conversation",
+        "emptyTitle": "No message",
+        "emptyText": "This conversation has no message.",
+        "remove": "Remove",
+        "removeTitle": "Remove this message?",
+        "removeText": "The message is deleted from the conversation.",
+        "removed": "Message removed."
+      },
+      "noListNote": "The Core provides no list of ratings or conversations: open them from their identifier, then decide."
+    },
+    "compliance": {
+      "eyebrow": "Activity",
+      "title": "Compliance",
+      "description": "Identity checks (KYC), freelancer organisations, and accounts: password and two-step verification.",
+      "tabs": {
+        "kyc": "Identity (KYC)",
+        "orgs": "Freelancer organisations",
+        "accounts": "Accounts"
+      },
+      "actorId": "Actor identifier",
+      "actorType": "Actor type",
+      "newStatus": "New status",
+      "rejectionReason": "Rejection reason",
+      "rejectionHint": "Required if the status is “Rejected”.",
+      "recordId": "KYC record identifier",
+      "orgId": "Organisation identifier",
+      "userId": "Account identifier",
+      "actorTypes": {
+        "PERMANENT_DELIVERER": "Permanent courier",
+        "FREELANCER": "Independent courier",
+        "FREELANCER_OWNER": "Freelancer organisation head",
+        "FREELANCER_SUB": "Sub-courier",
+        "RELAY_OPERATOR": "Relay point operator",
+        "CLIENT": "Customer",
+        "AGENCY_MANAGER": "Agency manager",
+        "BRANCH_MANAGER": "Branch manager"
+      },
+      "kycStatus": {
+        "PENDING": "Pending",
+        "UNDER_REVIEW": "Under review",
+        "VERIFIED": "Verified",
+        "REJECTED": "Rejected",
+        "FLAGGED": "Flagged"
+      },
+      "actorKyc": {
+        "title": "Validate an actor's KYC",
+        "text": "Sets the identity verification status of a courier, a customer or a manager.",
+        "confirm": "Save",
+        "done": "KYC status saved."
+      },
+      "tpApprove": {
+        "title": "Approve a third-party KYC record",
+        "text": "The third party's record is accepted.",
+        "confirm": "Approve",
+        "done": "Record approved."
+      },
+      "tpReject": {
+        "title": "Reject a third-party KYC record",
+        "text": "The record is rejected with your reason.",
+        "confirm": "Reject",
+        "done": "Record rejected."
+      },
+      "orgBasic": {
+        "title": "Approve basic KYC",
+        "text": "Validates the freelancer organisation's basic documents.",
+        "confirm": "Approve",
+        "done": "Basic KYC approved."
+      },
+      "orgFull": {
+        "title": "Approve full KYC",
+        "text": "Validates the organisation's full file.",
+        "confirm": "Approve",
+        "done": "Full KYC approved."
+      },
+      "orgReject": {
+        "title": "Reject KYC",
+        "text": "The organisation's file is rejected with your reason.",
+        "confirm": "Reject",
+        "done": "KYC rejected."
+      },
+      "orgSuspend": {
+        "title": "Suspend the organisation",
+        "text": "The organisation can no longer operate. A reason is required.",
+        "confirm": "Suspend",
+        "done": "Organisation suspended."
+      },
+      "orgUnsuspend": {
+        "title": "Lift the suspension",
+        "text": "The organisation can operate again.",
+        "confirm": "Lift suspension",
+        "done": "Suspension lifted."
+      },
+      "orgBlacklist": {
+        "title": "Blacklist",
+        "text": "The organisation is excluded from the platform. A reason is required.",
+        "confirm": "Blacklist",
+        "done": "Organisation excluded."
+      },
+      "mfa": {
+        "title": "Two-step verification exemption",
+        "text": "Grants or lifts the two-factor code exemption for an account. The Kernel judges your rights.",
+        "confirm": "Apply",
+        "done": "Exemption updated.",
+        "mode": "Action",
+        "grant": "Grant the exemption",
+        "lift": "Lift the exemption"
+      },
+      "reset": {
+        "title": "Reset a password",
+        "text": "Generates a temporary password for the account. It is shown only once.",
+        "confirm": "Reset",
+        "done": "Password reset.",
+        "secretTitle": "Temporary password",
+        "secretText": "Pass it to the person through a safe channel. It will not be shown again.",
+        "secretDone": "I have noted the password"
+      },
+      "accountsNote": "For a courier or customer who is already registered, open their record under Couriers or Customers: the two-step verification exemption and the temporary password are there, with no identifier to type. This direct entry is for any other account.",
+      "orgsNote": "The Core offers no list of freelancer organizations to validate: these decisions are taken with the organization's identifier.",
+      "direct": {
+        "title": "Direct validation by identifier",
+        "text": "For an actor who is not in the lists above, or whose identifier you already know."
+      },
+      "queue": {
+        "sources": {
+          "couriers": "Couriers",
+          "relayPoints": "Relay points",
+          "clients": "Customers"
+        },
+        "account": "Account",
+        "actorIdHint": "Pre-filled from the file; editable if needed.",
+        "emptyTitle": "No file waiting",
+        "emptyText": "Files to check appear here as soon as they are filed.",
+        "submitted": "Filed",
+        "verify": "Validate KYC",
+        "verifyTitle": "Validate the KYC file",
+        "verifyText": "The actor's documents are in order: the file becomes “Verified”.",
+        "reject": "Reject",
+        "rejectTitle": "Reject the KYC file",
+        "rejectText": "The documents are not compliant. The reason is kept and communicated.",
+        "flag": "Flag",
+        "flagTitle": "Flag the file",
+        "flagText": "The file is marked as suspicious for a closer review."
+      }
+    },
+    "disputes": {
+      "eyebrow": "Moderation",
+      "title": "Disputes and incidents",
+      "description": "Arbitrate disputes, handle delivery incidents that have no agency, and pay compensation.",
+      "tabs": {
+        "incidents": "Incidents",
+        "disputes": "Disputes"
+      },
+      "party": "Responsible party",
+      "partyHint": "One of: SENDER, RECIPIENT, COURIER, PLATFORM, RELAY, AGENCY, NONE.",
+      "incidents": {
+        "detail": "Incident",
+        "filters": {
+          "status": "Status"
+        },
+        "cols": {
+          "reference": "Reference",
+          "status": "Status",
+          "type": "Type",
+          "severity": "Severity",
+          "delivery": "Delivery",
+          "created": "Reported on",
+          "blocking": "Blocking"
+        },
+        "actions": {
+          "handle": "Take over",
+          "handleTitle": "Take this incident over?",
+          "handleText": "You become the incident's handler.",
+          "handleDone": "Incident taken over.",
+          "assign": "Assign a replacement",
+          "assignTitle": "Assign a replacement courier",
+          "assignText": "The replacement takes over the interrupted delivery.",
+          "assignDone": "Replacement assigned.",
+          "driverId": "Replacement courier",
+          "vehicleId": "Replacement's vehicle",
+          "agencyId": "Replacement's agency",
+          "resolve": "Resolve",
+          "resolveTitle": "Resolve the incident",
+          "resolveText": "Choose the delivery outcome and the responsible party. The reason is kept.",
+          "resolveDone": "Incident resolved.",
+          "outcome": "Delivery outcome",
+          "outcomeHint": "One of: RESUMED, FAILED, DISPUTE.",
+          "escalate": "Escalate",
+          "escalateTitle": "Escalate the incident",
+          "escalateText": "The incident goes to platform support.",
+          "escalateDone": "Incident escalated.",
+          "cancel": "Cancel",
+          "cancelTitle": "Cancel the incident?",
+          "cancelText": "The incident is cancelled: use it for a mistaken report.",
+          "cancelDone": "Incident cancelled."
+        },
+        "emptyTitle": "No incident to handle",
+        "emptyText": "Incidents with this status appear here, oldest first.",
+        "lookup": "Incident identifier or reference",
+        "yes": "Yes",
+        "no": "No",
+        "body": {
+          "description": "Description",
+          "timeline": "History",
+          "noEvents": "No event recorded."
+        }
+      },
+      "disputes": {
+        "detail": "Dispute",
+        "filters": {
+          "status": "Status",
+          "category": "Category",
+          "open": "To handle (open)"
+        },
+        "cols": {
+          "reference": "Reference",
+          "status": "Status",
+          "category": "Category",
+          "priority": "Priority",
+          "claimant": "Claimant",
+          "amount": "Claimed amount",
+          "created": "Opened on",
+          "deadline": "Deadline",
+          "evidence": "Evidence",
+          "respondent": "Respondent"
+        },
+        "actions": {
+          "start": "Start mediation",
+          "startTitle": "Start mediation?",
+          "startText": "You take the dispute into mediation.",
+          "startDone": "Mediation started.",
+          "rule": "Rule",
+          "ruleTitle": "Rule on the dispute",
+          "ruleText": "Enter the outcome, the responsible party and, if needed, the compensation.",
+          "ruleDone": "Dispute ruled.",
+          "resolutionType": "Decision type",
+          "summary": "Decision summary",
+          "amount": "Compensation (amount)",
+          "currency": "Currency",
+          "beneficiary": "Beneficiary",
+          "beneficiaryHint": "Identifier of the compensated account, if compensation is paid.",
+          "escalate": "Escalate",
+          "escalateTitle": "Escalate to arbitration",
+          "escalateText": "The dispute goes to arbitration.",
+          "escalateDone": "Dispute escalated.",
+          "pay": "Retry payment",
+          "payTitle": "Retry the compensation payment?",
+          "payText": "The payment is retried from the compensation fund. This decision involves money.",
+          "payDone": "Payment retried.",
+          "record": "Record an external payment",
+          "recordTitle": "Record a payment made outside the platform",
+          "recordText": "Enter the reference of the payment already made another way. This decision involves money.",
+          "recordDone": "Payment recorded.",
+          "paymentReference": "Payment reference",
+          "close": "Close",
+          "closeTitle": "Close administratively",
+          "closeText": "For a duplicate, an abusive or out-of-scope dispute. The parcel goes back to its previous state.",
+          "closeDone": "Dispute closed."
+        },
+        "emptyTitle": "No dispute to handle",
+        "emptyText": "Open disputes appear here, most urgent first.",
+        "lookup": "Dispute identifier or reference",
+        "body": {
+          "description": "Statement",
+          "evidences": "Evidence ({n})",
+          "evidence": "Evidence",
+          "noEvidence": "No evidence filed yet.",
+          "verify": "Verify",
+          "verified": "Evidence marked as verified",
+          "comments": "Exchanges ({n})"
+        },
+        "foreign": {
+          "title": "Dispute from another space",
+          "text": "The Core only lets you read the evidence and rule within your session's space: this sheet is read-only."
+        }
+      },
+      "noTenant": "Your session is not attached to any space: incidents cannot be listed."
+    },
+    "marketplace": {
+      "eyebrow": "Market",
+      "title": "Marketplace",
+      "description": "Moderate providers' listings and customers' reviews.",
+      "scopeNote": "These screens use the marketplace administration routes (the administrator's session). Every change needs a reason and is written to the immutable journal.",
+      "tabs": {
+        "listings": "Listings to moderate",
+        "reviews": "Reviews to moderate",
+        "orders": "Orders",
+        "campaigns": "Campaigns",
+        "contracts": "Contracts",
+        "quotes": "Quotes",
+        "stats": "Indicators"
+      },
+      "listings": {
+        "detail": "Listing",
+        "cols": {
+          "title": "Listing",
+          "status": "Status",
+          "provider": "Provider",
+          "category": "Category",
+          "created": "Created on",
+          "price": "Price",
+          "type": "Type",
+          "cities": "Cities",
+          "contact": "Contact",
+          "rating": "Rating"
+        },
+        "actions": {
+          "approve": "Approve",
+          "approveTitle": "Approve this listing?",
+          "approveText": "The listing becomes visible on the marketplace.",
+          "approveDone": "Listing approved.",
+          "reject": "Reject",
+          "rejectTitle": "Reject this listing?",
+          "rejectText": "The provider is told the reason.",
+          "rejectDone": "Listing rejected.",
+          "suspend": "Suspend",
+          "suspendTitle": "Suspend this listing?",
+          "suspendText": "The listing is no longer visible.",
+          "suspendDone": "Listing suspended.",
+          "unpublish": "Take off the site",
+          "unpublishTitle": "Take the listing off the site",
+          "unpublishText": "The listing is no longer public; the provider is told the reason.",
+          "unpublishDone": "Listing taken off the site",
+          "archive": "Archive",
+          "archiveTitle": "Archive the listing",
+          "archiveText": "The listing is archived and removed from search. This cannot be undone from the console.",
+          "archiveDone": "Listing archived"
+        },
+        "emptyTitle": "No listing to moderate",
+        "emptyText": "New listings awaiting moderation appear here.",
+        "lookup": "Listing identifier",
+        "offers": {
+          "title": "Service offers",
+          "detail": "Service offer",
+          "emptyTitle": "No service offers",
+          "emptyText": "This listing has no service offer.",
+          "base": "Base price",
+          "perKm": "Per km",
+          "maxWeight": "Max weight",
+          "type": "Type",
+          "deactivate": "Deactivate",
+          "deactivateTitle": "Deactivate the service offer",
+          "deactivateText": "The offer is no longer proposed to customers.",
+          "deactivateDone": "Offer deactivated",
+          "archive": "Archive",
+          "archiveTitle": "Archive the service offer",
+          "archiveText": "The offer is archived.",
+          "archiveDone": "Offer archived"
+        }
+      },
+      "reviews": {
+        "detail": "Review",
+        "cols": {
+          "rating": "Rating",
+          "comment": "Comment",
+          "client": "Customer",
+          "created": "Posted on",
+          "overall": "Overall",
+          "punctuality": "Punctuality",
+          "communication": "Communication",
+          "packaging": "Packaging",
+          "value": "Value for money",
+          "provider": "Provider",
+          "status": "Status"
+        },
+        "actions": {
+          "approve": "Approve",
+          "approveTitle": "Approve this review?",
+          "approveText": "The review is published.",
+          "approveDone": "Review approved.",
+          "reject": "Reject",
+          "rejectTitle": "Reject this review?",
+          "rejectText": "The review is not published.",
+          "rejectDone": "Review rejected.",
+          "flag": "Send back to moderation",
+          "flagTitle": "Send the review back to moderation",
+          "flagText": "The published review returns to the moderation queue.",
+          "flagDone": "Review sent back to moderation"
+        },
+        "emptyTitle": "No review to moderate",
+        "emptyText": "Pending reviews appear here.",
+        "lookup": "Review identifier"
+      },
+      "campaigns": {
+        "scope": "Show",
+        "all": "All",
+        "active": "Active",
+        "code": "Code",
+        "detail": "Campaign",
+        "emptyTitle": "No campaigns",
+        "emptyText": "No campaign matches.",
+        "lookup": "Campaign identifier",
+        "type": "Type",
+        "discount": "Discount",
+        "usage": "Uses",
+        "ends": "Ends",
+        "pause": "Pause",
+        "pauseTitle": "Pause the campaign",
+        "pauseText": "The campaign no longer applies while paused.",
+        "pauseDone": "Campaign paused",
+        "end": "End",
+        "endTitle": "End the campaign",
+        "endText": "The campaign is closed for good.",
+        "endDone": "Campaign ended"
+      },
+      "orders": {
+        "status": "Status",
+        "amount": "Amount",
+        "weight": "Weight",
+        "client": "Customer",
+        "provider": "Provider",
+        "detail": "Order",
+        "emptyTitle": "No orders",
+        "emptyText": "No order with this status.",
+        "lookup": "Order identifier",
+        "cancel": "Cancel the order",
+        "cancelTitle": "Cancel the order",
+        "cancelText": "A decision about money: the reason is required and kept in the journal.",
+        "cancelDone": "Order cancelled"
+      },
+      "contracts": {
+        "by": "Search by",
+        "party": "Person",
+        "parties": {
+          "merchant": "Merchant",
+          "provider": "Provider"
+        },
+        "contract": "Contract",
+        "discount": "Base discount",
+        "executed": "Orders executed",
+        "amount": "Total amount",
+        "merchant": "Merchant",
+        "detail": "Merchant contract",
+        "emptyTitle": "No contracts",
+        "emptyText": "Pick a person to see their contracts.",
+        "lookup": "Contract identifier",
+        "terminate": "Terminate",
+        "terminateTitle": "Terminate the contract",
+        "terminateText": "The merchant contract is terminated; the reason is kept.",
+        "terminateDone": "Contract terminated"
+      },
+      "quotes": {
+        "by": "Search by",
+        "party": "Person",
+        "parties": {
+          "client": "Customer",
+          "provider": "Provider"
+        },
+        "weight": "Weight",
+        "distance": "Distance",
+        "responses": "Responses",
+        "expires": "Expires",
+        "detail": "Quote request",
+        "emptyTitle": "No quote requests",
+        "emptyText": "Pick a person to see their quote requests.",
+        "lookup": "Request identifier",
+        "cancel": "Cancel",
+        "cancelTitle": "Cancel the quote request",
+        "cancelText": "The request is cancelled on behalf of its customer; the reason is kept.",
+        "cancelDone": "Request cancelled"
+      },
+      "stats": {
+        "listings": "Listings",
+        "orders": "Orders",
+        "completed": "Completed orders",
+        "revenue": "Revenue",
+        "providerTitle": "One provider",
+        "provider": "Provider",
+        "show": "Show"
+      }
+    },
+    "idle": {
+      "title": "Still there?",
+      "text": "You have been inactive for a while. To protect the platform, the session will close by itself if you do not answer.",
+      "connectedFor": "Signed in for",
+      "idleFor": "Inactive for",
+      "logoutIn": "Automatic sign-out in",
+      "stay": "Stay signed in",
+      "logout": "Sign out"
+    },
+    "cases": {
+      "handle": "Handle",
+      "count": "{n, plural, =0 {No requests} one {# request} other {# requests}}",
+      "emptyTitle": "Nothing to handle",
+      "emptyText": "Every request has been dealt with. This list refreshes each time you open it.",
+      "allData": "All data for this request",
+      "lookupTitle": "Open a case by its identifier",
+      "lookupOpen": "Open",
+      "matching": "{shown} of {total}"
+    },
+    "picker": {
+      "load": "Load the list: {kind}",
+      "search": "Filter {kind}…",
+      "loading": "Loading…",
+      "empty": "Nothing to suggest yet.",
+      "more": "Load more",
+      "count": "{n, plural, =0 {No items} one {# item} other {# items}}",
+      "keys": "↑↓ move · Enter choose · Esc close",
+      "noList": "The Core provides no list for this identifier: type or paste it.",
+      "pickScopeFirst": "Pick {scope} above first.",
+      "allStatuses": "All statuses",
+      "yes": "Yes",
+      "no": "No",
+      "tenantMine": "My space",
+      "tenantSessionSource": "Your session's space",
+      "tenantAnnouncementSource": "Seen in announcements",
+      "filters": {
+        "status": "Status",
+        "who": "Source"
+      },
+      "scopes": {
+        "ratedParty": "The rated person",
+        "agency": "The agency"
+      },
+      "kinds": {
+        "announcement": "Announcements",
+        "delivery": "Deliveries",
+        "freelancer": "Couriers",
+        "client": "Customers",
+        "relayPoint": "Relay points",
+        "user": "Accounts",
+        "actor": "Actors",
+        "incident": "Incidents",
+        "dispute": "Disputes",
+        "rating": "Ratings",
+        "agency": "Agencies",
+        "intake": "Intake requests",
+        "deliverer": "Agency couriers",
+        "driver": "Agency couriers",
+        "staff": "Staff",
+        "hub": "Hubs",
+        "tenant": "Spaces",
+        "role": "Roles",
+        "listing": "Listings",
+        "review": "Reviews",
+        "order": "Orders",
+        "campaign": "Campaigns",
+        "provider": "Providers",
+        "noList": "No list",
+        "freelancers": "Couriers",
+        "clients": "Customers",
+        "relayPoints": "Relay points",
+        "vehicle": "Vehicles",
+        "branch": "Branches",
+        "coreHub": "Core hubs",
+        "geoHub": "Hubs",
+        "poi": "Points of interest",
+        "assignment": "Assigned roles",
+        "freelancerOrg": "Courier organisations",
+        "tpKyc": "KYC documents"
+      },
+      "facts": {
+        "route": "Route",
+        "urgency": "Urgency",
+        "amount": "Amount",
+        "pricingMode": "Pricing mode",
+        "vehicle": "Vehicle",
+        "payment": "Payment",
+        "client": "Customer",
+        "created": "Created",
+        "recipient": "Recipient",
+        "courier": "Courier",
+        "sender": "Sender",
+        "availability": "Availability",
+        "rating": "Rating",
+        "deliveries": "Deliveries",
+        "failed": "Failures",
+        "remaining": "Deliveries left",
+        "loyalty": "Loyalty",
+        "orders": "Orders",
+        "capacity": "Parcels / capacity",
+        "deposits": "Deposits",
+        "profile": "Profile",
+        "severity": "Severity",
+        "type": "Type",
+        "blocking": "Blocking",
+        "tracking": "Tracking",
+        "description": "Description",
+        "reported": "Reported",
+        "category": "Category",
+        "priority": "Priority",
+        "claimant": "Claimant",
+        "respondent": "Respondent",
+        "evidence": "Evidence",
+        "deadline": "Deadline",
+        "filed": "Filed",
+        "comment": "Comment",
+        "rater": "Author",
+        "mission": "Mission",
+        "code": "Code",
+        "email": "Email",
+        "phone": "Phone",
+        "address": "Address",
+        "mode": "Mode",
+        "branch": "Branch",
+        "joined": "Joined",
+        "suspended": "Suspended",
+        "role": "Role",
+        "city": "City",
+        "announcements": "Announcements",
+        "source": "Origin",
+        "scope": "Scope",
+        "tenant": "Space",
+        "permissions": "Permissions",
+        "providerType": "Provider type",
+        "cities": "Cities",
+        "provider": "Provider",
+        "order": "Order",
+        "discount": "Discount",
+        "usage": "Uses",
+        "start": "Start",
+        "end": "End",
+        "weight": "Weight",
+        "actor": "Actor",
+        "name": "Name",
+        "position": "Position",
+        "verified": "Verified",
+        "user": "Account",
+        "kycLevel": "KYC level",
+        "trust": "Trust score",
+        "taxId": "Tax identifier",
+        "owner": "Owner",
+        "person": "Person",
+        "expires": "Expires",
+        "submitted": "Submitted",
+        "reviewed": "Reviewed"
+      }
+    },
+    "agencyOps": {
+      "scope": {
+        "label": "Agency",
+        "choose": "Choose an agency…",
+        "hint": "Your choice is remembered across all Agency pages.",
+        "pick": "Choose an agency to see its activity.",
+        "noneTitle": "No agency",
+        "noneText": "Agencies appear here as soon as they are registered."
+      },
+      "pages": {
+        "eyebrow": "Agency",
+        "missions": {
+          "title": "Missions and requests",
+          "description": "The agency's missions and the requests filed by customers."
+        },
+        "network": {
+          "title": "Branches and hubs",
+          "description": "The agency's branches, its relay hubs and the parcel handoffs awaiting validation."
+        },
+        "workforce": {
+          "title": "Teams",
+          "description": "The agency's couriers, contracts, associated freelancers and staff."
+        },
+        "fleet": {
+          "title": "Fleet",
+          "description": "The agency's vehicles: assignment, maintenance, retirement."
+        },
+        "money": {
+          "title": "Commissions and billing",
+          "description": "Validate and pay commissions, billing policies and mission invoices."
+        },
+        "oversight": {
+          "title": "Oversight",
+          "description": "The agency's dashboard, reports, disputes and incidents."
+        }
+      },
+      "intake": {
+        "actions": {
+          "approve": {
+            "label": "Approve",
+            "title": "Approve the request",
+            "text": "The mission is created; you may pick the courier, the vehicle and the drop-off hub.",
+            "done": "Request approved"
+          },
+          "reject": {
+            "label": "Reject",
+            "title": "Reject the request",
+            "text": "The customer is told the reason.",
+            "done": "Request rejected"
+          }
+        },
+        "delivererId": "Courier",
+        "vehicleId": "Vehicle",
+        "targetHubId": "Drop-off hub",
+        "emptyTitle": "No requests",
+        "emptyText": "No customer request is waiting for the agency.",
+        "detail": "Customer request",
+        "mode": "Mode",
+        "branch": "Branch",
+        "reference": "Reference"
+      },
+      "missions": {
+        "tabs": {
+          "missions": "Missions",
+          "intake": "Customer requests"
+        },
+        "actions": {
+          "assign": {
+            "label": "Assign",
+            "title": "Assign the mission",
+            "text": "Choose the courier (and the vehicle).",
+            "done": "Mission assigned"
+          },
+          "reassign": {
+            "label": "Reassign",
+            "title": "Reassign the mission",
+            "text": "The mission moves to another courier.",
+            "done": "Mission reassigned"
+          },
+          "reschedule": {
+            "label": "Reschedule",
+            "title": "Reschedule the mission",
+            "text": "Set the new pickup date.",
+            "done": "Mission rescheduled"
+          },
+          "cancel": {
+            "label": "Cancel",
+            "title": "Cancel the mission",
+            "text": "The reason is kept.",
+            "done": "Mission cancelled"
+          }
+        },
+        "status": "Status",
+        "delivererId": "Courier",
+        "vehicleId": "Vehicle",
+        "newScheduledAt": "New date",
+        "emptyTitle": "No missions",
+        "emptyText": "No mission matches.",
+        "scheduled": "Scheduled",
+        "quoted": "Amount",
+        "deliverer": "Courier",
+        "unassigned": "Unassigned",
+        "distance": "Distance",
+        "recipient": "Recipient",
+        "weight": "Weight",
+        "vehicle": "Vehicle",
+        "hub": "Target hub",
+        "created": "Created",
+        "lookup": "Mission identifier"
+      },
+      "branches": {
+        "actions": {
+          "assignManager": {
+            "label": "Assign a manager",
+            "title": "Assign the branch manager",
+            "text": "Choose the manager's account.",
+            "done": "Manager assigned"
+          },
+          "clearManager": {
+            "label": "Remove the manager",
+            "title": "Remove the manager",
+            "text": "The branch will have no manager.",
+            "done": "Manager removed"
+          },
+          "reopen": {
+            "label": "Reopen",
+            "title": "Reopen the branch",
+            "text": "The branch resumes activity.",
+            "done": "Branch reopened"
+          },
+          "close": {
+            "label": "Close",
+            "title": "Close the branch",
+            "text": "The branch is closed.",
+            "done": "Branch closed"
+          }
+        },
+        "managerId": "Manager",
+        "emptyTitle": "No branches",
+        "emptyText": "This agency has no branch.",
+        "detail": "Branch",
+        "manager": "Manager",
+        "noManager": "None",
+        "city": "Location",
+        "created": "Created",
+        "lookup": "Branch identifier"
+      },
+      "handoffs": {
+        "actions": {
+          "approve": {
+            "label": "Approve",
+            "title": "Approve the handoff",
+            "text": "You approve on behalf of the hub operator.",
+            "done": "Handoff approved"
+          },
+          "reject": {
+            "label": "Reject",
+            "title": "Reject the handoff",
+            "text": "The reason is kept.",
+            "done": "Handoff rejected"
+          }
+        },
+        "title": "Handoffs to validate",
+        "emptyTitle": "No pending handoff",
+        "emptyText": "The hub operator has nothing to validate.",
+        "detail": "Handoff",
+        "type": "Type",
+        "requester": "Requester",
+        "created": "Created"
+      },
+      "hubs": {
+        "actions": {
+          "open": {
+            "label": "Open",
+            "title": "Open the hub",
+            "text": "The hub accepts parcels again.",
+            "done": "Hub opened"
+          },
+          "close": {
+            "label": "Close",
+            "title": "Close the hub",
+            "text": "The hub no longer accepts parcels.",
+            "done": "Hub closed"
+          },
+          "configure": {
+            "label": "Configure",
+            "title": "Configure the hub",
+            "text": "Name, capacity, retention delay and opening hours.",
+            "done": "Hub configured"
+          },
+          "attachBranch": {
+            "label": "Attach to a branch",
+            "title": "Attach to a branch",
+            "text": "Choose the branch.",
+            "done": "Hub attached"
+          },
+          "assignOperator": {
+            "label": "Assign the operator",
+            "title": "Assign the hub operator",
+            "text": "The operator account that validates handoffs.",
+            "done": "Operator assigned"
+          }
+        },
+        "name": "Name",
+        "capacity": "Capacity (units)",
+        "retention": "Retention delay (h)",
+        "openingHours": "Opening hours",
+        "branchId": "Branch",
+        "operatorUserId": "Operator account",
+        "operatorEmail": "Operator email",
+        "operatorName": "Operator name",
+        "emptyTitle": "No hubs",
+        "emptyText": "This agency has no relay hub.",
+        "detail": "Relay hub",
+        "occupancy": "Occupancy",
+        "operator": "Operator",
+        "noOperator": "None",
+        "created": "Created",
+        "status": "Status",
+        "free": "Free space",
+        "address": "Address",
+        "coreHub": "Core hub",
+        "noCoreHub": "Not linked to the core yet",
+        "lookup": "Hub identifier",
+        "expired": {
+          "title": "Process expired parcels",
+          "text": "Processes parcels whose retention delay has passed, for every hub in this space.",
+          "confirm": "Process",
+          "done": "Expired parcels processed"
+        }
+      },
+      "network": {
+        "tabs": {
+          "hubs": "Relay hubs",
+          "branches": "Branches"
+        }
+      },
+      "deliverers": {
+        "actions": {
+          "suspend": {
+            "label": "Suspend",
+            "title": "Suspend the courier",
+            "text": "The courier no longer receives missions.",
+            "done": "Courier suspended"
+          },
+          "reactivate": {
+            "label": "Reactivate",
+            "title": "Reactivate the courier",
+            "text": "The courier can receive missions again.",
+            "done": "Courier reactivated"
+          },
+          "changeBranch": {
+            "label": "Change branch",
+            "title": "Change branch",
+            "text": "Choose the courier's new branch.",
+            "done": "Branch changed"
+          },
+          "endContract": {
+            "label": "End the contract",
+            "title": "End the active contract",
+            "text": "The courier's active contract ends.",
+            "done": "Contract ended"
+          }
+        },
+        "branchId": "Branch",
+        "emptyTitle": "No couriers",
+        "emptyText": "This agency has no courier.",
+        "detail": "Courier",
+        "branch": "Branch",
+        "joined": "Joined",
+        "lookup": "Courier identifier"
+      },
+      "staff": {
+        "actions": {
+          "suspend": {
+            "label": "Suspend",
+            "title": "Suspend the member",
+            "text": "Their access is suspended.",
+            "done": "Member suspended"
+          },
+          "reactivate": {
+            "label": "Reactivate",
+            "title": "Reactivate the member",
+            "text": "Their access is restored.",
+            "done": "Member reactivated"
+          }
+        },
+        "emptyTitle": "No staff",
+        "emptyText": "This agency has no registered staff.",
+        "detail": "Staff member",
+        "role": "Role",
+        "lookup": "Member identifier",
+        "notFound": "No member with this identifier in this agency."
+      },
+      "contracts": {
+        "actions": {
+          "renew": {
+            "label": "Renew",
+            "title": "Renew the contract",
+            "text": "Set the new end date.",
+            "done": "Contract renewed"
+          },
+          "remuneration": {
+            "label": "Change pay",
+            "title": "Change the pay",
+            "text": "Base salary and commission rate.",
+            "done": "Pay changed"
+          },
+          "end": {
+            "label": "End",
+            "title": "End the contract",
+            "text": "This courier's active contract ends.",
+            "done": "Contract ended"
+          }
+        },
+        "endDate": "New end date",
+        "baseSalary": "Base salary",
+        "commissionRate": "Commission rate",
+        "commissionHint": "As the Core defines it (e.g. 0.15).",
+        "emptyTitle": "No contracts",
+        "emptyText": "No courier contract in this agency.",
+        "detail": "Contract",
+        "openEnded": "open-ended",
+        "deliverer": "Courier"
+      },
+      "freelancers": {
+        "actions": {
+          "pause": {
+            "label": "Pause",
+            "title": "Pause the association",
+            "text": "The freelancer no longer receives the agency's missions.",
+            "done": "Association paused"
+          },
+          "end": {
+            "label": "End",
+            "title": "End the association",
+            "text": "The association ends on the chosen date (today if empty).",
+            "done": "Association ended"
+          },
+          "cancel": {
+            "label": "Cancel",
+            "title": "Cancel the association",
+            "text": "The association is cancelled.",
+            "done": "Association cancelled"
+          }
+        },
+        "endDate": "End date",
+        "endDateHint": "Optional.",
+        "emptyTitle": "No associated freelancers",
+        "emptyText": "No freelancer is associated with this agency.",
+        "detail": "Association",
+        "association": "Associated freelancer",
+        "commissionRate": "Commission rate",
+        "start": "Start",
+        "end": "End"
+      },
+      "workforce": {
+        "tabs": {
+          "deliverers": "Couriers",
+          "contracts": "Contracts",
+          "freelancers": "Freelancers",
+          "staff": "Staff"
+        }
+      },
+      "fleet": {
+        "actions": {
+          "assign": {
+            "label": "Assign",
+            "title": "Assign the vehicle",
+            "text": "Choose the courier.",
+            "done": "Vehicle assigned"
+          },
+          "unassign": {
+            "label": "Release",
+            "title": "Release the vehicle",
+            "text": "The vehicle becomes available again.",
+            "done": "Vehicle released"
+          },
+          "maintenance": {
+            "label": "Send to maintenance",
+            "title": "Send to maintenance",
+            "text": "The vehicle can no longer be assigned.",
+            "done": "Vehicle in maintenance"
+          },
+          "returnFromMaintenance": {
+            "label": "Back from maintenance",
+            "title": "Back from maintenance",
+            "text": "The vehicle is available again.",
+            "done": "Vehicle available"
+          },
+          "retire": {
+            "label": "Retire",
+            "title": "Retire the vehicle from the fleet",
+            "text": "The vehicle leaves the fleet.",
+            "done": "Vehicle retired"
+          }
+        },
+        "status": "Status",
+        "delivererId": "Courier",
+        "emptyTitle": "No vehicles",
+        "emptyText": "No vehicle matches.",
+        "detail": "Vehicle",
+        "type": "Type",
+        "deliverer": "Courier",
+        "unassigned": "Free",
+        "source": "Source",
+        "assignedAt": "Assigned",
+        "maintenanceSince": "In maintenance since",
+        "fleetman": "FleetMan identifier",
+        "coreVehicle": "Core vehicle",
+        "lookup": "Vehicle identifier"
+      },
+      "commissions": {
+        "actions": {
+          "validate": {
+            "label": "Validate",
+            "title": "Validate the commission",
+            "text": "The calculated commission is validated; it can then be paid.",
+            "done": "Commission validated"
+          },
+          "pay": {
+            "label": "Pay",
+            "title": "Pay the commission",
+            "text": "The amount leaves the agency wallet. This cannot be undone.",
+            "done": "Commission paid"
+          },
+          "dispute": {
+            "label": "Dispute",
+            "title": "Dispute the commission",
+            "text": "The commission is marked disputed; the reason is kept.",
+            "done": "Commission disputed"
+          }
+        },
+        "payNote": "Paying a commission moves money out of the agency wallet. The Core does not yet write this decision to the administration journal: record your reasoning elsewhere for now.",
+        "status": "Status",
+        "emptyTitle": "No commissions",
+        "emptyText": "No commission with this status.",
+        "detail": "Commission",
+        "deliverer": "Courier",
+        "mission": "Mission",
+        "paidAt": "Paid",
+        "lookup": "Commission identifier"
+      },
+      "policies": {
+        "actions": {
+          "activate": {
+            "label": "Activate",
+            "title": "Activate the policy",
+            "text": "This policy becomes the one used for the agency's estimates.",
+            "done": "Policy activated"
+          },
+          "archive": {
+            "label": "Archive",
+            "title": "Archive the policy",
+            "text": "The policy is no longer used.",
+            "done": "Policy archived"
+          }
+        },
+        "emptyTitle": "No policies",
+        "emptyText": "This agency has no billing policy.",
+        "detail": "Billing policy",
+        "base": "Base price",
+        "perKm": "Per km",
+        "perKg": "Per kg",
+        "min": "Minimum"
+      },
+      "invoices": {
+        "emptyTitle": "No invoices",
+        "emptyText": "No mission invoice has been issued.",
+        "detail": "Invoice",
+        "mission": "Mission",
+        "lookup": "Invoice identifier"
+      },
+      "money": {
+        "tabs": {
+          "commissions": "Commissions",
+          "policies": "Billing policies",
+          "invoices": "Invoices"
+        }
+      },
+      "disputes": {
+        "emptyTitle": "No disputes",
+        "emptyText": "No customer dispute in this agency.",
+        "detail": "Dispute",
+        "category": "Category",
+        "priority": "Priority",
+        "filed": "Filed"
+      },
+      "incidents": {
+        "emptyTitle": "No incidents",
+        "emptyText": "No delivery incident in this agency.",
+        "detail": "Incident",
+        "type": "Type",
+        "reported": "Reported"
+      },
+      "dashboard": {
+        "sections": {
+          "dashboard": "Dashboard",
+          "reports": "Reports",
+          "settings": "Settings"
+        }
+      },
+      "oversight": {
+        "tabs": {
+          "dashboard": "Dashboard",
+          "disputes": "Disputes",
+          "incidents": "Incidents"
+        }
+      }
+    },
+    "relayHubs": {
+      "eyebrow": "Relay points",
+      "title": "Core hubs",
+      "description": "Relay hub approval: approve, reject, suspend, reactivate, revoke, correct occupancy.",
+      "tabs": {
+        "agency": "An agency's hubs",
+        "byId": "By identifier",
+        "poi": "Points of interest"
+      },
+      "coreRecord": "Hub record in the core",
+      "emptyTitle": "No hub linked to the core",
+      "emptyText": "This agency's hubs have no core hub yet.",
+      "detail": "Relay hub",
+      "occupancy": "Occupancy",
+      "coreHub": "Core hub",
+      "created": "Created",
+      "actions": {
+        "approve": {
+          "label": "Approve",
+          "title": "Approve the hub",
+          "text": "The hub is approved by the platform.",
+          "done": "Hub approved"
+        },
+        "reject": {
+          "label": "Reject",
+          "title": "Reject the hub",
+          "text": "The reason is kept and communicated.",
+          "done": "Hub rejected"
+        },
+        "suspend": {
+          "label": "Suspend",
+          "title": "Suspend the hub",
+          "text": "The hub accepts no parcels while suspended.",
+          "done": "Hub suspended"
+        },
+        "reactivate": {
+          "label": "Reactivate",
+          "title": "Reactivate the hub",
+          "text": "The hub resumes activity.",
+          "done": "Hub reactivated"
+        },
+        "revoke": {
+          "label": "Revoke",
+          "title": "Revoke the hub's approval",
+          "text": "A heavy decision: the hub loses its approval. A reason is required.",
+          "done": "Approval revoked"
+        },
+        "occupancy": {
+          "label": "Correct occupancy",
+          "title": "Correct the hub's occupancy",
+          "text": "Sets the number of parcels present by hand.",
+          "done": "Occupancy corrected"
+        },
+        "newOccupancy": "Parcels present"
+      },
+      "byId": {
+        "tenantId": "Space (tenant)",
+        "hubId": "Core hub identifier"
+      },
+      "poi": {
+        "title": "Verify a point of interest",
+        "text": "Marks the point of interest as verified.",
+        "confirm": "Verify",
+        "done": "Point of interest verified",
+        "tenantId": "Space (tenant)",
+        "poiId": "Point of interest identifier"
+      }
+    },
+    "marketPages": {
+      "eyebrow": "Market",
+      "orders": {
+        "title": "Orders",
+        "description": "Marketplace orders by status; cancelling requires a reason."
+      },
+      "campaigns": {
+        "title": "Campaigns",
+        "description": "Promotional campaigns: pause or end."
+      },
+      "contracts": {
+        "title": "Contracts and quotes",
+        "description": "Merchant contracts and quote requests, by person."
+      },
+      "stats": {
+        "title": "Indicators",
+        "description": "Marketplace overview and figures per provider."
+      }
+    },
+    "states": {
+      "loading": "Loading…",
+      "slow": {
+        "title": "This is taking longer than expected",
+        "text": "The Core is answering slowly. You can keep browsing.",
+        "verySlow": "Still waiting. If nothing comes back, a “Retry” button will be offered.",
+        "writeTitle": "Your request is being processed",
+        "writeText": "Do not send it a second time and keep this page open.",
+        "elapsed": "{seconds} s",
+        "dismiss": "Hide"
+      },
+      "error": {
+        "generic": "Could not load",
+        "forbidden": "Access denied",
+        "missing": "Not found, or this route is not available",
+        "offline": "The service is not responding",
+        "stale": "Refresh failed: the data shown is the previous one",
+        "retry": "Retry"
+      },
+      "search": {
+        "placeholder": "Search this list…",
+        "placeholderPage": "Search the page shown…",
+        "clear": "Clear search",
+        "matches": "{shown} of {total} results",
+        "noneTitle": "No result for “{query}”",
+        "noneText": "Check the spelling or try fewer words.",
+        "noneOnPage": "The search covers the page shown: also try the next pages or the filters."
+      },
+      "outcome": {
+        "dismiss": "Close"
+      }
+    },
+    "parcels": {
+      "eyebrow": "Activity",
+      "title": "Parcels",
+      "description": "Every parcel on the platform: where it is, its deliveries and those that need your help.",
+      "detail": "Parcel",
+      "openDispute": "Open dispute",
+      "deliveries": "Deliveries of this parcel",
+      "noDelivery": "No delivery for this parcel.",
+      "tabs": {
+        "all": "All parcels",
+        "support": "Support queue"
+      },
+      "stats": {
+        "total": "Parcels",
+        "inTransit": "In transit",
+        "disputed": "Under dispute",
+        "blocked": "Blocked returns",
+        "blockedHint": "After {max} failed returns"
+      },
+      "filters": {
+        "status": "Status",
+        "trackingCode": "Tracking code",
+        "disputed": "Dispute",
+        "any": "All",
+        "yes": "With an open dispute",
+        "no": "Without dispute",
+        "queue": "Reason"
+      },
+      "queues": {
+        "RETURN_BLOCKED": "Blocked returns",
+        "RETURN_GUARANTEE": "Return guarantees to handle",
+        "UNPUBLISHED_RETURN_DRAFT": "Unpublished returns"
+      },
+      "cols": {
+        "code": "Tracking code",
+        "designation": "Designation",
+        "status": "Status",
+        "route": "Route",
+        "recipient": "Recipient",
+        "created": "Created",
+        "subject": "Subject"
+      },
+      "fields": {
+        "weight": "Weight",
+        "handling": "Handling",
+        "fragile": "Fragile",
+        "perishable": "Perishable",
+        "sender": "Sender",
+        "custody": "Held by",
+        "failedReturns": "Failed returns"
+      },
+      "dispute": {
+        "title": "This parcel is under dispute",
+        "text": "Return to sender, loss or damage are decided by ruling on the dispute",
+        "open": "Open disputes"
+      },
+      "statusLabels": {
+        "CREATED": "Created",
+        "ASSIGNED": "Assigned",
+        "PICKED_UP": "Picked up",
+        "DELIVERED": "Delivered"
+      },
+      "disputes": "Disputes on this parcel",
+      "incidents": "Incidents on this parcel",
+      "decisions": {
+        "order_return": "Order the return",
+        "declare_lost": "Declare lost",
+        "declare_damaged": "Declare damaged"
+      }
+    },
+    "chat": {
+      "eyebrow": "Moderation",
+      "title": "Chat",
+      "description": "Reports waiting for a decision, and every conversation on the platform.",
+      "stats": {
+        "reports": "Open reports",
+        "reportsHint": "Waiting for a decision",
+        "conversations": "Conversations",
+        "conversationsHint": "{open} open · {closed} closed",
+        "messages": "Messages",
+        "messagesHint": "{n} in the last 24 h",
+        "removed": "Removed messages"
+      },
+      "tabs": {
+        "reports": "Reports",
+        "conversations": "Conversations"
+      },
+      "reports": {
+        "filter": "Status",
+        "all": "All",
+        "status": {
+          "OPEN": "To decide",
+          "RESOLVED": "Message removed",
+          "DISMISSED": "Dismissed"
+        },
+        "detail": "Report",
+        "reason": "Reason for the report",
+        "reporter": "Reported by",
+        "author": "Message author",
+        "filed": "Reported on",
+        "resolved": "Decision",
+        "emptyTitle": "No report",
+        "emptyText": "Messages reported by users show up here.",
+        "actions": {
+          "dismiss": "Dismiss",
+          "dismissTitle": "Dismiss this report?",
+          "dismissText": "The message stays visible. The reason is journaled.",
+          "dismissDone": "Report dismissed.",
+          "remove": "Remove the message",
+          "removeTitle": "Remove the reported message?",
+          "removeText": "Its text disappears for the participants; the Core keeps the original in the journal. The reason is journaled.",
+          "removeDone": "Message removed."
+        }
+      },
+      "conversations": {
+        "status": {
+          "OPEN": "Open",
+          "CLOSED": "Closed"
+        },
+        "filters": {
+          "status": "Status",
+          "all": "All",
+          "participant": "Participant",
+          "announcement": "Announcement"
+        },
+        "searchHint": "Search covers identifiers (subject, thread, participants), never the text of messages.",
+        "cols": {
+          "context": "Type",
+          "status": "Status",
+          "messages": "Messages",
+          "reports": "Reports",
+          "activity": "Last activity"
+        },
+        "contexts": {
+          "NEGOTIATION": "Announcement negotiation"
+        },
+        "contextId": "Subject",
+        "thread": "Thread (courier)",
+        "created": "Created on",
+        "actions": {
+          "close": "Close the conversation",
+          "closeTitle": "Close this conversation?",
+          "closeText": "Nobody will be able to post until it is reopened. The reason is journaled.",
+          "closeDone": "Conversation closed.",
+          "reopen": "Reopen the conversation",
+          "reopenTitle": "Reopen this conversation?",
+          "reopenText": "Participants will be able to post again. The reason is journaled.",
+          "reopenDone": "Conversation reopened."
+        },
+        "listTitle": "All conversations"
+      },
+      "reader": {
+        "title": "Messages",
+        "audited": "Reading a conversation is journaled, with your reason and the number of messages seen.",
+        "reason": "Reason for reading",
+        "reasonHint": "At least 3 characters",
+        "read": "Read the messages",
+        "emptyTitle": "No message",
+        "emptyText": "This conversation holds no message.",
+        "reported": "Reported message",
+        "remove": "Remove",
+        "removeTitle": "Remove this message?",
+        "removeText": "Its text disappears for the participants; the Core keeps the original in the journal.",
+        "removed": "Message removed.",
+        "removedText": "Message removed by moderation.",
+        "attachment": "Attachment",
+        "roles": {
+          "CLIENT": "Customer",
+          "FREELANCER": "Courier"
+        }
+      },
+      "unavailable": "This Core does not offer chat administration yet.",
+      "unavailableLink": "Read a negotiation from the Moderation page"
+    },
+    "apps": {
+      "title": "Apps",
+      "tiibntick": "TiiBnTick",
+      "yowyob": "Yowyob",
+      "switch": "Switch organisation"
+    },
+    "workspace": {
+      "title": "Switch organisation",
+      "text": "No need to sign in again. The console reloads in the chosen context.",
+      "portal": "Choose on Yowyob One ID",
+      "unsupported": "The Kernel cannot switch from here yet: use Yowyob One ID.",
+      "empty": "No organisation",
+      "emptyText": "Your account belongs to no organisation.",
+      "whole": "Whole organisation",
+      "open": "Open",
+      "noOrganization": "Workspace without organisation",
+      "current": "Current context",
+      "notEligible": "This organisation does not open this application.",
+      "errors": {
+        "NOT_PLATFORM_ADMIN": "This account is not a platform administrator in that context. You stay where you are.",
+        "CORE_UNAVAILABLE": "The Core does not answer, so your rights cannot be checked. You stay where you are.",
+        "KERNEL_UNREACHABLE": "Yowyob does not answer. Try again.",
+        "generic": "The switch failed."
+      }
+    }
+  }
+}

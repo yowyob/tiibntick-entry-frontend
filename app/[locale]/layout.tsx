@@ -3,10 +3,9 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing, type Locale } from '@/i18n/routing'
-import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
-import CookieConsent from '@/components/layout/CookieConsent'
 import { SiteConfigProvider } from '@/components/providers/SiteConfigProvider'
+import { ThemeProvider } from '@/components/providers/ThemeProvider'
+import { THEME_INIT_SCRIPT } from '@/lib/theme'
 import { getSiteConfig } from '@/lib/site-config'
 import '../globals.css'
 
@@ -37,15 +36,17 @@ export default async function LocaleLayout({ children, params }: Props) {
   const siteConfig = getSiteConfig()
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <SiteConfigProvider config={siteConfig}>
-            <Navbar />
-            <main className="min-h-screen">{children}</main>
-            <Footer />
-            <CookieConsent />
-          </SiteConfigProvider>
+          <ThemeProvider>
+            <SiteConfigProvider config={siteConfig}>
+              {children}
+            </SiteConfigProvider>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -28,8 +28,6 @@ function getCtaUrls(slug: PlatformSlug, urls: ReturnType<typeof useSiteConfig>['
       return { primary: platformUrls.go.register, secondary: platformUrls.go.login, primaryExternal: true, secondaryExternal: true }
     case 'point':
       return { primary: platformUrls.point.register, secondary: urls.coreDocs, primaryExternal: true, secondaryExternal: true }
-    case 'freelancer':
-      return { primary: platformUrls.freelancer.register, secondary: platformUrls.freelancer.login, primaryExternal: true, secondaryExternal: true }
   }
 }
 
@@ -124,7 +122,7 @@ export default function PlatformLandingDetail({ slug }: { slug: PlatformSlug }) 
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-surface">
         <div className="container-main">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className={clsx('font-semibold text-sm uppercase tracking-wider mb-3', theme.text)}>
@@ -202,7 +200,7 @@ export default function PlatformLandingDetail({ slug }: { slug: PlatformSlug }) 
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-surface">
         <div className="container-main text-center max-w-2xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight mb-4">
             {t('cta.title')}

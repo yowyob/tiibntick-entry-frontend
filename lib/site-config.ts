@@ -37,8 +37,8 @@ export type SiteConfig = {
 const HOST = {
   agency: 'https://tiibntick-agency.yowyob.com',
   link: 'https://tiibntick-link.yowyob.com',
-  go: 'https://tiibntick-go.yowyob.com',
-  point: 'https://tiibntick-point.yowyob.com',
+  go: 'https://tiigo.yowyob.com',
+  point: 'https://tiipoint.yowyob.com',
   market: 'https://tiibntick-market.yowyob.com',
 } as const
 
@@ -48,7 +48,7 @@ function env(key: string, fallback: string): string {
 }
 
 function platformUrls(
-  prefix: 'LINK' | 'GO' | 'AGENCY' | 'POINT' | 'FREELANCER' | 'MARKET',
+  prefix: 'LINK' | 'GO' | 'AGENCY' | 'POINT' | 'MARKET',
   base: string,
 ): PlatformUrlSet {
   return {
@@ -85,8 +85,6 @@ export function getSiteConfig(): SiteConfig {
       go: platformUrls('GO', HOST.go),
       agency: platformUrls('AGENCY', HOST.agency),
       point: platformUrls('POINT', HOST.point),
-      // Freelancer = même plateforme que Go
-      freelancer: platformUrls('FREELANCER', HOST.go),
       market: platformUrls('MARKET', HOST.market),
     },
     seasonalNoel: process.env.NEXT_PUBLIC_SEASONAL_THEME === 'noel',

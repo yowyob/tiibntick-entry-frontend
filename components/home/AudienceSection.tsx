@@ -9,7 +9,7 @@ export default function AudienceSection() {
   const icons = useAccountTypeIcons()
 
   return (
-    <section className="section-padding bg-white">
+    <section className="section-padding bg-surface">
       <div className="container-main">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="text-brand-600 font-semibold text-sm uppercase tracking-wider mb-3">

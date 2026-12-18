@@ -1,0 +1,2941 @@
+{
+  "admin": {
+    "meta": {
+      "title": "Administration — TiiBnTick",
+      "description": "Console d'administration de la plateforme TiiBnTick."
+    },
+    "role": "Administrateur plateforme",
+    "logout": "Se déconnecter",
+    "config": {
+      "title": "Configuration requise",
+      "text": "La plateforme d'administration n'est pas encore reliée au Core TiiBnTick : certaines variables d'environnement serveur sont absentes.",
+      "hint": "Renseignez TNT_CORE_URL, TNT_ADMIN_CLIENT_ID, TNT_ADMIN_API_KEY et ADMIN_SESSION_SECRET, puis redémarrez l'application."
+    },
+    "shell": {
+      "tag": "Administration",
+      "role": "Administrateur plateforme",
+      "logout": "Se déconnecter",
+      "backToSite": "Retour au site",
+      "breadcrumbRoot": "Administration"
+    },
+    "nav": {
+      "overview": "Vue d'ensemble",
+      "audit": "Journal d'audit",
+      "deliveries": "Livraisons",
+      "announcements": "Annonces",
+      "couriers": "Livreurs",
+      "customers": "Clients",
+      "relayPoints": "Points relais",
+      "agencies": "Agences",
+      "money": "Argent",
+      "billingTemplates": "Modèles de facturation",
+      "moderation": "Modération",
+      "administrators": "Administrateurs",
+      "platformClients": "Clients plateforme",
+      "access": "Rôles et accès",
+      "settings": "Paramètres",
+      "notifications": "Notifications",
+      "messages": "Textes et traductions",
+      "operations": "Opérations",
+      "groups": {
+        "overview": "Pilotage",
+        "operations": "Activité",
+        "finance": "Finances",
+        "moderation": "Modération",
+        "platform": "Plateforme",
+        "agency": "Agency",
+        "relay": "Point relais",
+        "market": "Market"
+      },
+      "compliance": "Conformité",
+      "disputes": "Litiges et incidents",
+      "marketplace": "Offres et avis",
+      "agencyMissions": "Missions et demandes",
+      "agencyNetwork": "Antennes et hubs",
+      "agencyWorkforce": "Équipes",
+      "agencyFleet": "Flotte",
+      "agencyFinance": "Commissions et facturation",
+      "agencyOversight": "Supervision",
+      "relayHubs": "Hubs du cœur",
+      "marketOrders": "Commandes",
+      "marketCampaigns": "Campagnes",
+      "marketContracts": "Contrats et devis",
+      "marketStats": "Indicateurs",
+      "parcels": "Colis",
+      "chat": "Chat"
+    },
+    "common": {
+      "all": "Tous",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "copy": "Copier",
+      "copied": "Copié",
+      "details": "Détails",
+      "done": "Terminé",
+      "open": "Ouvrir",
+      "refresh": "Actualiser",
+      "retry": "Réessayer",
+      "seeAll": "Tout voir",
+      "yes": "Oui",
+      "no": "Non",
+      "next": "Suivant",
+      "previous": "Précédent",
+      "page": "Page {page}",
+      "results": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+      "showRaw": "Afficher les données brutes",
+      "hideRaw": "Masquer les données brutes",
+      "loadFailed": "Impossible de charger les données",
+      "emptyTitle": "Rien à afficher",
+      "emptyText": "Aucun élément ne correspond à ces critères.",
+      "fieldsRequired": "Renseignez tous les champs obligatoires.",
+      "reasonRequired": "Motif (obligatoire)",
+      "reasonOptional": "Motif (facultatif)",
+      "reasonHint": "Ce motif est conservé dans le journal d'audit, avec votre identifiant et l'heure de l'action.",
+      "partialLoad": "Chargement partiel",
+      "partialLoadText": "Certaines données n'ont pas pu être chargées. Le reste de la page reste exact.",
+      "invalidUuid": "Identifiant invalide (UUID attendu).",
+      "invalidNumber": "Saisissez un nombre.",
+      "save": "Enregistrer",
+      "sending": "Envoi de la demande…",
+      "refused": "La demande n’a pas abouti",
+      "matching": "{shown} sur {total}"
+    },
+    "fields": {
+      "yes": "Oui",
+      "no": "Non",
+      "id": "Identifiant",
+      "status": "Statut",
+      "createdAt": "Créé le",
+      "updatedAt": "Modifié le",
+      "created_at": "Créé le",
+      "updated_at": "Modifié le",
+      "name": "Nom",
+      "title": "Titre",
+      "tracking_code": "Code de suivi",
+      "commercialName": "Nom commercial",
+      "availabilityStatus": "Disponibilité",
+      "totalDeliveries": "Livraisons",
+      "totalOrders": "Commandes",
+      "loyaltyStatus": "Fidélité",
+      "parcelCapacity": "Capacité (colis)",
+      "parcelsHeld": "Colis détenus",
+      "totalDeposits": "Dépôts",
+      "agreed_amount": "Montant convenu",
+      "agreed_currency": "Devise",
+      "delivery_person_id": "Livreur",
+      "pickup_city": "Ville de collecte",
+      "delivery_city": "Ville de livraison",
+      "reason": "Motif",
+      "description": "Description"
+    },
+    "status": {
+      "PENDING": "En attente",
+      "APPROVED": "Approuvé",
+      "SUSPENDED": "Suspendu",
+      "REJECTED": "Refusé",
+      "REVOKED": "Révoqué",
+      "ACTIVE": "Actif",
+      "INACTIVE": "Inactif",
+      "DECOMMISSIONED": "Retiré",
+      "ROTATING": "En rotation",
+      "EXPIRED": "Expiré",
+      "CREATED": "Créée",
+      "ASSIGNED": "Attribuée",
+      "PICKED_UP": "Collectée",
+      "IN_TRANSIT": "En transit",
+      "AT_RELAY_HUB": "En point relais",
+      "OUT_FOR_DELIVERY": "En cours de livraison",
+      "DELIVERY_ATTEMPT_FAILED": "Tentative échouée",
+      "DELIVERED": "Livrée",
+      "FAILED": "Échec",
+      "CANCELLED": "Annulée",
+      "INCIDENT_REPORTED": "Incident signalé",
+      "PAUSED_BY_INCIDENT": "Suspendue (incident)",
+      "INCIDENT_HANDOVER": "Reprise après incident",
+      "DRAFT": "Brouillon",
+      "PUBLISHED": "Publiée",
+      "IN_NEGOTIATION": "En négociation",
+      "COMPLETED": "Terminée",
+      "OPEN": "Ouverte",
+      "REPAID": "Remboursée",
+      "HELD": "Séquestrée",
+      "FROZEN": "Gelée",
+      "RELEASED": "Libérée",
+      "REFUNDED": "Remboursée",
+      "POSTED": "Comptabilisée",
+      "VALIDATED": "Validée",
+      "SKIPPED": "Ignorée",
+      "SUCCESS": "Réussi",
+      "INVALID_KEY": "Clé invalide",
+      "UNKNOWN_CLIENT": "Client inconnu",
+      "FORBIDDEN_SCOPE": "Portée refusée",
+      "AVAILABLE": "Disponible",
+      "BUSY": "Occupé",
+      "OFFLINE": "Hors ligne",
+      "PROVISIONED": "Provisionné",
+      "UNDER_REVIEW": "En examen",
+      "MEDIATION": "En médiation",
+      "ESCALATED": "Escaladé",
+      "PENDING_COMPENSATION": "Indemnité à verser",
+      "RESOLVED": "Résolu",
+      "CLOSED": "Clôturé",
+      "PENDING_AGENCY_ASSIGNMENT": "Sans agence",
+      "AGENCY_HANDLING": "Pris en charge",
+      "AWAITING_HANDOVER": "Attente de relais",
+      "AUTO_RESOLUTION_FAILED": "Résolution auto échouée",
+      "REPORTED": "Signalé",
+      "TRIAGED": "Trié",
+      "PENDING_CONFIRMATION": "À confirmer",
+      "ACKNOWLEDGED": "Pris en compte",
+      "PENDING_REVIEW": "À examiner",
+      "VERIFIED": "Vérifié",
+      "FLAGGED": "Signalé",
+      "DELIVERY_FAILED": "Remise échouée",
+      "UNDER_DISPUTE": "En litige",
+      "RETURNED": "Retourné",
+      "RETURN_REQUESTED": "Retour demandé",
+      "RETURN_IN_TRANSIT": "Retour en route",
+      "LOST": "Perdu",
+      "DAMAGED": "Avarié",
+      "OUTBOUND": "Aller",
+      "RETURN": "Retour",
+      "REDELIVERY": "Nouvelle livraison",
+      "SENDER": "Expéditeur",
+      "COURIER": "Livreur",
+      "RELAY": "Point relais",
+      "RECIPIENT": "Destinataire",
+      "NONE": "Personne",
+      "NOT_HANDLED": "Non prise en charge",
+      "CAPTURED": "Prélevée"
+    },
+    "login": {
+      "metaTitle": "Connexion — Administration TiiBnTick",
+      "tag": "Administration",
+      "back": "Retour au choix de plateforme",
+      "eyebrow": "Accès restreint",
+      "title": "Connexion à l'administration",
+      "subtitle": "Utilisez votre compte TiiBnTick. Seuls les administrateurs de la plateforme peuvent entrer.",
+      "email": "Adresse e-mail ou identifiant",
+      "password": "Mot de passe",
+      "signIn": "Se connecter",
+      "mfaTitle": "Vérification en deux étapes",
+      "mfaText": "Saisissez le code à 6 chiffres envoyé par {channel}.",
+      "channelEmail": "e-mail",
+      "code": "Code de vérification",
+      "devCode": "Code de test : {code}",
+      "verify": "Valider",
+      "contextTitle": "Choisissez votre espace",
+      "contextText": "Votre compte est rattaché à plusieurs espaces. Sélectionnez celui d'administration.",
+      "changeAccount": "Utiliser un autre compte",
+      "restricted": "Chaque action d'administration est enregistrée dans un journal immuable.",
+      "panelTitle": "Piloter TiiBnTick avec méthode.",
+      "points": {
+        "journal": {
+          "title": "Journal immuable",
+          "text": "Qui a fait quoi, sur quel objet, et à quelle heure : rien n'est effacé."
+        },
+        "reason": {
+          "title": "Motif obligatoire",
+          "text": "Toute décision sensible exige une justification écrite et conservée."
+        },
+        "access": {
+          "title": "Accès contrôlé",
+          "text": "Réservé aux administrateurs de la plateforme, avec double vérification."
+        }
+      },
+      "errors": {
+        "generic": "Une erreur est survenue. Réessayez dans un instant.",
+        "network": "Le serveur est injoignable. Vérifiez votre connexion.",
+        "NOT_PLATFORM_ADMIN": "Ce compte n'est pas administrateur de la plateforme.",
+        "CORE_UNAVAILABLE": "Le Core TiiBnTick est momentanément indisponible. Réessayez plus tard.",
+        "CORE_UNREACHABLE": "Le Core TiiBnTick est injoignable.",
+        "ADMIN_NOT_CONFIGURED": "L'administration n'est pas configurée sur ce serveur.",
+        "MISSING_CREDENTIALS": "Saisissez votre identifiant et votre mot de passe.",
+        "MISSING_CODE": "Saisissez le code de vérification.",
+        "MISSING_CONTEXT": "Sélectionnez un espace pour continuer.",
+        "NO_CONTEXT": "Aucun espace n'est disponible pour ce compte.",
+        "LOGIN_FAILED": "Identifiant ou mot de passe incorrect.",
+        "MFA_FAILED": "Code incorrect ou expiré.",
+        "SESSION_EXPIRED": "Votre session a expiré. Reconnectez-vous.",
+        "NO_SESSION": "Votre session a expiré. Reconnectez-vous.",
+        "CROSS_SITE": "Requête refusée par mesure de sécurité.",
+        "BAD_AUTH_RESPONSE": "Réponse inattendue du Core.",
+        "login_expired": "La connexion a pris trop de temps. Recommencez.",
+        "invalid_state": "Le retour de connexion n'est pas valide. Recommencez.",
+        "invalid_grant": "Le code de connexion a expiré ou a déjà servi. Recommencez.",
+        "invalid_client": "Ce site n'est pas reconnu par Yowyob One ID. Prévenez l'équipe technique.",
+        "access_denied": "Yowyob One ID a refusé la connexion.",
+        "token_error": "La connexion n'a pas pu être finalisée. Recommencez.",
+        "sso_failed": "La connexion n'a pas pu être finalisée. Recommencez.",
+        "sso_unavailable": "La connexion Yowyob n'est pas configurée sur ce serveur.",
+        "SSO_REQUIRED": "La connexion se fait avec Yowyob One ID."
+      },
+      "idleOut": "Vous avez été déconnecté après une longue période d'inactivité. Reconnectez-vous pour continuer.",
+      "sso": {
+        "subtitle": "Connectez-vous avec votre compte Yowyob. Seuls les administrateurs de la plateforme peuvent entrer.",
+        "button": "Se connecter avec Yowyob",
+        "redirecting": "Ouverture de Yowyob One ID…",
+        "otherAccount": "Utiliser un autre compte",
+        "spaceHint": "Mot de passe et code de vérification se saisissent sur Yowyob One ID, jamais ici. Si un choix d'espace vous est proposé, prenez l'espace d'administration de TiiBnTick."
+      }
+    },
+    "overview": {
+      "title": "Vue d'ensemble",
+      "description": "L'état de la plateforme en un coup d'œil, et ce qui attend une décision.",
+      "stats": {
+        "deliveries": "Livraisons",
+        "deliveriesHint": "Depuis le lancement",
+        "announcements": "Annonces",
+        "announcementsHint": "Publiées sur la place de marché",
+        "couriers": "Livreurs",
+        "couriersHint": "Profils enregistrés",
+        "relays": "Points relais",
+        "relaysHint": "Profils enregistrés",
+        "pending": "{count, plural, one {# en attente} other {# en attente}}"
+      },
+      "queue": {
+        "title": "À traiter",
+        "description": "Les demandes qui attendent une décision.",
+        "couriers": "Livreurs à valider",
+        "couriersHint": "Profils en attente d'approbation",
+        "relays": "Points relais à valider",
+        "relaysHint": "Demandes d'ouverture en attente",
+        "wallet": "Portefeuille plateforme",
+        "walletHint": "Non configuré : à renseigner côté serveur",
+        "emptyTitle": "Tout est à jour",
+        "emptyText": "Aucune demande n'attend votre décision."
+      },
+      "deliveriesByStatus": "Livraisons par statut",
+      "announcementsByStatus": "Annonces par statut",
+      "directory": {
+        "title": "Annuaire",
+        "description": "Profils par statut.",
+        "couriers": "Livreurs",
+        "customers": "Clients"
+      },
+      "wallet": {
+        "title": "Portefeuille de la plateforme",
+        "unavailable": "Le solde n'est pas disponible pour le moment.",
+        "balance": "Solde",
+        "missingTitle": "Portefeuille non configuré",
+        "missingText": "Renseignez l'identifiant du portefeuille plateforme côté Core pour afficher le solde."
+      },
+      "activity": {
+        "title": "Activité récente",
+        "empty": "Aucune action d'administration enregistrée pour l'instant."
+      }
+    },
+    "deliveries": {
+      "eyebrow": "Activité",
+      "title": "Livraisons",
+      "description": "Suivez toutes les livraisons de la plateforme et annulez celles qui doivent l'être.",
+      "detail": "Livraison",
+      "filters": {
+        "status": "Statut",
+        "trackingCode": "Code de suivi"
+      },
+      "cols": {
+        "code": "Code",
+        "status": "Statut",
+        "route": "Trajet",
+        "courier": "Livreur",
+        "amount": "Montant",
+        "created": "Créée le"
+      },
+      "actions": {
+        "cancel": "Annuler",
+        "cancelTitle": "Annuler cette livraison ?",
+        "cancelText": "La livraison sera annulée pour toutes les parties. Cette décision est journalisée.",
+        "cancelConfirm": "Annuler la livraison",
+        "cancelDone": "Livraison annulée."
+      }
+    },
+    "announcements": {
+      "eyebrow": "Activité",
+      "title": "Annonces",
+      "description": "Les annonces publiées sur la place de marché et leur avancement.",
+      "detail": "Annonce",
+      "filters": {
+        "status": "Statut"
+      },
+      "cols": {
+        "title": "Titre",
+        "status": "Statut",
+        "urgency": "Urgence",
+        "route": "Trajet",
+        "amount": "Montant proposé",
+        "created": "Créée le",
+        "client": "Client"
+      },
+      "actions": {
+        "cancel": "Annuler",
+        "cancelTitle": "Annuler cette annonce ?",
+        "cancelText": "L'annonce ne sera plus visible et les négociations en cours seront closes.",
+        "cancelConfirm": "Annuler l'annonce",
+        "cancelDone": "Annonce annulée."
+      }
+    },
+    "couriers": {
+      "eyebrow": "Activité",
+      "title": "Livreurs",
+      "description": "Validez, suspendez ou révoquez les profils de livreurs.",
+      "autoApprove": "Les livreurs qui remplissent les critères automatiques sont approuvés sans intervention. Cette liste montre ceux qui restent à examiner.",
+      "detail": "Livreur",
+      "filters": {
+        "status": "Statut"
+      },
+      "cols": {
+        "name": "Nom",
+        "status": "Statut",
+        "availability": "Disponibilité",
+        "rating": "Note",
+        "deliveries": "Livraisons",
+        "created": "Inscrit le"
+      },
+      "actions": {
+        "approve": "Approuver",
+        "approveTitle": "Approuver ce livreur ?",
+        "approveText": "Le livreur pourra accepter des missions immédiatement.",
+        "approveDone": "Livreur approuvé.",
+        "reject": "Refuser",
+        "rejectTitle": "Refuser ce profil ?",
+        "rejectText": "Le livreur sera informé du refus et du motif.",
+        "rejectDone": "Profil refusé.",
+        "suspend": "Suspendre",
+        "suspendTitle": "Suspendre ce livreur ?",
+        "suspendText": "Il ne pourra plus recevoir de missions tant qu'il est suspendu.",
+        "suspendDone": "Livreur suspendu.",
+        "reactivate": "Réactiver",
+        "reactivateTitle": "Réactiver ce livreur ?",
+        "reactivateText": "Le profil repasse à l'état approuvé.",
+        "reactivateDone": "Livreur réactivé.",
+        "price": "Fixer le tarif",
+        "priceTitle": "Fixer le tarif du livreur",
+        "priceText": "Ce tarif remplace celui que le livreur avait indiqué.",
+        "priceField": "Tarif",
+        "priceConfirm": "Enregistrer",
+        "priceDone": "Tarif enregistré.",
+        "revoke": "Révoquer",
+        "revokeTitle": "Révoquer ce livreur ?",
+        "revokeText": "La révocation retire définitivement l'accès au rôle de livreur.",
+        "revokeDone": "Livreur révoqué.",
+        "delete": "Supprimer",
+        "deleteTitle": "Supprimer ce profil ?",
+        "deleteText": "Le profil sera supprimé. Un motif est exigé et conservé dans le journal.",
+        "deleteDone": "Profil supprimé."
+      },
+      "queue": {
+        "tab": "À valider",
+        "all": "Tous les livreurs",
+        "emptyTitle": "Aucune inscription en attente",
+        "emptyText": "Chaque demande de livreur apparaît ici dès son dépôt, la plus ancienne en premier.",
+        "lookup": "Identifiant du livreur"
+      }
+    },
+    "customers": {
+      "eyebrow": "Activité",
+      "title": "Clients",
+      "description": "Gérez l'accès des clients à la plateforme.",
+      "detail": "Client",
+      "filters": {
+        "status": "Statut"
+      },
+      "cols": {
+        "id": "Identifiant",
+        "status": "Statut",
+        "loyalty": "Fidélité",
+        "orders": "Commandes",
+        "created": "Inscrit le"
+      },
+      "actions": {
+        "suspend": "Suspendre",
+        "suspendTitle": "Suspendre ce client ?",
+        "suspendText": "Le client ne pourra plus passer de commande.",
+        "suspendDone": "Client suspendu.",
+        "activate": "Réactiver",
+        "activateTitle": "Réactiver ce client ?",
+        "activateText": "Le client retrouve l'accès à la plateforme.",
+        "activateDone": "Client réactivé.",
+        "revoke": "Révoquer",
+        "revokeTitle": "Révoquer ce client ?",
+        "revokeText": "Le client perd définitivement l'accès à son profil.",
+        "revokeDone": "Client révoqué.",
+        "delete": "Supprimer",
+        "deleteTitle": "Supprimer ce profil client ?",
+        "deleteText": "Le profil sera supprimé. Cette action est journalisée avec votre motif.",
+        "deleteDone": "Profil supprimé."
+      }
+    },
+    "relayPoints": {
+      "eyebrow": "Point relais",
+      "title": "Points relais",
+      "description": "Validez les demandes d'ouverture et suivez l'occupation des points relais.",
+      "autoApprove": "Les points relais conformes sont approuvés automatiquement. Seules les demandes à examiner apparaissent en attente.",
+      "detail": "Point relais",
+      "filters": {
+        "status": "Statut"
+      },
+      "cols": {
+        "name": "Nom",
+        "status": "Statut",
+        "occupancy": "Occupation",
+        "deposits": "Dépôts",
+        "created": "Créé le"
+      },
+      "actions": {
+        "approve": "Approuver",
+        "approveTitle": "Approuver ce point relais ?",
+        "approveText": "Le point relais pourra recevoir des colis.",
+        "approveDone": "Point relais approuvé.",
+        "reject": "Refuser",
+        "rejectTitle": "Refuser cette demande ?",
+        "rejectText": "Le gérant sera informé du refus et du motif.",
+        "rejectDone": "Demande refusée.",
+        "suspend": "Suspendre",
+        "suspendTitle": "Suspendre ce point relais ?",
+        "suspendText": "Il ne recevra plus de nouveaux colis.",
+        "suspendDone": "Point relais suspendu.",
+        "activate": "Réactiver",
+        "activateTitle": "Réactiver ce point relais ?",
+        "activateText": "Le point relais redevient opérationnel.",
+        "activateDone": "Point relais réactivé.",
+        "revoke": "Révoquer",
+        "revokeTitle": "Révoquer ce point relais ?",
+        "revokeText": "La révocation est définitive et exige un motif.",
+        "revokeDone": "Point relais révoqué."
+      },
+      "tabs": {
+        "list": "Points relais",
+        "core": "Hubs et lieux du cœur",
+        "tools": "Tarifs et abonnements"
+      },
+      "core": {
+        "tenantId": "Espace (tenant)",
+        "hubId": "Identifiant du hub",
+        "poiId": "Identifiant du lieu",
+        "revoke": {
+          "title": "Révoquer un hub relais du cœur",
+          "text": "Révocation définitive d'un hub, motif obligatoire. Elle retire le point relais associé.",
+          "confirm": "Révoquer",
+          "done": "Hub révoqué."
+        },
+        "poi": {
+          "title": "Vérifier un lieu",
+          "text": "Marque un point d'intérêt géographique comme vérifié.",
+          "confirm": "Vérifier",
+          "done": "Lieu vérifié."
+        }
+      },
+      "queue": {
+        "tab": "À valider",
+        "all": "Tous les points relais",
+        "emptyTitle": "Aucun point relais en attente",
+        "emptyText": "Les nouveaux points relais à valider apparaissent ici, le plus ancien en premier.",
+        "lookup": "Identifiant du point relais",
+        "owner": "Responsable",
+        "contact": "Contact"
+      },
+      "tools": {
+        "note": "Choisissez un point relais pour voir et décider de son tarif de stockage, de son abonnement aux services et de son profil.",
+        "relay": "Point relais",
+        "open": "Ouvrir",
+        "pricing": {
+          "title": "Tarif de stockage",
+          "description": "Ce que le relais facture pour garder un colis.",
+          "edit": "Modifier",
+          "none": "Aucun tarif défini.",
+          "editTitle": "Modifier le tarif de stockage",
+          "done": "Tarif enregistré",
+          "fields": {
+            "baseFee": "Frais de base",
+            "pricePerKg": "Par kg",
+            "pricePerCbm": "Par m³",
+            "pricePerDay": "Par jour",
+            "gracePeriodDays": "Jours de grâce",
+            "penaltyPerDay": "Pénalité par jour",
+            "fragileSurcharge": "Supplément fragile",
+            "perishableSurcharge": "Supplément périssable",
+            "currency": "Devise"
+          }
+        },
+        "subscription": {
+          "title": "Abonnement aux services",
+          "description": "Le plan et le quota de dépôts du relais.",
+          "noCore": "Ce relais n'a pas encore d'identifiant dans le cœur : pas d'abonnement possible.",
+          "subscribe": "Abonner / renouveler",
+          "cancel": "Résilier",
+          "none": "Aucun abonnement.",
+          "subscribeTitle": "Abonner le relais",
+          "subscribeText": "Réservé au personnel : choisissez le plan et le moyen de paiement.",
+          "subscribeDone": "Abonnement enregistré",
+          "plan": "Plan",
+          "payment": "Paiement",
+          "cancelTitle": "Résilier l'abonnement",
+          "cancelText": "Le relais perd son abonnement.",
+          "cancelDone": "Abonnement résilié"
+        },
+        "profile": {
+          "title": "Profil du relais",
+          "description": "Le profil tel que le Core le conserve.",
+          "sync": "Recopier le contact",
+          "delete": "Supprimer le profil",
+          "syncTitle": "Recopier le contact du propriétaire",
+          "syncText": "Recopie téléphone, e-mail et nom du propriétaire dans le profil.",
+          "syncDone": "Contact recopié",
+          "deleteTitle": "Supprimer le profil du relais",
+          "deleteText": "Le profil est supprimé. Cette décision ne s'annule pas depuis la console.",
+          "deleteDone": "Profil supprimé"
+        },
+        "emptyTitle": "Aucun point relais ouvert",
+        "emptyText": "Choisissez un point relais ci-dessus pour voir sa tarification et son abonnement."
+      }
+    },
+    "agencies": {
+      "eyebrow": "Agency",
+      "title": "Agences",
+      "description": "Les demandes d'inscription des agences, de la soumission à l'ouverture.",
+      "note": "L'approbation crée l'organisation de l'agence et prépare l'identité de son propriétaire. Le refus est notifié avec votre motif.",
+      "detail": "Demande d'agence",
+      "cols": {
+        "agency": "Agence",
+        "owner": "Propriétaire",
+        "application": "Demande",
+        "agencyStatus": "Agence",
+        "identity": "Identité",
+        "submitted": "Soumise le"
+      },
+      "identityReady": "Prête",
+      "identityPending": "En cours",
+      "actions": {
+        "approve": "Approuver",
+        "approveTitle": "Approuver cette agence ?",
+        "approveText": "L'organisation de l'agence est créée et son propriétaire est notifié.",
+        "approveDone": "Agence approuvée.",
+        "reject": "Refuser",
+        "rejectTitle": "Refuser cette demande ?",
+        "rejectText": "Le propriétaire est informé du refus avec votre motif.",
+        "rejectDone": "Demande refusée."
+      },
+      "tabs": {
+        "requests": "Demandes d'inscription",
+        "registry": "Agences",
+        "byId": "Par identifiant"
+      },
+      "registry": {
+        "detail": "Agence",
+        "cols": {
+          "name": "Agence",
+          "status": "Statut",
+          "city": "Ville",
+          "created": "Créée le",
+          "contact": "Contact",
+          "registration": "Immatriculation"
+        },
+        "actions": {
+          "suspend": "Suspendre",
+          "suspendTitle": "Suspendre cette agence ?",
+          "suspendText": "L'agence ne peut plus opérer tant qu'elle est suspendue. Un motif est exigé.",
+          "suspendDone": "Agence suspendue.",
+          "activate": "Activer",
+          "activateTitle": "Activer cette agence ?",
+          "activateText": "L'agence peut de nouveau opérer.",
+          "activateDone": "Agence activée.",
+          "sync": "Rattacher au cœur",
+          "syncTitle": "Rattacher l'agence au cœur de plateforme",
+          "syncText": "Recopie l'agence dans le cœur de plateforme.",
+          "syncDone": "Agence rattachée",
+          "ensureOrg": "Garantir l'organisation Kernel",
+          "ensureOrgTitle": "Garantir le lien avec l'organisation Kernel",
+          "ensureOrgText": "À faire avant une opération sensible : crée ou retrouve l'organisation Kernel de l'agence.",
+          "ensureOrgDone": "Organisation Kernel vérifiée"
+        },
+        "count": "{n, plural, =0 {Aucune agence} one {# agence} other {# agences}}",
+        "emptyTitle": "Aucune agence",
+        "emptyText": "Aucune agence n'est enregistrée pour le moment.",
+        "lookup": "Identifiant de l'agence"
+      },
+      "byId": {
+        "tenantId": "Espace de l'agence",
+        "tenantHint": "Identifiant de l'espace (tenant) où se trouve l'agence.",
+        "intakeId": "Identifiant de la demande",
+        "delivererId": "Identifiant du livreur",
+        "vehicleId": "Identifiant du véhicule",
+        "targetHubId": "Identifiant du hub cible",
+        "memberId": "Identifiant du membre",
+        "intakeApprove": {
+          "title": "Approuver une demande d'intégration",
+          "text": "Intègre un livreur à l'agence. Livreur, véhicule et hub sont facultatifs.",
+          "confirm": "Approuver",
+          "done": "Demande approuvée."
+        },
+        "intakeReject": {
+          "title": "Refuser une demande d'intégration",
+          "text": "La demande est refusée avec votre motif.",
+          "confirm": "Refuser",
+          "done": "Demande refusée."
+        },
+        "delivererSuspend": {
+          "title": "Suspendre un livreur d'agence",
+          "text": "Le livreur ne reçoit plus de missions de l'agence.",
+          "confirm": "Suspendre",
+          "done": "Livreur suspendu."
+        },
+        "delivererReactivate": {
+          "title": "Réactiver un livreur d'agence",
+          "text": "Le livreur retrouve ses missions.",
+          "confirm": "Réactiver",
+          "done": "Livreur réactivé."
+        },
+        "staffSuspend": {
+          "title": "Suspendre un membre du personnel",
+          "text": "Le membre perd l'accès à l'agence.",
+          "confirm": "Suspendre",
+          "done": "Membre suspendu."
+        },
+        "staffReactivate": {
+          "title": "Réactiver un membre du personnel",
+          "text": "Le membre retrouve son accès.",
+          "confirm": "Réactiver",
+          "done": "Membre réactivé."
+        }
+      },
+      "queue": {
+        "emptyTitle": "Aucune demande d'inscription",
+        "emptyText": "Les demandes d'agences à examiner apparaissent ici."
+      },
+      "case": {
+        "tabs": {
+          "intake": "Demandes de prise en charge",
+          "deliverers": "Livreurs",
+          "staff": "Personnel",
+          "incidents": "Incidents"
+        },
+        "intake": {
+          "approve": "Accepter",
+          "approveTitle": "Accepter la demande de prise en charge",
+          "approveText": "Le colis est pris en charge par l'agence. Vous pouvez choisir le livreur, le véhicule et le hub ; sinon l'agence décidera.",
+          "approveDone": "Demande acceptée",
+          "reject": "Refuser",
+          "rejectTitle": "Refuser la demande",
+          "rejectText": "Le client est informé du refus et du motif.",
+          "rejectDone": "Demande refusée",
+          "delivererId": "Livreur (optionnel)",
+          "vehicleId": "Véhicule (optionnel)",
+          "targetHubId": "Hub de destination (optionnel)",
+          "detail": "Demande de prise en charge",
+          "emptyTitle": "Aucune demande de prise en charge",
+          "emptyText": "Cette agence n'a aucune demande en attente.",
+          "mode": "Mode",
+          "branch": "Antenne",
+          "reference": "Référence"
+        },
+        "deliverers": {
+          "suspend": "Suspendre",
+          "suspendTitle": "Suspendre le livreur",
+          "suspendText": "Le livreur ne reçoit plus de missions de cette agence.",
+          "suspendDone": "Livreur suspendu",
+          "reactivate": "Réactiver",
+          "reactivateTitle": "Réactiver le livreur",
+          "reactivateText": "Le livreur peut de nouveau recevoir des missions.",
+          "reactivateDone": "Livreur réactivé",
+          "detail": "Livreur",
+          "phone": "Téléphone",
+          "status": "Statut",
+          "joined": "Arrivé le"
+        },
+        "staff": {
+          "suspend": "Suspendre",
+          "suspendTitle": "Suspendre le membre",
+          "suspendText": "Le membre perd l'accès à l'agence jusqu'à sa réactivation.",
+          "suspendDone": "Membre suspendu",
+          "reactivate": "Réactiver",
+          "reactivateTitle": "Réactiver le membre",
+          "reactivateText": "Le membre retrouve son accès à l'agence.",
+          "reactivateDone": "Membre réactivé",
+          "detail": "Membre du personnel",
+          "name": "Nom",
+          "role": "Rôle",
+          "status": "Statut"
+        },
+        "incidents": {
+          "detail": "Incident",
+          "reference": "Référence",
+          "status": "Statut",
+          "type": "Type",
+          "at": "Signalé le"
+        }
+      }
+    },
+    "audit": {
+      "eyebrow": "Pilotage",
+      "title": "Journal d'audit",
+      "description": "Toutes les actions d'administration, avec leur auteur, leur objet et leur motif.",
+      "immutable": "Ce journal est en lecture seule : aucune entrée ne peut être modifiée ni supprimée.",
+      "detail": "Entrée du journal",
+      "filters": {
+        "action": "Action",
+        "objectType": "Type d'objet",
+        "objectId": "Identifiant de l'objet",
+        "actor": "Auteur (identifiant)",
+        "from": "Du",
+        "to": "Au"
+      },
+      "cols": {
+        "when": "Date",
+        "action": "Action",
+        "object": "Objet",
+        "actor": "Auteur",
+        "reason": "Motif"
+      }
+    },
+    "billingTemplates": {
+      "eyebrow": "Finances",
+      "title": "Modèles de facturation",
+      "description": "Activez ou désactivez les modèles de tarification proposés aux organisations.",
+      "detail": "Modèle",
+      "cols": {
+        "code": "Code",
+        "name": "Nom",
+        "category": "Catégorie",
+        "applicable": "Applicable à",
+        "state": "État"
+      },
+      "actions": {
+        "activate": "Activer",
+        "activateTitle": "Activer ce modèle ?",
+        "activateText": "Il devient disponible pour les organisations concernées.",
+        "activateDone": "Modèle activé.",
+        "deactivate": "Désactiver",
+        "deactivateTitle": "Désactiver ce modèle ?",
+        "deactivateText": "Il n'est plus proposé. Les tarifs déjà créés ne sont pas modifiés.",
+        "deactivateDone": "Modèle désactivé."
+      }
+    },
+    "operations": {
+      "eyebrow": "Plateforme",
+      "title": "Opérations",
+      "description": "Les tâches techniques qui demandent une intervention manuelle.",
+      "detail": "Opération en échec",
+      "cols": {
+        "operation": "Opération",
+        "aggregate": "Objet",
+        "attempts": "Essais",
+        "error": "Dernière erreur",
+        "created": "Créée le"
+      },
+      "outbox": {
+        "title": "Synchronisation des rôles en échec",
+        "description": "Opérations de synchronisation des rôles avec le Kernel qui ont épuisé leurs essais.",
+        "emptyTitle": "Rien en échec",
+        "emptyText": "Toutes les synchronisations de rôles sont à jour."
+      },
+      "kafka": {
+        "title": "Rejeu des messages",
+        "text": "Le rejeu manuel des messages Kafka en échec n'est pas encore exposé par le Core. Il apparaîtra ici dès qu'il le sera."
+      },
+      "actions": {
+        "supersede": "Marquer comme traitée",
+        "supersedeTitle": "Marquer cette opération comme traitée ?",
+        "supersedeText": "L'opération sort de la liste des échecs sans être rejouée. À faire seulement si le résultat a été obtenu autrement.",
+        "supersedeDone": "Opération marquée comme traitée."
+      },
+      "maintenance": {
+        "provision": {
+          "title": "Provisionner les rôles",
+          "text": "Crée les rôles TiiBnTick standards pour l'espace courant. Sans danger si déjà faits.",
+          "confirm": "Provisionner",
+          "done": "Rôles provisionnés."
+        },
+        "options": {
+          "title": "Initialiser les options",
+          "text": "Écrit les options de plateforme par défaut pour l'espace courant.",
+          "confirm": "Initialiser",
+          "done": "Options initialisées."
+        },
+        "resolve": {
+          "title": "Retrouver une permission côté Kernel",
+          "text": "Donne l'identifiant Kernel d'un code de permission TiiBnTick.",
+          "confirm": "Rechercher",
+          "done": "Permission trouvée.",
+          "code": "Code de permission",
+          "resultTitle": "Permission côté Kernel",
+          "close": "Fermer"
+        }
+      }
+    },
+    "money": {
+      "eyebrow": "Finances",
+      "title": "Argent",
+      "description": "Séquestres, portefeuille de la plateforme, dettes et écritures comptables en échec.",
+      "tabs": {
+        "escrows": "Séquestres",
+        "wallet": "Portefeuille",
+        "debts": "Dettes",
+        "accounting": "Comptabilité"
+      },
+      "escrows": {
+        "detail": "Séquestre",
+        "filters": {
+          "status": "Statut"
+        },
+        "cols": {
+          "delivery": "Livraison",
+          "status": "Statut",
+          "amount": "Montant",
+          "payer": "Payeur",
+          "courier": "Livreur",
+          "created": "Créé le"
+        },
+        "actions": {
+          "release": "Libérer",
+          "releaseTitle": "Libérer ce séquestre ?",
+          "releaseText": "Les fonds sont versés au livreur. Cette décision porte sur de l'argent et ne peut pas être annulée.",
+          "releaseDone": "Séquestre libéré.",
+          "refund": "Rembourser",
+          "refundTitle": "Rembourser ce séquestre ?",
+          "refundText": "Les fonds sont restitués au payeur. Cette décision porte sur de l'argent et ne peut pas être annulée.",
+          "refundDone": "Séquestre remboursé."
+        }
+      },
+      "wallet": {
+        "title": "Portefeuille de la plateforme",
+        "description": "Le solde que la plateforme détient en propre.",
+        "refresh": "Actualiser",
+        "balance": "Solde",
+        "wallet": "Portefeuille",
+        "state": "État",
+        "valid": "Configuration valide",
+        "invalid": "Configuration invalide",
+        "found": "Portefeuille trouvé",
+        "notFound": "Portefeuille introuvable",
+        "missingTitle": "Portefeuille non configuré",
+        "missingText": "Aucun portefeuille n'est associé à la plateforme. Renseignez l'identifiant côté Core :"
+      },
+      "debts": {
+        "detail": "Dette",
+        "filters": {
+          "status": "Statut"
+        },
+        "cols": {
+          "id": "Identifiant",
+          "status": "Statut",
+          "kind": "Origine",
+          "debtor": "Débiteur",
+          "amount": "Montant",
+          "created": "Créée le"
+        },
+        "actions": {
+          "assign": "Attribuer",
+          "assignTitle": "Attribuer cette dette",
+          "assignText": "Indiquez le compte qui doit rembourser cette dette.",
+          "assignDone": "Dette attribuée.",
+          "debtorId": "Identifiant du débiteur",
+          "recovery": "Lancer le recouvrement",
+          "recoveryTitle": "Lancer le recouvrement ?",
+          "recoveryText": "Le montant est prélevé sur les prochains gains du débiteur.",
+          "recoveryDone": "Recouvrement lancé.",
+          "writeOff": "Passer en perte",
+          "writeOffTitle": "Passer cette dette en perte ?",
+          "writeOffText": "La dette est abandonnée et ne sera plus recouvrée. Cette décision porte sur de l'argent.",
+          "writeOffDone": "Dette passée en perte."
+        }
+      },
+      "accounting": {
+        "detail": "Écriture comptable",
+        "filters": {
+          "status": "Statut"
+        },
+        "cols": {
+          "id": "Identifiant",
+          "status": "Statut",
+          "fact": "Fait",
+          "reason": "Cause de l'échec",
+          "created": "Créée le"
+        },
+        "actions": {
+          "retry": "Rejouer",
+          "retryTitle": "Rejouer cette écriture ?",
+          "retryText": "L'écriture est renvoyée vers la comptabilité du Kernel.",
+          "retryDone": "Écriture rejouée."
+        }
+      }
+    },
+    "administrators": {
+      "eyebrow": "Plateforme",
+      "title": "Administrateurs",
+      "description": "Les personnes autorisées à administrer TiiBnTick.",
+      "detail": "Droit d'administration",
+      "owner": "Propriétaire",
+      "assigned": "Attribué",
+      "filters": {
+        "show": "Afficher",
+        "active": "Actifs seulement",
+        "all": "Actifs et révoqués"
+      },
+      "cols": {
+        "user": "Compte",
+        "kind": "Type",
+        "state": "État",
+        "grantedBy": "Accordé par",
+        "grantedAt": "Accordé le"
+      },
+      "actions": {
+        "revoke": "Révoquer",
+        "revokeTitle": "Révoquer cet administrateur ?",
+        "revokeText": "Le compte perd immédiatement l'accès à la console d'administration.",
+        "revokeDone": "Droit d'administration révoqué."
+      },
+      "grant": {
+        "button": "Ajouter un administrateur",
+        "title": "Ajouter un administrateur",
+        "text": "Le compte doit déjà exister sur TiiBnTick. Il aura accès à toutes les décisions de la console.",
+        "userId": "Identifiant du compte",
+        "userIdHint": "L'identifiant (UUID) du compte, visible dans son profil.",
+        "email": "Adresse e-mail (facultatif)",
+        "emailHint": "Sert à prévenir la personne de son nouvel accès.",
+        "submit": "Accorder l'accès",
+        "done": "Administrateur ajouté."
+      },
+      "claim": {
+        "button": "Devenir propriétaire",
+        "title": "Revendiquer la propriété",
+        "text": "Si aucun propriétaire n'est enregistré, votre compte le devient. Sinon, la demande est refusée.",
+        "confirm": "Revendiquer",
+        "done": "Propriété enregistrée."
+      },
+      "bulk": {
+        "button": "Révocation inter-espaces",
+        "title": "Révoquer les droits d'autres espaces",
+        "text": "Retire les droits d'administration accordés depuis des espaces qui ne sont pas l'espace système. Un aperçu s'affiche d'abord.",
+        "warning": "Cette opération peut retirer l'accès à plusieurs comptes. Lancez d'abord l'aperçu pour voir ce qui sera touché.",
+        "preview": "Voir l'aperçu",
+        "confirm": "Confirmer la révocation",
+        "done": "Révocation effectuée."
+      }
+    },
+    "platformClients": {
+      "eyebrow": "Plateforme",
+      "title": "Clients plateforme",
+      "description": "Les applications autorisées à appeler le Core : identifiants, clés et portées.",
+      "filters": {
+        "platform": "Plateforme",
+        "environment": "Environnement",
+        "status": "Statut"
+      },
+      "cols": {
+        "name": "Nom",
+        "platform": "Plateforme",
+        "environment": "Environnement",
+        "status": "Statut",
+        "clientId": "Identifiant client",
+        "created": "Créé le"
+      },
+      "detail": {
+        "clientId": "Identifiant",
+        "platform": "Plateforme",
+        "status": "Statut",
+        "contact": "Contact",
+        "description": "Description"
+      },
+      "tabs": {
+        "keys": "Clés",
+        "scopes": "Portées",
+        "journal": "Journal d'accès"
+      },
+      "create": {
+        "button": "Nouveau client",
+        "title": "Créer un client plateforme",
+        "text": "Une première clé est émise ensuite depuis la fiche du client.",
+        "name": "Nom",
+        "platformCode": "Code plateforme",
+        "platformCodeHint": "Par exemple AGENCY, GO, LINK, MARKET.",
+        "environment": "Environnement",
+        "contactEmail": "E-mail de contact",
+        "descriptionLabel": "Description",
+        "submit": "Créer le client",
+        "done": "Client créé."
+      },
+      "actions": {
+        "suspend": "Suspendre",
+        "suspendTitle": "Suspendre ce client ?",
+        "suspendText": "Ses clés cessent immédiatement de fonctionner.",
+        "suspendDone": "Client suspendu.",
+        "activate": "Réactiver",
+        "activateTitle": "Réactiver ce client ?",
+        "activateText": "Ses clés valides refonctionnent.",
+        "activateDone": "Client réactivé.",
+        "decommission": "Retirer",
+        "decommissionTitle": "Retirer ce client ?",
+        "decommissionText": "Le client est retiré définitivement. Cette action ne se défait pas.",
+        "decommissionDone": "Client retiré."
+      },
+      "keys": {
+        "text": "Une clé n'est visible qu'une seule fois, à sa création. Conservez-la dans un coffre de secrets.",
+        "cols": {
+          "prefix": "Clé",
+          "status": "Statut",
+          "lastUsed": "Dernier usage",
+          "expires": "Expire le"
+        },
+        "never": "Jamais",
+        "issue": "Émettre une clé",
+        "issueTitle": "Émettre une nouvelle clé",
+        "issueText": "La clé en clair s'affiche une seule fois après l'émission.",
+        "expiresLabel": "Expiration (facultatif)",
+        "expiresHint": "Laissez vide pour une clé sans expiration.",
+        "rotate": "Renouveler",
+        "rotateTitle": "Renouveler cette clé",
+        "rotateText": "Une nouvelle clé est émise ; l'ancienne reste valable pendant la période de grâce.",
+        "graceLabel": "Période de grâce (heures)",
+        "graceHint": "0 pour couper l'ancienne clé tout de suite.",
+        "revoke": "Révoquer",
+        "revokeTitle": "Révoquer cette clé ?",
+        "revokeText": "Les applications qui l'utilisent cessent de fonctionner immédiatement.",
+        "revokeDone": "Clé révoquée.",
+        "secretTitle": "Copiez la clé maintenant",
+        "secretText": "Elle ne sera plus jamais affichée. Si vous la perdez, il faudra en émettre une autre.",
+        "secretDone": "J'ai copié la clé"
+      },
+      "scopes": {
+        "text": "Les portées autorisent le client à appeler des familles d'API. Cochez uniquement ce dont il a besoin.",
+        "save": "Enregistrer les portées",
+        "saved": "Portées enregistrées.",
+        "reset": "Annuler les changements"
+      },
+      "journal": {
+        "when": "Date",
+        "outcome": "Résultat",
+        "endpoint": "Appel",
+        "ip": "Adresse IP"
+      }
+    },
+    "settings": {
+      "eyebrow": "Plateforme",
+      "title": "Paramètres",
+      "description": "Les règles de la plateforme. Chaque modification est versionnée et journalisée.",
+      "tabs": {
+        "thresholds": "Seuils de livraison",
+        "options": "Options de la plateforme"
+      },
+      "thresholds": {
+        "groups": {
+          "attempts": {
+            "title": "Tentatives",
+            "text": "Combien de fois une livraison peut échouer avant d'être traitée autrement."
+          },
+          "storage": {
+            "title": "Stockage en point relais",
+            "text": "Durées de conservation des colis et rappels envoyés aux destinataires."
+          },
+          "alerts": {
+            "title": "Alertes de retard",
+            "text": "Délais de tolérance avant de signaler un retard ou une perte de signal."
+          },
+          "fallback": {
+            "title": "Délais par défaut",
+            "text": "Délai de livraison retenu quand aucune estimation n'est disponible."
+          }
+        },
+        "fields": {
+          "maxDeliveryAttempts": {
+            "label": "Tentatives de livraison maximum",
+            "hint": "Entre {min} et {max}."
+          },
+          "maxFailedReturns": {
+            "label": "Retours échoués maximum",
+            "hint": "Entre {min} et {max}."
+          },
+          "relayStorageDays": {
+            "label": "Conservation en point relais (jours)",
+            "hint": "Entre {min} et {max} jours."
+          },
+          "relayStorageReminderDaysBefore": {
+            "label": "Rappel avant la fin (jours)",
+            "hint": "Entre {min} et {max}, inférieur à la durée de conservation."
+          },
+          "independentRelayStorageMinDays": {
+            "label": "Conservation minimale, point indépendant (jours)",
+            "hint": "Entre {min} et {max} jours."
+          },
+          "independentRelayStorageMaxDays": {
+            "label": "Conservation maximale, point indépendant (jours)",
+            "hint": "Entre {min} et {max} jours."
+          },
+          "pickupLateGraceMinutes": {
+            "label": "Tolérance de retard à la collecte (min)",
+            "hint": "Entre {min} et {max} minutes."
+          },
+          "deliveryLateGraceMinutes": {
+            "label": "Tolérance de retard à la livraison (min)",
+            "hint": "Entre {min} et {max} minutes."
+          },
+          "etaExceededGraceMinutes": {
+            "label": "Tolérance sur l'heure d'arrivée estimée (min)",
+            "hint": "Entre {min} et {max} minutes."
+          },
+          "gpsSignalLostMinutes": {
+            "label": "Perte de signal GPS (min)",
+            "hint": "Entre {min} et {max} minutes."
+          },
+          "prolongedStopMinutes": {
+            "label": "Arrêt prolongé (min)",
+            "hint": "Entre {min} et {max} minutes."
+          },
+          "deliveryLateFallbackHoursStandard": {
+            "label": "Livraison standard (heures)",
+            "hint": "Entre {min} et {max} heures."
+          },
+          "deliveryLateFallbackHoursExpress": {
+            "label": "Livraison express (heures)",
+            "hint": "Entre {min} et {max} heures."
+          },
+          "deliveryLateFallbackHoursSameDay": {
+            "label": "Livraison le jour même (heures)",
+            "hint": "Entre {min} et {max} heures."
+          }
+        },
+        "errors": {
+          "integer": "Saisissez un nombre entier.",
+          "range": "Doit être compris entre {min} et {max}.",
+          "minMax": "Le minimum ne peut pas dépasser le maximum.",
+          "reminder": "Le rappel doit précéder la fin de la conservation."
+        },
+        "journaled": "Version {version} · chaque enregistrement est journalisé.",
+        "reset": "Annuler",
+        "save": "Enregistrer",
+        "saved": "Seuils enregistrés.",
+        "reload": "Recharger",
+        "versionConflict": "Ces seuils ont été modifiés par quelqu'un d'autre entre-temps. Rechargez la page pour repartir de la dernière version.",
+        "overrides": {
+          "title": "Organisations avec leurs propres seuils",
+          "text": "Ces organisations ont remplacé certains seuils par défaut.",
+          "empty": "Aucune organisation n'a de seuils personnalisés.",
+          "detail": "Seuils de l'organisation",
+          "org": "Organisation",
+          "count": "Seuils modifiés",
+          "remove": "Retirer la surcharge",
+          "removeTitle": "Retirer cette surcharge ?",
+          "removeText": "L'organisation reprend les seuils de la plateforme.",
+          "removeDone": "Surcharge retirée."
+        }
+      },
+      "options": {
+        "switches": {
+          "title": "Fonctionnalités",
+          "text": "Activez ou coupez des capacités pour toute la plateforme."
+        },
+        "switch": {
+          "announcementMarketplaceEnabled": {
+            "label": "Place de marché des annonces",
+            "hint": "Les clients publient des annonces et les livreurs y répondent."
+          },
+          "freelancerModeEnabled": {
+            "label": "Mode livreur indépendant",
+            "hint": "Autorise les livreurs à travailler à leur compte."
+          },
+          "requireFreelancerApproval": {
+            "label": "Validation manuelle des livreurs",
+            "hint": "Chaque profil doit être examiné avant de recevoir des missions."
+          },
+          "pointRelaisModeEnabled": {
+            "label": "Points relais",
+            "hint": "Autorise le dépôt et le retrait de colis en point relais."
+          },
+          "disputeManagementEnabled": {
+            "label": "Gestion des litiges",
+            "hint": "Permet d'ouvrir et de traiter des litiges."
+          },
+          "smartDisputeResolutionEnabled": {
+            "label": "Résolution assistée des litiges",
+            "hint": "Propose automatiquement une issue aux litiges simples."
+          },
+          "blockchainEnabled": {
+            "label": "Ancrage blockchain",
+            "hint": "Conserve une preuve infalsifiable des événements clés."
+          }
+        },
+        "numbers": {
+          "title": "Limites et valeurs par défaut"
+        },
+        "number": {
+          "maxFreelancerConcurrentMissions": {
+            "label": "Missions simultanées par livreur",
+            "hint": "Nombre maximum de missions en cours."
+          },
+          "maxCourierAnnouncementResponses": {
+            "label": "Réponses par annonce",
+            "hint": "Nombre maximum de livreurs pouvant répondre à une annonce."
+          },
+          "disputeFilingWindowDays": {
+            "label": "Délai pour ouvrir un litige (jours)",
+            "hint": "Passé ce délai, un litige ne peut plus être ouvert."
+          },
+          "tvaRate": {
+            "label": "Taux de TVA",
+            "hint": "En fraction : 0,1925 pour 19,25 %."
+          }
+        },
+        "defaultCurrency": "Devise par défaut (code ISO)",
+        "blockchainNetwork": "Réseau blockchain",
+        "journaled": "Chaque enregistrement est journalisé.",
+        "reset": "Annuler",
+        "save": "Enregistrer",
+        "saved": "Options enregistrées."
+      }
+    },
+    "notifications": {
+      "eyebrow": "Plateforme",
+      "title": "Notifications",
+      "description": "Quels canaux sont utilisés, tester la remise, et diffuser un message à des utilisateurs.",
+      "tabs": {
+        "plan": "Canaux",
+        "broadcast": "Diffusion",
+        "probe": "Test de remise"
+      },
+      "plan": {
+        "title": "Plan des canaux",
+        "text": "Pour chaque type de notification, les canaux utilisés et leurs règles de repli.",
+        "kind": "Type",
+        "channels": "Canaux",
+        "rules": "Règles",
+        "smsFallback": "SMS seulement si WhatsApp échoue",
+        "withoutAddress": "Sans adresse : canal interne",
+        "overridden": "Personnalisé",
+        "dedupe": "Une même notification n'est pas renvoyée avant {seconds} secondes."
+      },
+      "probe": {
+        "title": "Tester la remise",
+        "text": "Envoie une notification de test à un compte pour vérifier que chaque canal fonctionne.",
+        "userId": "Identifiant du compte",
+        "invalidUuid": "Identifiant invalide (UUID attendu).",
+        "email": "Ou adresse e-mail",
+        "channels": "Canaux (facultatif)",
+        "channelsHint": "Séparés par des virgules. Vide : les canaux prévus.",
+        "matrix": "Tester tous les canaux",
+        "matrixHint": "Envoie un test sur chaque canal disponible.",
+        "run": "Lancer le test",
+        "result": "Résultat"
+      },
+      "broadcast": {
+        "title": "Diffuser un message",
+        "text": "Envoyez une annonce de la plateforme à un groupe d'utilisateurs.",
+        "audience": "Destinataires",
+        "audiences": {
+          "FREELANCERS": "Tous les livreurs",
+          "CLIENTS": "Tous les clients",
+          "ALL": "Tout le monde",
+          "USERS": "Comptes précis"
+        },
+        "kind": "Importance",
+        "kinds": {
+          "INFO": "Information courante.",
+          "IMPORTANT": "Mise en avant dans l'application.",
+          "CRITICAL": "Interrompt l'utilisateur : à réserver aux urgences."
+        },
+        "userIds": "Identifiants des comptes",
+        "userIdsHint": "Un UUID par ligne, ou séparés par des virgules.",
+        "invalidIds": "Au moins un identifiant est invalide.",
+        "subject": "Objet",
+        "body": "Message",
+        "criticalWarning": "Un message critique interrompt les utilisateurs. Vérifiez le texte avant d'envoyer.",
+        "send": "Envoyer",
+        "confirmTitle": "Envoyer ce message ?",
+        "confirmText": "Le message part immédiatement vers : {audience}. Il ne pourra pas être rappelé.",
+        "sent": "Message envoyé.",
+        "resultTitle": "Résultat de l'envoi",
+        "resultText": "{recipients} destinataires · {sent} envoyés · {failed} échecs.",
+        "addUser": "Ajouter un compte depuis la liste"
+      }
+    },
+    "messages": {
+      "eyebrow": "Plateforme",
+      "title": "Textes et traductions",
+      "description": "Les textes des notifications et de l'application, en brouillon puis publiés.",
+      "cacheReloaded": "Cache rechargé.",
+      "reloadCache": "Recharger le cache",
+      "filters": {
+        "namespace": "Espace",
+        "keyPrefix": "Préfixe de clé",
+        "language": "Langue",
+        "drafts": "Affichage",
+        "draftsOnly": "Brouillons seulement"
+      },
+      "cols": {
+        "key": "Clé",
+        "language": "Langue",
+        "text": "Texte",
+        "state": "État",
+        "updated": "Modifié le"
+      },
+      "actions": {
+        "edit": "Modifier",
+        "editTitle": "Modifier le texte",
+        "editText": "La modification est enregistrée en brouillon. Elle n'est visible qu'après publication.",
+        "text": "Texte",
+        "save": "Enregistrer le brouillon",
+        "saved": "Brouillon enregistré.",
+        "publish": "Publier",
+        "publishTitle": "Publier ce texte ?",
+        "publishText": "Le brouillon remplace le texte actuellement affiché aux utilisateurs.",
+        "published": "Texte publié."
+      },
+      "history": {
+        "title": "Historique",
+        "version": "Version",
+        "text": "Texte",
+        "by": "Auteur",
+        "at": "Date"
+      }
+    },
+    "access": {
+      "eyebrow": "Plateforme",
+      "title": "Rôles et accès",
+      "description": "Les rôles, leurs permissions, et leur attribution aux comptes.",
+      "tabs": {
+        "roles": "Rôles",
+        "definitions": "Définitions",
+        "permissions": "Permissions",
+        "manage": "Gestion des rôles"
+      },
+      "filters": {
+        "module": "Module"
+      },
+      "cols": {
+        "code": "Code",
+        "name": "Nom",
+        "scope": "Portée",
+        "permissions": "Permissions",
+        "kernel": "Kernel",
+        "module": "Module",
+        "description": "Description",
+        "assignable": "Attribuable"
+      },
+      "synced": "Synchronisé",
+      "notSynced": "Non synchronisé",
+      "yes": "Oui",
+      "no": "Non",
+      "assign": {
+        "button": "Attribuer un rôle",
+        "removeButton": "Retirer un rôle",
+        "title": "Attribuer un rôle",
+        "text": "Donne un rôle à un compte dans un espace.",
+        "removeTitle": "Retirer une attribution",
+        "removeText": "Retire un rôle précédemment attribué.",
+        "tenantId": "Identifiant de l'espace",
+        "targetUserId": "Identifiant du compte",
+        "roleCode": "Code du rôle",
+        "scopeId": "Périmètre (facultatif)",
+        "scopeHint": "Agence ou point relais concerné, si le rôle est limité à un périmètre.",
+        "assignmentId": "Identifiant de l'attribution",
+        "submit": "Attribuer",
+        "removeSubmit": "Retirer",
+        "assigned": "Rôle attribué.",
+        "removed": "Attribution retirée."
+      },
+      "manage": {
+        "tenantId": "Espace (tenant)",
+        "code": "Code du rôle",
+        "name": "Nom",
+        "scopeType": "Portée",
+        "permissions": "Permissions",
+        "permissionsHint": "Codes séparés par des virgules ou des retours à la ligne.",
+        "roleId": "Identifiant du rôle",
+        "create": {
+          "title": "Créer un rôle",
+          "text": "Ajoute un rôle au catalogue d'un espace.",
+          "confirm": "Créer",
+          "done": "Rôle créé."
+        },
+        "update": {
+          "title": "Modifier un rôle",
+          "text": "Change le nom ou les permissions. Laissez vide ce qui ne change pas.",
+          "confirm": "Enregistrer",
+          "done": "Rôle modifié."
+        },
+        "delete": {
+          "title": "Supprimer un rôle",
+          "text": "Le rôle est supprimé du catalogue. Les rôles protégés sont refusés par le Core.",
+          "confirm": "Supprimer",
+          "done": "Rôle supprimé."
+        }
+      }
+    },
+    "moderation": {
+      "eyebrow": "Modération",
+      "title": "Modération",
+      "description": "Retirez un avis ou un message qui enfreint les règles de la plateforme.",
+      "audited": "Chaque consultation et chaque suppression est enregistrée dans le journal d'audit, avec votre motif.",
+      "ratings": {
+        "title": "Avis",
+        "text": "Retrouvez un avis par son identifiant pour le consulter ou le retirer.",
+        "id": "Identifiant de l'avis",
+        "find": "Rechercher",
+        "remove": "Retirer l'avis",
+        "removeTitle": "Retirer cet avis ?",
+        "removeText": "L'avis disparaît et la note moyenne est recalculée.",
+        "removed": "Avis retiré."
+      },
+      "chats": {
+        "title": "Conversations",
+        "text": "Lisez une conversation entre deux utilisateurs pour traiter un signalement.",
+        "announcementId": "Identifiant de l'annonce",
+        "userId": "Identifiant de l'interlocuteur",
+        "reason": "Motif de la consultation",
+        "reasonHint": "Obligatoire : la lecture d'une conversation privée est tracée.",
+        "read": "Lire la conversation",
+        "emptyTitle": "Aucun message",
+        "emptyText": "Cette conversation ne contient pas de message.",
+        "remove": "Retirer",
+        "removeTitle": "Retirer ce message ?",
+        "removeText": "Le message est supprimé de la conversation.",
+        "removed": "Message retiré."
+      },
+      "noListNote": "Le Core ne fournit pas de liste des notes ni des conversations : on les ouvre depuis leur identifiant, puis on décide."
+    },
+    "compliance": {
+      "eyebrow": "Activité",
+      "title": "Conformité",
+      "description": "Vérifications d'identité (KYC), organisations de freelancers et comptes : mot de passe et double vérification.",
+      "tabs": {
+        "kyc": "Identité (KYC)",
+        "orgs": "Organisations de freelancers",
+        "accounts": "Comptes"
+      },
+      "actorId": "Identifiant de l'acteur",
+      "actorType": "Type d'acteur",
+      "newStatus": "Nouveau statut",
+      "rejectionReason": "Motif du refus",
+      "rejectionHint": "Obligatoire si le statut est « Refusé ».",
+      "recordId": "Identifiant du dossier KYC",
+      "orgId": "Identifiant de l'organisation",
+      "userId": "Identifiant du compte",
+      "actorTypes": {
+        "PERMANENT_DELIVERER": "Livreur permanent",
+        "FREELANCER": "Livreur indépendant",
+        "FREELANCER_OWNER": "Chef d'organisation de freelancers",
+        "FREELANCER_SUB": "Sous-livreur",
+        "RELAY_OPERATOR": "Opérateur de point relais",
+        "CLIENT": "Client",
+        "AGENCY_MANAGER": "Responsable d'agence",
+        "BRANCH_MANAGER": "Responsable d'antenne"
+      },
+      "kycStatus": {
+        "PENDING": "En attente",
+        "UNDER_REVIEW": "En cours d'examen",
+        "VERIFIED": "Vérifié",
+        "REJECTED": "Refusé",
+        "FLAGGED": "Signalé"
+      },
+      "actorKyc": {
+        "title": "Valider le KYC d'un acteur",
+        "text": "Fixe le statut de vérification d'identité d'un livreur, d'un client ou d'un responsable.",
+        "confirm": "Enregistrer",
+        "done": "Statut KYC enregistré."
+      },
+      "tpApprove": {
+        "title": "Approuver un dossier KYC de tiers",
+        "text": "Le dossier du tiers est accepté.",
+        "confirm": "Approuver",
+        "done": "Dossier approuvé."
+      },
+      "tpReject": {
+        "title": "Refuser un dossier KYC de tiers",
+        "text": "Le dossier est refusé avec votre motif.",
+        "confirm": "Refuser",
+        "done": "Dossier refusé."
+      },
+      "orgBasic": {
+        "title": "Approuver le KYC de base",
+        "text": "Valide les pièces de base de l'organisation de freelancers.",
+        "confirm": "Approuver",
+        "done": "KYC de base approuvé."
+      },
+      "orgFull": {
+        "title": "Approuver le KYC complet",
+        "text": "Valide le dossier complet de l'organisation.",
+        "confirm": "Approuver",
+        "done": "KYC complet approuvé."
+      },
+      "orgReject": {
+        "title": "Refuser le KYC",
+        "text": "Le dossier de l'organisation est refusé avec votre motif.",
+        "confirm": "Refuser",
+        "done": "KYC refusé."
+      },
+      "orgSuspend": {
+        "title": "Suspendre l'organisation",
+        "text": "L'organisation ne peut plus opérer. Un motif est exigé.",
+        "confirm": "Suspendre",
+        "done": "Organisation suspendue."
+      },
+      "orgUnsuspend": {
+        "title": "Lever la suspension",
+        "text": "L'organisation peut de nouveau opérer.",
+        "confirm": "Lever la suspension",
+        "done": "Suspension levée."
+      },
+      "orgBlacklist": {
+        "title": "Mettre sur liste noire",
+        "text": "L'organisation est exclue de la plateforme. Un motif est exigé.",
+        "confirm": "Mettre sur liste noire",
+        "done": "Organisation exclue."
+      },
+      "mfa": {
+        "title": "Exemption de double vérification",
+        "text": "Accorde ou lève l'exemption de code à deux facteurs pour un compte. Le Kernel juge vos droits.",
+        "confirm": "Appliquer",
+        "done": "Exemption mise à jour.",
+        "mode": "Action",
+        "grant": "Accorder l'exemption",
+        "lift": "Lever l'exemption"
+      },
+      "reset": {
+        "title": "Réinitialiser un mot de passe",
+        "text": "Génère un mot de passe temporaire pour le compte. Il ne sera affiché qu'une seule fois.",
+        "confirm": "Réinitialiser",
+        "done": "Mot de passe réinitialisé.",
+        "secretTitle": "Mot de passe temporaire",
+        "secretText": "Transmettez-le à la personne par un canal sûr. Il ne sera plus affiché.",
+        "secretDone": "J'ai noté le mot de passe"
+      },
+      "accountsNote": "Pour un livreur ou un client déjà inscrit, ouvrez sa fiche dans Livreurs ou Clients : l'exemption de double vérification et le mot de passe provisoire s'y trouvent, sans identifiant à saisir. Cette saisie directe sert pour tout autre compte.",
+      "orgsNote": "Le Core n'offre pas de liste des organisations de freelances à valider : ces décisions se prennent avec l'identifiant de l'organisation.",
+      "direct": {
+        "title": "Validation directe par identifiant",
+        "text": "Pour un acteur qui n'est pas dans les listes ci-dessus, ou dont vous connaissez déjà l'identifiant."
+      },
+      "queue": {
+        "sources": {
+          "couriers": "Livreurs",
+          "relayPoints": "Points relais",
+          "clients": "Clients"
+        },
+        "account": "Compte",
+        "actorIdHint": "Pré-rempli depuis le dossier ; modifiable si besoin.",
+        "emptyTitle": "Aucun dossier en attente",
+        "emptyText": "Les dossiers à vérifier apparaissent ici dès leur dépôt.",
+        "submitted": "Déposé le",
+        "verify": "Valider le KYC",
+        "verifyTitle": "Valider le dossier KYC",
+        "verifyText": "Les pièces de l'acteur sont conformes : son dossier passe à « Vérifié ».",
+        "reject": "Rejeter",
+        "rejectTitle": "Rejeter le dossier KYC",
+        "rejectText": "Les pièces ne sont pas conformes. Le motif est conservé et communiqué.",
+        "flag": "Signaler",
+        "flagTitle": "Signaler le dossier",
+        "flagText": "Le dossier est marqué comme suspect pour un examen approfondi."
+      }
+    },
+    "disputes": {
+      "eyebrow": "Modération",
+      "title": "Litiges et incidents",
+      "description": "Arbitrez les litiges, traitez les incidents de livraison sans agence et versez les indemnités.",
+      "tabs": {
+        "incidents": "Incidents",
+        "disputes": "Litiges"
+      },
+      "party": "Partie responsable",
+      "partyHint": "L'une de : SENDER, RECIPIENT, COURIER, PLATFORM, RELAY, AGENCY, NONE.",
+      "incidents": {
+        "detail": "Incident",
+        "filters": {
+          "status": "Statut"
+        },
+        "cols": {
+          "reference": "Référence",
+          "status": "Statut",
+          "type": "Type",
+          "severity": "Gravité",
+          "delivery": "Livraison",
+          "created": "Signalé le",
+          "blocking": "Bloquant"
+        },
+        "actions": {
+          "handle": "Prendre en charge",
+          "handleTitle": "Prendre cet incident en charge ?",
+          "handleText": "Vous devenez le gestionnaire de l'incident.",
+          "handleDone": "Incident pris en charge.",
+          "assign": "Désigner un remplaçant",
+          "assignTitle": "Désigner un livreur remplaçant",
+          "assignText": "Le remplaçant reprend la livraison interrompue.",
+          "assignDone": "Remplaçant désigné.",
+          "driverId": "Livreur remplaçant",
+          "vehicleId": "Véhicule du remplaçant",
+          "agencyId": "Agence du remplaçant",
+          "resolve": "Résoudre",
+          "resolveTitle": "Résoudre l'incident",
+          "resolveText": "Choisissez l'issue de la livraison et la partie responsable. Le motif est conservé.",
+          "resolveDone": "Incident résolu.",
+          "outcome": "Issue de la livraison",
+          "outcomeHint": "L'une de : RESUMED, FAILED, DISPUTE.",
+          "escalate": "Escalader",
+          "escalateTitle": "Escalader l'incident",
+          "escalateText": "L'incident passe au support de la plateforme.",
+          "escalateDone": "Incident escaladé.",
+          "cancel": "Annuler",
+          "cancelTitle": "Annuler l'incident ?",
+          "cancelText": "L'incident est annulé : à utiliser pour un signalement erroné.",
+          "cancelDone": "Incident annulé."
+        },
+        "emptyTitle": "Aucun incident à traiter",
+        "emptyText": "Les incidents de ce statut apparaissent ici, les plus anciens d'abord.",
+        "lookup": "Identifiant ou référence de l'incident",
+        "yes": "Oui",
+        "no": "Non",
+        "body": {
+          "description": "Description",
+          "timeline": "Historique",
+          "noEvents": "Aucun événement enregistré."
+        }
+      },
+      "disputes": {
+        "detail": "Litige",
+        "filters": {
+          "status": "Statut",
+          "category": "Catégorie",
+          "open": "À traiter (ouverts)"
+        },
+        "cols": {
+          "reference": "Référence",
+          "status": "Statut",
+          "category": "Catégorie",
+          "priority": "Priorité",
+          "claimant": "Demandeur",
+          "amount": "Montant réclamé",
+          "created": "Ouvert le",
+          "deadline": "Échéance",
+          "evidence": "Pièces",
+          "respondent": "Partie adverse"
+        },
+        "actions": {
+          "start": "Démarrer la médiation",
+          "startTitle": "Démarrer la médiation ?",
+          "startText": "Vous prenez le litige en médiation.",
+          "startDone": "Médiation démarrée.",
+          "rule": "Trancher",
+          "ruleTitle": "Trancher le litige",
+          "ruleText": "Renseignez l'issue, la partie responsable et, si besoin, l'indemnité.",
+          "ruleDone": "Litige tranché.",
+          "resolutionType": "Type de décision",
+          "summary": "Résumé de la décision",
+          "amount": "Indemnité (montant)",
+          "currency": "Devise",
+          "beneficiary": "Bénéficiaire",
+          "beneficiaryHint": "Identifiant du compte indemnisé, si une indemnité est versée.",
+          "escalate": "Escalader",
+          "escalateTitle": "Escalader en arbitrage",
+          "escalateText": "Le litige passe en arbitrage.",
+          "escalateDone": "Litige escaladé.",
+          "pay": "Relancer le paiement",
+          "payTitle": "Relancer le paiement de l'indemnité ?",
+          "payText": "Le paiement est retenté depuis le fonds d'indemnisation. Cette décision porte sur de l'argent.",
+          "payDone": "Paiement relancé.",
+          "record": "Enregistrer un paiement externe",
+          "recordTitle": "Enregistrer un paiement fait hors plateforme",
+          "recordText": "Indiquez la référence du paiement déjà versé autrement. Cette décision porte sur de l'argent.",
+          "recordDone": "Paiement enregistré.",
+          "paymentReference": "Référence du paiement",
+          "close": "Clôturer",
+          "closeTitle": "Clôturer administrativement",
+          "closeText": "Pour un doublon, un litige abusif ou hors champ. Le colis revient à son état d'avant.",
+          "closeDone": "Litige clôturé."
+        },
+        "emptyTitle": "Aucun litige à traiter",
+        "emptyText": "Les litiges ouverts apparaissent ici, les plus urgents d'abord.",
+        "lookup": "Identifiant ou référence du litige",
+        "body": {
+          "description": "Exposé",
+          "evidences": "Pièces ({n})",
+          "evidence": "Pièce",
+          "noEvidence": "Aucune pièce déposée pour l'instant.",
+          "verify": "Vérifier",
+          "verified": "Pièce marquée comme vérifiée",
+          "comments": "Échanges ({n})"
+        },
+        "foreign": {
+          "title": "Litige d'un autre espace",
+          "text": "Le Core ne permet de lire les pièces et de trancher que dans l'espace de votre session : cette fiche est en consultation."
+        }
+      },
+      "noTenant": "Votre session n'est rattachée à aucun espace : les incidents ne peuvent pas être listés."
+    },
+    "marketplace": {
+      "eyebrow": "Market",
+      "title": "Place de marché",
+      "description": "Modérez les offres des prestataires et les avis des clients.",
+      "scopeNote": "Ces écrans utilisent les routes d'administration de la place de marché (session de l'administrateur). Chaque changement exige un motif et est inscrit au journal immuable.",
+      "tabs": {
+        "listings": "Offres à modérer",
+        "reviews": "Avis à modérer",
+        "orders": "Commandes",
+        "campaigns": "Campagnes",
+        "contracts": "Contrats",
+        "quotes": "Devis",
+        "stats": "Indicateurs"
+      },
+      "listings": {
+        "detail": "Offre",
+        "cols": {
+          "title": "Offre",
+          "status": "Statut",
+          "provider": "Prestataire",
+          "category": "Catégorie",
+          "created": "Créée le",
+          "price": "Prix",
+          "type": "Type",
+          "cities": "Villes",
+          "contact": "Contact",
+          "rating": "Note"
+        },
+        "actions": {
+          "approve": "Approuver",
+          "approveTitle": "Approuver cette offre ?",
+          "approveText": "L'offre devient visible sur la place de marché.",
+          "approveDone": "Offre approuvée.",
+          "reject": "Refuser",
+          "rejectTitle": "Refuser cette offre ?",
+          "rejectText": "Le prestataire est informé du motif.",
+          "rejectDone": "Offre refusée.",
+          "suspend": "Suspendre",
+          "suspendTitle": "Suspendre cette offre ?",
+          "suspendText": "L'offre n'est plus visible.",
+          "suspendDone": "Offre suspendue.",
+          "unpublish": "Retirer du site",
+          "unpublishTitle": "Retirer l'offre du site",
+          "unpublishText": "L'offre n'est plus visible du public ; le prestataire en est informé avec le motif.",
+          "unpublishDone": "Offre retirée du site",
+          "archive": "Archiver",
+          "archiveTitle": "Archiver l'offre",
+          "archiveText": "L'offre est archivée et retirée de la recherche. Cette décision ne s'annule pas depuis la console.",
+          "archiveDone": "Offre archivée"
+        },
+        "emptyTitle": "Aucune offre à modérer",
+        "emptyText": "Les nouvelles offres en attente de modération apparaissent ici.",
+        "lookup": "Identifiant de l'offre",
+        "offers": {
+          "title": "Offres de service",
+          "detail": "Offre de service",
+          "emptyTitle": "Aucune offre de service",
+          "emptyText": "Cette annonce n'a pas d'offre de service.",
+          "base": "Prix de base",
+          "perKm": "Par km",
+          "maxWeight": "Poids max.",
+          "type": "Type",
+          "deactivate": "Désactiver",
+          "deactivateTitle": "Désactiver l'offre de service",
+          "deactivateText": "L'offre n'est plus proposée aux clients.",
+          "deactivateDone": "Offre désactivée",
+          "archive": "Archiver",
+          "archiveTitle": "Archiver l'offre de service",
+          "archiveText": "L'offre est archivée.",
+          "archiveDone": "Offre archivée"
+        }
+      },
+      "reviews": {
+        "detail": "Avis",
+        "cols": {
+          "rating": "Note",
+          "comment": "Commentaire",
+          "client": "Client",
+          "created": "Publié le",
+          "overall": "Note globale",
+          "punctuality": "Ponctualité",
+          "communication": "Communication",
+          "packaging": "Emballage",
+          "value": "Rapport qualité-prix",
+          "provider": "Prestataire",
+          "status": "Statut"
+        },
+        "actions": {
+          "approve": "Approuver",
+          "approveTitle": "Approuver cet avis ?",
+          "approveText": "L'avis est publié.",
+          "approveDone": "Avis approuvé.",
+          "reject": "Refuser",
+          "rejectTitle": "Refuser cet avis ?",
+          "rejectText": "L'avis n'est pas publié.",
+          "rejectDone": "Avis refusé.",
+          "flag": "Remettre en modération",
+          "flagTitle": "Remettre l'avis en modération",
+          "flagText": "L'avis publié repasse en attente de modération.",
+          "flagDone": "Avis remis en modération"
+        },
+        "emptyTitle": "Aucun avis à modérer",
+        "emptyText": "Les avis en attente apparaissent ici.",
+        "lookup": "Identifiant de l'avis"
+      },
+      "campaigns": {
+        "scope": "Afficher",
+        "all": "Toutes",
+        "active": "Actives",
+        "code": "Code",
+        "detail": "Campagne",
+        "emptyTitle": "Aucune campagne",
+        "emptyText": "Aucune campagne ne correspond.",
+        "lookup": "Identifiant de la campagne",
+        "type": "Type",
+        "discount": "Remise",
+        "usage": "Utilisations",
+        "ends": "Fin",
+        "pause": "Mettre en pause",
+        "pauseTitle": "Mettre la campagne en pause",
+        "pauseText": "La campagne ne s'applique plus tant qu'elle est en pause.",
+        "pauseDone": "Campagne en pause",
+        "end": "Terminer",
+        "endTitle": "Terminer la campagne",
+        "endText": "La campagne est clôturée définitivement.",
+        "endDone": "Campagne terminée"
+      },
+      "orders": {
+        "status": "Statut",
+        "amount": "Montant",
+        "weight": "Poids",
+        "client": "Client",
+        "provider": "Prestataire",
+        "detail": "Commande",
+        "emptyTitle": "Aucune commande",
+        "emptyText": "Aucune commande dans ce statut.",
+        "lookup": "Identifiant de la commande",
+        "cancel": "Annuler la commande",
+        "cancelTitle": "Annuler la commande",
+        "cancelText": "Décision sur de l'argent : le motif est obligatoire et conservé au journal.",
+        "cancelDone": "Commande annulée"
+      },
+      "contracts": {
+        "by": "Chercher par",
+        "party": "Personne",
+        "parties": {
+          "merchant": "Marchand",
+          "provider": "Prestataire"
+        },
+        "contract": "Contrat",
+        "discount": "Remise de base",
+        "executed": "Commandes exécutées",
+        "amount": "Montant cumulé",
+        "merchant": "Marchand",
+        "detail": "Contrat marchand",
+        "emptyTitle": "Aucun contrat",
+        "emptyText": "Choisissez une personne pour voir ses contrats.",
+        "lookup": "Identifiant du contrat",
+        "terminate": "Résilier",
+        "terminateTitle": "Résilier le contrat",
+        "terminateText": "Le contrat marchand est résilié ; le motif est conservé.",
+        "terminateDone": "Contrat résilié"
+      },
+      "quotes": {
+        "by": "Chercher par",
+        "party": "Personne",
+        "parties": {
+          "client": "Client",
+          "provider": "Prestataire"
+        },
+        "weight": "Poids",
+        "distance": "Distance",
+        "responses": "Réponses",
+        "expires": "Expire le",
+        "detail": "Demande de devis",
+        "emptyTitle": "Aucune demande de devis",
+        "emptyText": "Choisissez une personne pour voir ses demandes de devis.",
+        "lookup": "Identifiant de la demande",
+        "cancel": "Annuler",
+        "cancelTitle": "Annuler la demande de devis",
+        "cancelText": "La demande est annulée pour le compte de son client ; le motif est conservé.",
+        "cancelDone": "Demande annulée"
+      },
+      "stats": {
+        "listings": "Offres",
+        "orders": "Commandes",
+        "completed": "Commandes terminées",
+        "revenue": "Chiffre d'affaires",
+        "providerTitle": "Un prestataire",
+        "provider": "Prestataire",
+        "show": "Afficher"
+      }
+    },
+    "idle": {
+      "title": "Toujours là ?",
+      "text": "Vous êtes inactif depuis un moment. Pour protéger la plateforme, la session se fermera toute seule si vous ne répondez pas.",
+      "connectedFor": "Connecté depuis",
+      "idleFor": "Inactif depuis",
+      "logoutIn": "Déconnexion automatique dans",
+      "stay": "Rester connecté",
+      "logout": "Se déconnecter"
+    },
+    "cases": {
+      "handle": "Traiter",
+      "count": "{n, plural, =0 {Aucune demande} one {# demande} other {# demandes}}",
+      "emptyTitle": "Rien à traiter",
+      "emptyText": "Toutes les demandes ont été traitées. Cette liste se met à jour à chaque ouverture.",
+      "allData": "Toutes les données de la demande",
+      "lookupTitle": "Ouvrir un cas par son identifiant",
+      "lookupOpen": "Ouvrir",
+      "matching": "{shown} sur {total}"
+    },
+    "picker": {
+      "load": "Charger la liste : {kind}",
+      "search": "Filtrer {kind}…",
+      "loading": "Chargement…",
+      "empty": "Rien à proposer pour l'instant.",
+      "more": "Charger la suite",
+      "count": "{n, plural, =0 {Aucun élément} one {# élément} other {# éléments}}",
+      "keys": "↑↓ naviguer · Entrée choisir · Échap fermer",
+      "noList": "Le Core ne fournit pas de liste pour cet identifiant : saisissez-le ou collez-le.",
+      "pickScopeFirst": "Choisissez d'abord {scope} ci-dessus.",
+      "allStatuses": "Tous les statuts",
+      "yes": "Oui",
+      "no": "Non",
+      "tenantMine": "Mon espace",
+      "tenantSessionSource": "Espace de votre session",
+      "tenantAnnouncementSource": "Vu dans les annonces",
+      "filters": {
+        "status": "Statut",
+        "who": "Source"
+      },
+      "scopes": {
+        "ratedParty": "La personne évaluée",
+        "agency": "L'agence"
+      },
+      "kinds": {
+        "announcement": "Annonces",
+        "delivery": "Livraisons",
+        "freelancer": "Livreurs",
+        "client": "Clients",
+        "relayPoint": "Points relais",
+        "user": "Comptes",
+        "actor": "Acteurs",
+        "incident": "Incidents",
+        "dispute": "Litiges",
+        "rating": "Notes",
+        "agency": "Agences",
+        "intake": "Demandes de prise en charge",
+        "deliverer": "Livreurs de l'agence",
+        "driver": "Livreurs de l'agence",
+        "staff": "Personnel",
+        "hub": "Hubs",
+        "tenant": "Espaces",
+        "role": "Rôles",
+        "listing": "Offres",
+        "review": "Avis",
+        "order": "Commandes",
+        "campaign": "Campagnes",
+        "provider": "Prestataires",
+        "noList": "Aucune liste",
+        "freelancers": "Livreurs",
+        "clients": "Clients",
+        "relayPoints": "Points relais",
+        "vehicle": "Véhicules",
+        "branch": "Antennes",
+        "coreHub": "Hubs du cœur",
+        "geoHub": "Hubs",
+        "poi": "Points d’intérêt",
+        "assignment": "Rôles attribués",
+        "freelancerOrg": "Organisations de livreurs",
+        "tpKyc": "Pièces KYC"
+      },
+      "facts": {
+        "route": "Trajet",
+        "urgency": "Urgence",
+        "amount": "Montant",
+        "pricingMode": "Mode de prix",
+        "vehicle": "Véhicule",
+        "payment": "Paiement",
+        "client": "Client",
+        "created": "Créé le",
+        "recipient": "Destinataire",
+        "courier": "Livreur",
+        "sender": "Expéditeur",
+        "availability": "Disponibilité",
+        "rating": "Note",
+        "deliveries": "Livraisons",
+        "failed": "Échecs",
+        "remaining": "Livraisons restantes",
+        "loyalty": "Fidélité",
+        "orders": "Commandes",
+        "capacity": "Colis / capacité",
+        "deposits": "Dépôts",
+        "profile": "Profil",
+        "severity": "Gravité",
+        "type": "Type",
+        "blocking": "Bloquant",
+        "tracking": "Suivi",
+        "description": "Description",
+        "reported": "Signalé le",
+        "category": "Catégorie",
+        "priority": "Priorité",
+        "claimant": "Demandeur",
+        "respondent": "Partie adverse",
+        "evidence": "Pièces",
+        "deadline": "Échéance",
+        "filed": "Déposé le",
+        "comment": "Commentaire",
+        "rater": "Auteur",
+        "mission": "Mission",
+        "code": "Code",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "address": "Adresse",
+        "mode": "Mode",
+        "branch": "Antenne",
+        "joined": "Arrivé le",
+        "suspended": "Suspendu le",
+        "role": "Rôle",
+        "city": "Ville",
+        "announcements": "Annonces",
+        "source": "Origine",
+        "scope": "Portée",
+        "tenant": "Espace",
+        "permissions": "Permissions",
+        "providerType": "Type de prestataire",
+        "cities": "Villes",
+        "provider": "Prestataire",
+        "order": "Commande",
+        "discount": "Remise",
+        "usage": "Utilisations",
+        "start": "Début",
+        "end": "Fin",
+        "weight": "Poids",
+        "actor": "Acteur",
+        "name": "Nom",
+        "position": "Position",
+        "verified": "Vérifié",
+        "user": "Compte",
+        "kycLevel": "Niveau KYC",
+        "trust": "Indice de confiance",
+        "taxId": "Identifiant fiscal",
+        "owner": "Responsable",
+        "person": "Personne",
+        "expires": "Expire le",
+        "submitted": "Déposée le",
+        "reviewed": "Examinée le"
+      }
+    },
+    "agencyOps": {
+      "scope": {
+        "label": "Agence",
+        "choose": "Choisir une agence…",
+        "hint": "Le choix est mémorisé pour toutes les pages Agency.",
+        "pick": "Choisissez une agence pour afficher son activité.",
+        "noneTitle": "Aucune agence",
+        "noneText": "Les agences apparaissent ici dès qu'elles sont enregistrées."
+      },
+      "pages": {
+        "eyebrow": "Agency",
+        "missions": {
+          "title": "Missions et demandes",
+          "description": "Les missions de l'agence et les demandes déposées par les clients."
+        },
+        "network": {
+          "title": "Antennes et hubs",
+          "description": "Les antennes, les hubs relais de l'agence et les transferts de colis à valider."
+        },
+        "workforce": {
+          "title": "Équipes",
+          "description": "Livreurs, contrats, freelances associés et personnel de l'agence."
+        },
+        "fleet": {
+          "title": "Flotte",
+          "description": "Les véhicules de l'agence : affectation, maintenance, retrait."
+        },
+        "money": {
+          "title": "Commissions et facturation",
+          "description": "Valider et payer les commissions, politiques de facturation et factures de mission."
+        },
+        "oversight": {
+          "title": "Supervision",
+          "description": "Tableau de bord, rapports, litiges et incidents de l'agence."
+        }
+      },
+      "intake": {
+        "actions": {
+          "approve": {
+            "label": "Approuver",
+            "title": "Approuver la demande",
+            "text": "La mission est créée ; vous pouvez choisir le livreur, le véhicule et le hub de dépôt.",
+            "done": "Demande approuvée"
+          },
+          "reject": {
+            "label": "Rejeter",
+            "title": "Rejeter la demande",
+            "text": "Le client est informé du motif.",
+            "done": "Demande rejetée"
+          }
+        },
+        "delivererId": "Livreur",
+        "vehicleId": "Véhicule",
+        "targetHubId": "Hub de dépôt",
+        "emptyTitle": "Aucune demande",
+        "emptyText": "Aucune demande client n'attend l'agence.",
+        "detail": "Demande client",
+        "mode": "Mode",
+        "branch": "Antenne",
+        "reference": "Référence"
+      },
+      "missions": {
+        "tabs": {
+          "missions": "Missions",
+          "intake": "Demandes clients"
+        },
+        "actions": {
+          "assign": {
+            "label": "Affecter",
+            "title": "Affecter la mission",
+            "text": "Choisissez le livreur (et son véhicule).",
+            "done": "Mission affectée"
+          },
+          "reassign": {
+            "label": "Réaffecter",
+            "title": "Réaffecter la mission",
+            "text": "La mission passe à un autre livreur.",
+            "done": "Mission réaffectée"
+          },
+          "reschedule": {
+            "label": "Replanifier",
+            "title": "Replanifier la mission",
+            "text": "Fixez la nouvelle date de prise en charge.",
+            "done": "Mission replanifiée"
+          },
+          "cancel": {
+            "label": "Annuler",
+            "title": "Annuler la mission",
+            "text": "Le motif est conservé.",
+            "done": "Mission annulée"
+          }
+        },
+        "status": "Statut",
+        "delivererId": "Livreur",
+        "vehicleId": "Véhicule",
+        "newScheduledAt": "Nouvelle date",
+        "emptyTitle": "Aucune mission",
+        "emptyText": "Aucune mission ne correspond.",
+        "scheduled": "Prévue le",
+        "quoted": "Montant",
+        "deliverer": "Livreur",
+        "unassigned": "Non affectée",
+        "distance": "Distance",
+        "recipient": "Destinataire",
+        "weight": "Poids",
+        "vehicle": "Véhicule",
+        "hub": "Hub cible",
+        "created": "Créée le",
+        "lookup": "Identifiant de la mission"
+      },
+      "branches": {
+        "actions": {
+          "assignManager": {
+            "label": "Désigner un responsable",
+            "title": "Désigner le responsable de l'antenne",
+            "text": "Choisissez le compte du responsable.",
+            "done": "Responsable désigné"
+          },
+          "clearManager": {
+            "label": "Retirer le responsable",
+            "title": "Retirer le responsable",
+            "text": "L'antenne n'aura plus de responsable.",
+            "done": "Responsable retiré"
+          },
+          "reopen": {
+            "label": "Rouvrir",
+            "title": "Rouvrir l'antenne",
+            "text": "L'antenne reprend son activité.",
+            "done": "Antenne rouverte"
+          },
+          "close": {
+            "label": "Fermer",
+            "title": "Fermer l'antenne",
+            "text": "L'antenne est fermée.",
+            "done": "Antenne fermée"
+          }
+        },
+        "managerId": "Responsable",
+        "emptyTitle": "Aucune antenne",
+        "emptyText": "Cette agence n'a pas d'antenne.",
+        "detail": "Antenne",
+        "manager": "Responsable",
+        "noManager": "Aucun",
+        "city": "Lieu",
+        "created": "Créée le",
+        "lookup": "Identifiant de l'antenne"
+      },
+      "handoffs": {
+        "actions": {
+          "approve": {
+            "label": "Valider",
+            "title": "Valider le transfert",
+            "text": "Vous validez à la place du gérant du hub.",
+            "done": "Transfert validé"
+          },
+          "reject": {
+            "label": "Refuser",
+            "title": "Refuser le transfert",
+            "text": "Le motif est conservé.",
+            "done": "Transfert refusé"
+          }
+        },
+        "title": "Transferts à valider",
+        "emptyTitle": "Aucun transfert en attente",
+        "emptyText": "Le gérant du hub n'a rien à valider.",
+        "detail": "Transfert",
+        "type": "Type",
+        "requester": "Demandeur",
+        "created": "Créé le"
+      },
+      "hubs": {
+        "actions": {
+          "open": {
+            "label": "Ouvrir",
+            "title": "Ouvrir le hub",
+            "text": "Le hub accepte de nouveau les colis.",
+            "done": "Hub ouvert"
+          },
+          "close": {
+            "label": "Fermer",
+            "title": "Fermer le hub",
+            "text": "Le hub n'accepte plus de colis.",
+            "done": "Hub fermé"
+          },
+          "configure": {
+            "label": "Configurer",
+            "title": "Configurer le hub",
+            "text": "Nom, capacité, délai de garde et horaires.",
+            "done": "Hub configuré"
+          },
+          "attachBranch": {
+            "label": "Rattacher à une antenne",
+            "title": "Rattacher à une antenne",
+            "text": "Choisissez l'antenne.",
+            "done": "Hub rattaché"
+          },
+          "assignOperator": {
+            "label": "Désigner le gérant",
+            "title": "Désigner le gérant du hub",
+            "text": "Le compte du gérant qui valide les transferts.",
+            "done": "Gérant désigné"
+          }
+        },
+        "name": "Nom",
+        "capacity": "Capacité (unités)",
+        "retention": "Délai de garde (h)",
+        "openingHours": "Horaires",
+        "branchId": "Antenne",
+        "operatorUserId": "Compte du gérant",
+        "operatorEmail": "E-mail du gérant",
+        "operatorName": "Nom du gérant",
+        "emptyTitle": "Aucun hub",
+        "emptyText": "Cette agence n'a pas de hub relais.",
+        "detail": "Hub relais",
+        "occupancy": "Occupation",
+        "operator": "Gérant",
+        "noOperator": "Aucun",
+        "created": "Créé le",
+        "status": "Statut",
+        "free": "Places libres",
+        "address": "Adresse",
+        "coreHub": "Hub du cœur",
+        "noCoreHub": "Pas encore lié au cœur",
+        "lookup": "Identifiant du hub",
+        "expired": {
+          "title": "Rattraper les colis expirés",
+          "text": "Traite les colis dont le délai de garde est dépassé, pour tous les hubs de cet espace.",
+          "confirm": "Rattraper",
+          "done": "Colis expirés traités"
+        }
+      },
+      "network": {
+        "tabs": {
+          "hubs": "Hubs relais",
+          "branches": "Antennes"
+        }
+      },
+      "deliverers": {
+        "actions": {
+          "suspend": {
+            "label": "Suspendre",
+            "title": "Suspendre le livreur",
+            "text": "Le livreur ne reçoit plus de missions.",
+            "done": "Livreur suspendu"
+          },
+          "reactivate": {
+            "label": "Réactiver",
+            "title": "Réactiver le livreur",
+            "text": "Le livreur peut de nouveau recevoir des missions.",
+            "done": "Livreur réactivé"
+          },
+          "changeBranch": {
+            "label": "Changer d'antenne",
+            "title": "Changer d'antenne",
+            "text": "Choisissez la nouvelle antenne du livreur.",
+            "done": "Antenne modifiée"
+          },
+          "endContract": {
+            "label": "Mettre fin au contrat",
+            "title": "Mettre fin au contrat actif",
+            "text": "Le contrat actif du livreur prend fin.",
+            "done": "Contrat terminé"
+          }
+        },
+        "branchId": "Antenne",
+        "emptyTitle": "Aucun livreur",
+        "emptyText": "Cette agence n'a pas de livreur.",
+        "detail": "Livreur",
+        "branch": "Antenne",
+        "joined": "Arrivé le",
+        "lookup": "Identifiant du livreur"
+      },
+      "staff": {
+        "actions": {
+          "suspend": {
+            "label": "Suspendre",
+            "title": "Suspendre le membre",
+            "text": "Son accès est suspendu.",
+            "done": "Membre suspendu"
+          },
+          "reactivate": {
+            "label": "Réactiver",
+            "title": "Réactiver le membre",
+            "text": "Son accès est rétabli.",
+            "done": "Membre réactivé"
+          }
+        },
+        "emptyTitle": "Aucun membre",
+        "emptyText": "Cette agence n'a pas de personnel enregistré.",
+        "detail": "Membre du personnel",
+        "role": "Rôle",
+        "lookup": "Identifiant du membre",
+        "notFound": "Aucun membre avec cet identifiant dans cette agence."
+      },
+      "contracts": {
+        "actions": {
+          "renew": {
+            "label": "Renouveler",
+            "title": "Renouveler le contrat",
+            "text": "Fixez la nouvelle date de fin.",
+            "done": "Contrat renouvelé"
+          },
+          "remuneration": {
+            "label": "Modifier la rémunération",
+            "title": "Modifier la rémunération",
+            "text": "Salaire de base et taux de commission.",
+            "done": "Rémunération modifiée"
+          },
+          "end": {
+            "label": "Mettre fin",
+            "title": "Mettre fin au contrat",
+            "text": "Le contrat actif de ce livreur prend fin.",
+            "done": "Contrat terminé"
+          }
+        },
+        "endDate": "Nouvelle date de fin",
+        "baseSalary": "Salaire de base",
+        "commissionRate": "Taux de commission",
+        "commissionHint": "Tel que le Core le définit (ex. 0.15).",
+        "emptyTitle": "Aucun contrat",
+        "emptyText": "Aucun contrat de livreur dans cette agence.",
+        "detail": "Contrat",
+        "openEnded": "sans fin",
+        "deliverer": "Livreur"
+      },
+      "freelancers": {
+        "actions": {
+          "pause": {
+            "label": "Mettre en pause",
+            "title": "Mettre l'association en pause",
+            "text": "Le freelance ne reçoit plus de missions de l'agence.",
+            "done": "Association en pause"
+          },
+          "end": {
+            "label": "Terminer",
+            "title": "Terminer l'association",
+            "text": "L'association prend fin à la date choisie (aujourd'hui si vide).",
+            "done": "Association terminée"
+          },
+          "cancel": {
+            "label": "Annuler",
+            "title": "Annuler l'association",
+            "text": "L'association est annulée.",
+            "done": "Association annulée"
+          }
+        },
+        "endDate": "Date de fin",
+        "endDateHint": "Facultatif.",
+        "emptyTitle": "Aucun freelance associé",
+        "emptyText": "Aucun freelance n'est associé à cette agence.",
+        "detail": "Association",
+        "association": "Freelance associé",
+        "commissionRate": "Taux de commission",
+        "start": "Début",
+        "end": "Fin"
+      },
+      "workforce": {
+        "tabs": {
+          "deliverers": "Livreurs",
+          "contracts": "Contrats",
+          "freelancers": "Freelances",
+          "staff": "Personnel"
+        }
+      },
+      "fleet": {
+        "actions": {
+          "assign": {
+            "label": "Affecter",
+            "title": "Affecter le véhicule",
+            "text": "Choisissez le livreur.",
+            "done": "Véhicule affecté"
+          },
+          "unassign": {
+            "label": "Libérer",
+            "title": "Libérer le véhicule",
+            "text": "Le véhicule redevient disponible.",
+            "done": "Véhicule libéré"
+          },
+          "maintenance": {
+            "label": "Mettre en maintenance",
+            "title": "Mettre en maintenance",
+            "text": "Le véhicule n'est plus affectable.",
+            "done": "Véhicule en maintenance"
+          },
+          "returnFromMaintenance": {
+            "label": "Retour de maintenance",
+            "title": "Retour de maintenance",
+            "text": "Le véhicule est de nouveau disponible.",
+            "done": "Véhicule disponible"
+          },
+          "retire": {
+            "label": "Retirer",
+            "title": "Retirer le véhicule de la flotte",
+            "text": "Le véhicule quitte la flotte.",
+            "done": "Véhicule retiré"
+          }
+        },
+        "status": "Statut",
+        "delivererId": "Livreur",
+        "emptyTitle": "Aucun véhicule",
+        "emptyText": "Aucun véhicule ne correspond.",
+        "detail": "Véhicule",
+        "type": "Type",
+        "deliverer": "Livreur",
+        "unassigned": "Libre",
+        "source": "Origine",
+        "assignedAt": "Affecté le",
+        "maintenanceSince": "En maintenance depuis",
+        "fleetman": "Identifiant FleetMan",
+        "coreVehicle": "Véhicule du cœur",
+        "lookup": "Identifiant du véhicule"
+      },
+      "commissions": {
+        "actions": {
+          "validate": {
+            "label": "Valider",
+            "title": "Valider la commission",
+            "text": "La commission calculée est validée ; elle pourra être payée.",
+            "done": "Commission validée"
+          },
+          "pay": {
+            "label": "Payer",
+            "title": "Payer la commission",
+            "text": "Le montant sort du portefeuille de l'agence. Cette opération ne s'annule pas.",
+            "done": "Commission payée"
+          },
+          "dispute": {
+            "label": "Contester",
+            "title": "Contester la commission",
+            "text": "La commission est marquée contestée ; le motif est conservé.",
+            "done": "Commission contestée"
+          }
+        },
+        "payNote": "Payer une commission fait sortir de l'argent du portefeuille de l'agence. Le Core n'inscrit pas encore cette décision au journal d'administration : notez le motif de vos décisions ailleurs en attendant.",
+        "status": "Statut",
+        "emptyTitle": "Aucune commission",
+        "emptyText": "Aucune commission dans ce statut.",
+        "detail": "Commission",
+        "deliverer": "Livreur",
+        "mission": "Mission",
+        "paidAt": "Payée le",
+        "lookup": "Identifiant de la commission"
+      },
+      "policies": {
+        "actions": {
+          "activate": {
+            "label": "Activer",
+            "title": "Activer la politique",
+            "text": "Cette politique devient celle qui sert aux estimations de l'agence.",
+            "done": "Politique activée"
+          },
+          "archive": {
+            "label": "Archiver",
+            "title": "Archiver la politique",
+            "text": "La politique n'est plus utilisée.",
+            "done": "Politique archivée"
+          }
+        },
+        "emptyTitle": "Aucune politique",
+        "emptyText": "Cette agence n'a pas de politique de facturation.",
+        "detail": "Politique de facturation",
+        "base": "Prix de base",
+        "perKm": "Par km",
+        "perKg": "Par kg",
+        "min": "Minimum"
+      },
+      "invoices": {
+        "emptyTitle": "Aucune facture",
+        "emptyText": "Aucune facture de mission n'a été émise.",
+        "detail": "Facture",
+        "mission": "Mission",
+        "lookup": "Identifiant de la facture"
+      },
+      "money": {
+        "tabs": {
+          "commissions": "Commissions",
+          "policies": "Politiques de facturation",
+          "invoices": "Factures"
+        }
+      },
+      "disputes": {
+        "emptyTitle": "Aucun litige",
+        "emptyText": "Aucun litige client dans cette agence.",
+        "detail": "Litige",
+        "category": "Catégorie",
+        "priority": "Priorité",
+        "filed": "Déposé le"
+      },
+      "incidents": {
+        "emptyTitle": "Aucun incident",
+        "emptyText": "Aucun incident de livraison dans cette agence.",
+        "detail": "Incident",
+        "type": "Type",
+        "reported": "Signalé le"
+      },
+      "dashboard": {
+        "sections": {
+          "dashboard": "Tableau de bord",
+          "reports": "Rapports",
+          "settings": "Réglages"
+        }
+      },
+      "oversight": {
+        "tabs": {
+          "dashboard": "Tableau de bord",
+          "disputes": "Litiges",
+          "incidents": "Incidents"
+        }
+      }
+    },
+    "relayHubs": {
+      "eyebrow": "Point relais",
+      "title": "Hubs du cœur",
+      "description": "L'agrément des hubs relais : approuver, rejeter, suspendre, réactiver, révoquer, corriger l'occupation.",
+      "tabs": {
+        "agency": "Hubs d'une agence",
+        "byId": "Par identifiant",
+        "poi": "Lieux d'intérêt"
+      },
+      "coreRecord": "Fiche du hub dans le cœur",
+      "emptyTitle": "Aucun hub lié au cœur",
+      "emptyText": "Les hubs de cette agence n'ont pas encore de hub dans le cœur.",
+      "detail": "Hub relais",
+      "occupancy": "Occupation",
+      "coreHub": "Hub du cœur",
+      "created": "Créé le",
+      "actions": {
+        "approve": {
+          "label": "Approuver",
+          "title": "Approuver le hub",
+          "text": "Le hub est agréé par la plateforme.",
+          "done": "Hub approuvé"
+        },
+        "reject": {
+          "label": "Rejeter",
+          "title": "Rejeter le hub",
+          "text": "Le motif est conservé et communiqué.",
+          "done": "Hub rejeté"
+        },
+        "suspend": {
+          "label": "Suspendre",
+          "title": "Suspendre le hub",
+          "text": "Le hub n'accepte plus de colis tant qu'il est suspendu.",
+          "done": "Hub suspendu"
+        },
+        "reactivate": {
+          "label": "Réactiver",
+          "title": "Réactiver le hub",
+          "text": "Le hub reprend son activité.",
+          "done": "Hub réactivé"
+        },
+        "revoke": {
+          "label": "Révoquer",
+          "title": "Révoquer l'agrément du hub",
+          "text": "Décision lourde : le hub perd son agrément. Le motif est obligatoire.",
+          "done": "Agrément révoqué"
+        },
+        "occupancy": {
+          "label": "Corriger l'occupation",
+          "title": "Corriger l'occupation du hub",
+          "text": "Fixe manuellement le nombre de colis présents.",
+          "done": "Occupation corrigée"
+        },
+        "newOccupancy": "Colis présents"
+      },
+      "byId": {
+        "tenantId": "Espace (tenant)",
+        "hubId": "Identifiant du hub du cœur"
+      },
+      "poi": {
+        "title": "Vérifier un lieu d'intérêt",
+        "text": "Marque le lieu d'intérêt comme vérifié.",
+        "confirm": "Vérifier",
+        "done": "Lieu d'intérêt vérifié",
+        "tenantId": "Espace (tenant)",
+        "poiId": "Identifiant du lieu d'intérêt"
+      }
+    },
+    "marketPages": {
+      "eyebrow": "Market",
+      "orders": {
+        "title": "Commandes",
+        "description": "Les commandes de la place de marché, par statut ; annuler exige un motif."
+      },
+      "campaigns": {
+        "title": "Campagnes",
+        "description": "Les campagnes promotionnelles : mettre en pause ou terminer."
+      },
+      "contracts": {
+        "title": "Contrats et devis",
+        "description": "Contrats marchands et demandes de devis, par personne."
+      },
+      "stats": {
+        "title": "Indicateurs",
+        "description": "Vue d'ensemble de la place de marché et chiffres par prestataire."
+      }
+    },
+    "states": {
+      "loading": "Chargement en cours…",
+      "slow": {
+        "title": "Le chargement prend plus de temps que prévu",
+        "text": "Le Core répond lentement. Vous pouvez continuer à naviguer.",
+        "verySlow": "Toujours en attente. Sans réponse, un bouton « Réessayer » vous sera proposé.",
+        "writeTitle": "Votre demande est en cours de traitement",
+        "writeText": "Ne l’envoyez pas une seconde fois et gardez cette page ouverte.",
+        "elapsed": "{seconds} s",
+        "dismiss": "Masquer"
+      },
+      "error": {
+        "generic": "Chargement impossible",
+        "forbidden": "Accès refusé",
+        "missing": "Information introuvable ou route indisponible",
+        "offline": "Le service ne répond pas",
+        "stale": "Actualisation impossible : les données affichées sont les précédentes",
+        "retry": "Réessayer"
+      },
+      "search": {
+        "placeholder": "Rechercher dans la liste…",
+        "placeholderPage": "Rechercher dans la page affichée…",
+        "clear": "Effacer la recherche",
+        "matches": "{shown} résultats sur {total}",
+        "noneTitle": "Aucun résultat pour « {query} »",
+        "noneText": "Vérifiez l’orthographe ou essayez moins de mots.",
+        "noneOnPage": "La recherche porte sur la page affichée : essayez aussi les pages suivantes ou les filtres."
+      },
+      "outcome": {
+        "dismiss": "Fermer"
+      }
+    },
+    "parcels": {
+      "eyebrow": "Activité",
+      "title": "Colis",
+      "description": "Tous les colis de la plateforme : où ils sont, leurs livraisons et ceux qui demandent votre aide.",
+      "detail": "Colis",
+      "openDispute": "Litige ouvert",
+      "deliveries": "Livraisons de ce colis",
+      "noDelivery": "Aucune livraison pour ce colis.",
+      "tabs": {
+        "all": "Tous les colis",
+        "support": "File d'assistance"
+      },
+      "stats": {
+        "total": "Colis",
+        "inTransit": "En route",
+        "disputed": "En litige",
+        "blocked": "Retours bloqués",
+        "blockedHint": "Après {max} échecs de retour"
+      },
+      "filters": {
+        "status": "Statut",
+        "trackingCode": "Code de suivi",
+        "disputed": "Litige",
+        "any": "Tous",
+        "yes": "Avec litige ouvert",
+        "no": "Sans litige",
+        "queue": "Motif"
+      },
+      "queues": {
+        "RETURN_BLOCKED": "Retours bloqués",
+        "RETURN_GUARANTEE": "Garanties de retour à traiter",
+        "UNPUBLISHED_RETURN_DRAFT": "Retours non publiés"
+      },
+      "cols": {
+        "code": "Code de suivi",
+        "designation": "Désignation",
+        "status": "Statut",
+        "route": "Trajet",
+        "recipient": "Destinataire",
+        "created": "Créé le",
+        "subject": "Objet"
+      },
+      "fields": {
+        "weight": "Poids",
+        "handling": "Précautions",
+        "fragile": "Fragile",
+        "perishable": "Périssable",
+        "sender": "Expéditeur",
+        "custody": "Détenu par",
+        "failedReturns": "Retours échoués"
+      },
+      "dispute": {
+        "title": "Ce colis est en litige",
+        "text": "Le retour à l'expéditeur, la perte ou l'avarie se décident en tranchant le litige",
+        "open": "Ouvrir les litiges"
+      },
+      "statusLabels": {
+        "CREATED": "Créé",
+        "ASSIGNED": "Attribué",
+        "PICKED_UP": "Collecté",
+        "DELIVERED": "Livré"
+      },
+      "disputes": "Litiges sur ce colis",
+      "incidents": "Incidents sur ce colis",
+      "decisions": {
+        "order_return": "Ordonner le retour",
+        "declare_lost": "Déclarer perdu",
+        "declare_damaged": "Déclarer avarié"
+      }
+    },
+    "chat": {
+      "eyebrow": "Modération",
+      "title": "Chat",
+      "description": "Les signalements à trancher et les conversations de la plateforme.",
+      "stats": {
+        "reports": "Signalements ouverts",
+        "reportsHint": "À trancher",
+        "conversations": "Conversations",
+        "conversationsHint": "{open, plural, one {# ouverte} other {# ouvertes}} · {closed, plural, one {# fermée} other {# fermées}}",
+        "messages": "Messages",
+        "messagesHint": "{n} sur les dernières 24 h",
+        "removed": "Messages retirés"
+      },
+      "tabs": {
+        "reports": "Signalements",
+        "conversations": "Conversations"
+      },
+      "reports": {
+        "filter": "Statut",
+        "all": "Tous",
+        "status": {
+          "OPEN": "À trancher",
+          "RESOLVED": "Message retiré",
+          "DISMISSED": "Classé sans suite"
+        },
+        "detail": "Signalement",
+        "reason": "Motif du signalement",
+        "reporter": "Signalé par",
+        "author": "Auteur du message",
+        "filed": "Signalé le",
+        "resolved": "Décision",
+        "emptyTitle": "Aucun signalement",
+        "emptyText": "Les messages signalés par les utilisateurs apparaissent ici.",
+        "actions": {
+          "dismiss": "Classer sans suite",
+          "dismissTitle": "Classer ce signalement sans suite ?",
+          "dismissText": "Le message reste visible. Le motif est journalisé.",
+          "dismissDone": "Signalement classé.",
+          "remove": "Retirer le message",
+          "removeTitle": "Retirer le message signalé ?",
+          "removeText": "Son texte disparaît pour les participants ; le Core garde l’original dans le journal. Le motif est journalisé.",
+          "removeDone": "Message retiré."
+        }
+      },
+      "conversations": {
+        "status": {
+          "OPEN": "Ouverte",
+          "CLOSED": "Fermée"
+        },
+        "filters": {
+          "status": "Statut",
+          "all": "Toutes",
+          "participant": "Participant",
+          "announcement": "Annonce"
+        },
+        "searchHint": "La recherche porte sur les identifiants (objet, fil, participants), jamais sur le texte des messages.",
+        "cols": {
+          "context": "Type",
+          "status": "Statut",
+          "messages": "Messages",
+          "reports": "Signalements",
+          "activity": "Dernière activité"
+        },
+        "contexts": {
+          "NEGOTIATION": "Négociation d’une annonce"
+        },
+        "contextId": "Objet",
+        "thread": "Fil (livreur)",
+        "created": "Créée le",
+        "actions": {
+          "close": "Fermer la conversation",
+          "closeTitle": "Fermer cette conversation ?",
+          "closeText": "Plus personne ne pourra écrire tant qu’elle n’est pas rouverte. Le motif est journalisé.",
+          "closeDone": "Conversation fermée.",
+          "reopen": "Rouvrir la conversation",
+          "reopenTitle": "Rouvrir cette conversation ?",
+          "reopenText": "Les participants pourront écrire de nouveau. Le motif est journalisé.",
+          "reopenDone": "Conversation rouverte."
+        },
+        "listTitle": "Toutes les conversations"
+      },
+      "reader": {
+        "title": "Messages",
+        "audited": "La lecture d’une conversation est journalisée, avec votre motif et le nombre de messages vus.",
+        "reason": "Motif de la consultation",
+        "reasonHint": "3 caractères au moins",
+        "read": "Lire les messages",
+        "emptyTitle": "Aucun message",
+        "emptyText": "Cette conversation ne contient aucun message.",
+        "reported": "Message signalé",
+        "remove": "Retirer",
+        "removeTitle": "Retirer ce message ?",
+        "removeText": "Son texte disparaît pour les participants ; le Core garde l’original dans le journal.",
+        "removed": "Message retiré.",
+        "removedText": "Message retiré par la modération.",
+        "attachment": "Pièce jointe",
+        "roles": {
+          "CLIENT": "Client",
+          "FREELANCER": "Livreur"
+        }
+      },
+      "unavailable": "Ce Core ne propose pas encore l’administration du chat.",
+      "unavailableLink": "Lire une négociation depuis la page Modération"
+    },
+    "apps": {
+      "title": "Applications",
+      "tiibntick": "TiiBnTick",
+      "yowyob": "Yowyob",
+      "switch": "Changer d’organisation"
+    },
+    "workspace": {
+      "title": "Changer d’organisation",
+      "text": "Sans vous reconnecter. La console est rechargée dans le contexte choisi.",
+      "portal": "Choisir sur Yowyob One ID",
+      "unsupported": "Le Kernel ne permet pas encore de changer ici : passez par Yowyob One ID.",
+      "empty": "Aucune organisation",
+      "emptyText": "Votre compte n’est rattaché à aucune organisation.",
+      "whole": "Toute l’organisation",
+      "open": "Ouvrir",
+      "noOrganization": "Espace sans organisation",
+      "current": "Contexte actuel",
+      "notEligible": "Cette organisation n’ouvre pas cette application.",
+      "errors": {
+        "NOT_PLATFORM_ADMIN": "Ce compte n’est pas administrateur de la plateforme dans ce contexte. Vous restez dans le contexte actuel.",
+        "CORE_UNAVAILABLE": "Le Core ne répond pas : impossible de vérifier vos droits. Vous restez dans le contexte actuel.",
+        "KERNEL_UNREACHABLE": "Yowyob ne répond pas. Réessayez.",
+        "generic": "Changement impossible."
+      }
+    }
+  }
+}
