@@ -1,0 +1,15 @@
+# Le site vitrine passe par la chaine commune, comme les autres services.
+# Tout le contenu du pipeline vit dans le depot de l'agent de deploiement.
+include:
+  - project: 'stsafack/yowyob-deploy-agent'
+    ref: main
+    file: '/ci/modele-service.yml'
+
+variables:
+  SERVICE: tnt-entry-front
+  DOSSIER_DEV: /home/gi/tnt-entry-front
+  CONTENEUR: tnt-entry-front
+  SERVICE_COMPOSE: tnt-entry-front
+  COMPOSE: docker-compose.prod.yml
+  # Le site rend du HTML : sa page d'accueil fait foi, il n'a pas d'actuator.
+  SONDE_DEV: https://tiibntick-dev.yowyob.com/
