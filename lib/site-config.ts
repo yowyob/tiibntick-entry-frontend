@@ -35,11 +35,11 @@ export type SiteConfig = {
 
 /** Hosts prod — utilisés si la variable d’env est absente (ex. déploiement sans .env). */
 const HOST = {
-  agency: 'https://tiibntick-agency.yowyob.com',
-  link: 'https://tiibntick-link.yowyob.com',
-  go: 'https://tiigo.yowyob.com',
-  point: 'https://tiipoint.yowyob.com',
-  market: 'https://tiibntick-market.yowyob.com',
+  agency: 'https://tiiagency-dev.yowyob.com',
+  link: 'https://tiilink-dev.yowyob.com',
+  go: 'https://tiigo-dev.yowyob.com',
+  point: 'https://tiipoint-dev.yowyob.com',
+  market: 'https://tiimarket-dev.yowyob.com',
 } as const
 
 function env(key: string, fallback: string): string {
