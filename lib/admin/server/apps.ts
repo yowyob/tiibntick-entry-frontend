@@ -16,9 +16,9 @@ function catalogue(portalUrl: string | undefined): App[] {
   return [
     { id: 'go', name: 'TiiBnTick Go', group: 'tiibntick', url: platforms.go.landing, sso: true },
     { id: 'agency', name: 'TiiBnTick Agency', group: 'tiibntick', url: platforms.agency.landing },
-    { id: 'point', name: 'TiiBnTick Point', group: 'tiibntick', url: platforms.point.landing },
-    { id: 'market', name: 'TiiBnTick Market', group: 'tiibntick', url: platforms.market.landing },
-    { id: 'link', name: 'TiiBnTick Link', group: 'tiibntick', url: platforms.link.landing },
+    { id: 'point', name: 'TiiBnTick Point', group: 'tiibntick', url: platforms.point.landing, sso: true },
+    { id: 'market', name: 'TiiBnTick Market', group: 'tiibntick', url: platforms.market.landing, sso: true },
+    { id: 'link', name: 'TiiBnTick Link', group: 'tiibntick', url: platforms.link.landing, sso: true },
     { id: 'stockman', name: 'Stockman', group: 'yowyob', url: 'https://stockman.yowyob.com', sso: true, devTwin: true },
     { id: 'fabric', name: 'Fabric', group: 'yowyob', url: 'https://fabric.yowyob.com', sso: true, devTwin: true },
     { id: 'ksm', name: 'KSM', group: 'yowyob', url: 'https://ksm.yowyob.com', sso: true, devTwin: true },

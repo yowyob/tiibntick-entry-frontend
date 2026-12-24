@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Package, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react'
+import { Facebook, Twitter, Linkedin, Instagram } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { useSiteConfig } from '@/components/providers/SiteConfigProvider'
 import { openCookiePreferences } from '@/lib/cookie-consent'
@@ -17,9 +17,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center">
-                <Package size={18} className="text-white" />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/tiibntick-logo-64h.png" alt="" aria-hidden height={36} width={44} style={{ height: 36, width: 'auto' }} draggable={false} />
               <span className="font-bold text-lg text-stone-900">TiiBnTick</span>
             </div>
             <p className="text-stone-500 text-sm leading-relaxed">{t('tagline')}</p>

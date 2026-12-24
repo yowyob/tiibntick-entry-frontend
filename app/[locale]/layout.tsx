@@ -24,6 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('title'),
     description: t('description'),
+    icons: {
+      icon: [
+        { url: '/brand/favicon.ico', sizes: 'any' },
+        { url: '/brand/icon-32.png', type: 'image/png', sizes: '32x32' },
+        { url: '/brand/icon-192.png', type: 'image/png', sizes: '192x192' },
+      ],
+      apple: '/brand/icon-180.png',
+    },
   }
 }
 

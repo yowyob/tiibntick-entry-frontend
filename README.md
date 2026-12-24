@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-Ouvre [http://localhost:3000](http://localhost:3000) — redirige vers `/fr` par défaut.
+Ouvre [http://localhost:3010](http://localhost:3010) — redirige vers `/fr` par défaut.
 
 ## Structure
 

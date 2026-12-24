@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Menu, X, Package } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { ButtonLink } from '@/components/ui/Button'
 import LocaleSwitcher from './LocaleSwitcher'
@@ -20,9 +20,8 @@ export default function Navbar() {
       <div className="container-main">
         <div className="flex items-center justify-between h-16 lg:h-18">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center shadow-glow-sm group-hover:shadow-glow transition-shadow">
-              <Package size={18} className="text-white" />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/tiibntick-logo-64h.png" alt="" aria-hidden height={36} width={44} style={{ height: 36, width: 'auto' }} draggable={false} />
             <span className="font-bold text-lg tracking-tight text-stone-900">
               TiiB<span className="text-brand-500">n</span>Tick
             </span>

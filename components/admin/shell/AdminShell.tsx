@@ -74,7 +74,23 @@ function LocaleToggle() {
   )
 }
 
+/** La photo du compte (stockée par le Kernel, relayée par le Core) ; `null` s'il n'y en a pas ou si elle est indisponible. */
+function useAccountPhoto(userId: string): string | null {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    let alive = true
+    let made: string | null = null
+    fetch('/api/admin/core/api/v1/actors/me/photo/content', { credentials: 'same-origin', cache: 'no-store' })
+      .then((r) => (r.ok ? r.blob() : null))
+      .then((b) => { if (alive && b && b.type.startsWith('image/')) { made = URL.createObjectURL(b); setUrl(made) } })
+      .catch(() => undefined)
+    return () => { alive = false; if (made) URL.revokeObjectURL(made) }
+  }, [userId])
+  return url
+}
+
 function UserMenu({ user }: { user: User }) {
+  const photo = useAccountPhoto(user.id)
   const t = useTranslations('admin.shell')
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -100,7 +116,12 @@ function UserMenu({ user }: { user: User }) {
   return (
     <div ref={box} className="relative">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="menu" aria-expanded={open} className="flex items-center gap-2 rounded-lg border border-adm-line bg-adm-panel py-1 pl-1 pr-2 transition-colors hover:border-adm-faint/50">
-        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-adm-ink text-[11px] font-semibold tracking-wide text-adm-paper">{initials(user)}</span>
+        <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-md bg-adm-ink text-[11px] font-semibold tracking-wide text-adm-paper">
+          {photo
+            // eslint-disable-next-line @next/next/no-img-element
+            ? <img src={photo} alt="" className="h-full w-full object-cover" />
+            : initials(user)}
+        </span>
         <ChevronDown size={13} className={clsx('text-adm-faint transition-transform', open && 'rotate-180')} />
       </button>
       {open && (
