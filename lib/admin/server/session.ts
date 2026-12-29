@@ -119,3 +119,52 @@ export function clearSession(res: NextResponse): void {
     res.cookies.set(`${COOKIE}.${i}`, '', { httpOnly: true, sameSite: 'lax', secure: cfg.cookieSecure, path: '/', maxAge: 0 })
   }
 }
+
+/**
+ * Laissez-passer « support » : quand le Core refuse la connexion d'un compte suspendu ou banni, la personne n'obtient aucune
+ * session, mais peut encore écrire à l'équipe (la seule action que le Core laisse ouverte). Le jeton d'accès de cette
+ * connexion — et lui seul, sans jeton de rafraîchissement — est gardé quelques minutes, chiffré, dans un cookie qui ne
+ * part que vers /api/admin/** ; seule la route du message au support le lit.
+ */
+export type SupportPass = {
+  accessToken: string
+  refusal: { code: string; reason?: string; until?: string | null }
+}
+
+const SUPPORT_COOKIE = 'tnt_adm_support'
+const SUPPORT_PATH = '/api/admin'
+const SUPPORT_MAX_SECONDS = 15 * 60
+
+export function writeSupportPass(res: NextResponse, pass: SupportPass): void {
+  const cfg = requireAdminConfig()
+  const exp = jwtClaims(pass.accessToken).exp
+  const left = typeof exp === 'number' ? Math.floor(exp - Date.now() / 1000) : SUPPORT_MAX_SECONDS
+  const maxAge = Math.max(60, Math.min(SUPPORT_MAX_SECONDS, left))
+  const sealed = seal({ ...pass, until: Date.now() + maxAge * 1000 })
+  const chunks = sealed.match(new RegExp(`.{1,${CHUNK}}`, 'g')) ?? []
+  const base = { httpOnly: true, sameSite: 'lax' as const, secure: cfg.cookieSecure, path: SUPPORT_PATH, maxAge }
+  chunks.forEach((value, i) => res.cookies.set(`${SUPPORT_COOKIE}.${i}`, value, base))
+  for (let i = chunks.length; i < 4; i++) res.cookies.set(`${SUPPORT_COOKIE}.${i}`, '', { ...base, maxAge: 0 })
+}
+
+export async function readSupportPass(): Promise<SupportPass | null> {
+  const jar = await cookies()
+  const parts: string[] = []
+  for (let i = 0; i < 4; i++) {
+    const c = jar.get(`${SUPPORT_COOKIE}.${i}`)
+    if (!c) break
+    parts.push(c.value)
+  }
+  if (parts.length === 0) return null
+  const pass = unseal<SupportPass & { until?: number }>(parts.join(''))
+  if (!pass?.accessToken || !pass.refusal?.code) return null
+  if (typeof pass.until === 'number' && pass.until < Date.now()) return null
+  return { accessToken: pass.accessToken, refusal: pass.refusal }
+}
+
+export function clearSupportPass(res: NextResponse): void {
+  const cfg = requireAdminConfig()
+  for (let i = 0; i < 4; i++) {
+    res.cookies.set(`${SUPPORT_COOKIE}.${i}`, '', { httpOnly: true, sameSite: 'lax', secure: cfg.cookieSecure, path: SUPPORT_PATH, maxAge: 0 })
+  }
+}

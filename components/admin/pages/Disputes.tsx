@@ -73,7 +73,7 @@ function DisputeBody({ row, userId, onChange }: { row: Row; userId: string; onCh
                   {e.description && <p className="mt-0.5 text-[13px] text-adm-mute">{e.description}</p>}
                   <p className="mt-1 text-[12px] text-adm-faint">{e.submitterType} · {formatDateTime(e.submittedAt, locale)}</p>
                 </div>
-                {e.verified ? <Status value="VERIFIED" /> : <Button size="sm" loading={busy === String(e.id)} onClick={() => verify(e)}>{t('verify')}</Button>}
+                {e.verified ? <Status value="VERIFIED" /> : <Button write size="sm" loading={busy === String(e.id)} onClick={() => verify(e)}>{t('verify')}</Button>}
               </li>
             ))}
           </ul>

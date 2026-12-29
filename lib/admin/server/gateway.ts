@@ -1,5 +1,6 @@
 import { requireAdminConfig } from './config'
 import { jwtClaims, type AdminSession } from './session'
+import { readRefusalBody, type AccountRefusal } from '../refusal'
 import { ssoConfig } from './sso/config'
 import { kernelRefresh } from './sso/kernel'
 
@@ -112,11 +113,15 @@ export async function refreshSession(session: AdminSession): Promise<AdminSessio
   }
 }
 
+/** Verdict du contrôle d'accès à la console. `refused` : le Core refuse la personne elle-même (compte suspendu ou banni). */
+export type AdminVerdict = 'admin' | 'forbidden' | 'unavailable' | { refused: AccountRefusal }
+
 /**
  * Un compte est administrateur de la plateforme s'il figure au registre TNT_ADMIN : la route du registre répond 200
  * pour lui et 403 pour tout autre (le jeton ne porte pas ce rôle, le Core le calcule depuis le registre).
+ * Un compte suspendu ou banni reçoit aussi un 403, mais avec un code de compte (D-257) : ce n'est pas « pas administrateur ».
  */
-export async function verifyPlatformAdmin(accessToken: string): Promise<'admin' | 'forbidden' | 'unavailable'> {
+export async function verifyPlatformAdmin(accessToken: string): Promise<AdminVerdict> {
   const cfg = requireAdminConfig()
   try {
     const res = await fetch(`${cfg.coreUrl}/api/v1/admin/platform-admins`, {
@@ -125,7 +130,13 @@ export async function verifyPlatformAdmin(accessToken: string): Promise<'admin' 
       signal: AbortSignal.timeout(20_000),
     })
     if (res.ok) return 'admin'
-    if (res.status === 401 || res.status === 403) return 'forbidden'
+    if (res.status === 403) {
+      const body = await res.json().catch(() => undefined)
+      const refusal = readRefusalBody(403, body)
+      if (refusal?.kind === 'ACCOUNT' && refusal.status !== 'RESTRICTED') return { refused: refusal }
+      return 'forbidden'
+    }
+    if (res.status === 401) return 'forbidden'
     return 'unavailable'
   } catch {
     return 'unavailable'

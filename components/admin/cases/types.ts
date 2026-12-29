@@ -25,6 +25,8 @@ export type ActionDef<T> = {
   text?: string
   confirmLabel?: string
   reason?: 'none' | 'optional' | 'required'
+  /** Longueur minimale du motif quand il est obligatoire (10 pour les décisions sur de l'argent). */
+  reasonMin?: number
   fields?: ActionField<T>[]
   success?: string
   run: (row: T, reason: string, values: Record<string, string>) => Promise<unknown>

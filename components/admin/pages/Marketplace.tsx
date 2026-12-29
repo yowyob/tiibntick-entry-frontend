@@ -194,12 +194,19 @@ export function Orders() {
   options.shift()
   const filters: FilterDef[] = [{ key: 'status', label: t('status'), type: 'select', options, initial: 'CONFIRMED' }]
   const cancel: ActionDef<Row> = { id: 'cancel', label: t('cancel'), tone: 'danger', show: (r) => !is(r, 'CANCELLED', 'REFUNDED', 'COMPLETED'), title: t('cancelTitle'), text: t('cancelText'), confirmLabel: t('cancel'), success: t('cancelDone'), reason: 'required', run: (r, reason) => post(`${M}/orders/${r.id}/cancel`, undefined, { reason }) }
+  // Remboursement refusé par le prestataire ou resté sans décision : l'administrateur tranche (D-372). Le motif est obligatoire.
+  const ruling = (grant: boolean): ActionDef<Row> => ({
+    id: grant ? 'refundGrant' : 'refundDeny', label: t(grant ? 'refundGrant' : 'refundDeny'), tone: grant ? 'primary' : 'danger',
+    show: (r) => is(r, 'REFUND_REQUESTED'), title: t(grant ? 'refundGrantTitle' : 'refundDenyTitle'), text: t(grant ? 'refundGrantText' : 'refundDenyText'),
+    confirmLabel: t(grant ? 'refundGrant' : 'refundDeny'), success: t(grant ? 'refundGrantDone' : 'refundDenyDone'), reason: 'required',
+    run: (r, reason) => post(`${M}/orders/${r.id}/refund-ruling`, { grant, reason }),
+  })
   return (
     <CaseBoard<Row>
       filters={filters}
       fetchRows={async (f) => unwrapList<Row>(await get(`${M}/orders/by-status/${f.status || 'CONFIRMED'}`))}
       sort={older}
-      actions={[cancel]}
+      actions={[ruling(true), ruling(false), cancel]}
       rowKey={(r) => String(r.id)}
       emptyTitle={t('emptyTitle')}
       emptyText={t('emptyText')}

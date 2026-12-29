@@ -12,7 +12,7 @@ export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?:
         <h1 className="font-adm-serif text-[38px] leading-[1.05] tracking-[-0.01em] text-adm-ink">{title}</h1>
         {description && <p className="mt-3 text-[14px] leading-relaxed text-adm-mute">{description}</p>}
       </div>
-      {actions && <div className="flex items-center gap-2">{actions}</div>}
+      {actions && <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div>}
     </header>
   )
 }
@@ -57,13 +57,14 @@ export function Notice({ tone = 'info', title, children, action }: { tone?: 'inf
     bad: 'border-adm-bad/25 bg-adm-bad/[0.04] text-adm-bad',
   }[tone]
   return (
-    <div className={clsx('flex items-start gap-3 rounded-xl border px-4 py-3.5', styles)} role={tone === 'bad' || tone === 'warn' ? 'alert' : 'status'}>
+    <div className={clsx('flex flex-wrap items-start gap-x-3 gap-y-2.5 rounded-xl border px-4 py-3.5', styles)} role={tone === 'bad' || tone === 'warn' ? 'alert' : 'status'}>
       <Icon size={16} className="mt-0.5 shrink-0" aria-hidden />
-      <div className="min-w-0 flex-1 text-[13.5px] leading-relaxed">
+      {/* Sur un écran étroit, le bouton passe sous le texte au lieu de l'écraser. */}
+      <div className="min-w-0 flex-1 basis-[13rem] text-[13.5px] leading-relaxed">
         {title && <p className="font-medium text-adm-ink">{title}</p>}
         {children && <div className={clsx(title && 'mt-0.5', 'text-adm-mute')}>{children}</div>}
       </div>
-      {action}
+      {action && <div className="max-sm:ml-7">{action}</div>}
     </div>
   )
 }

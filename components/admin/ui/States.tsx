@@ -1,11 +1,12 @@
 'use client'
 
 import clsx from 'clsx'
-import { CheckCircle2, CloudOff, Lock, PackageX, RotateCw, SearchX, TriangleAlert, X } from 'lucide-react'
+import { CheckCircle2, CloudOff, Lock, PackageX, RotateCw, SearchX, ShieldAlert, TriangleAlert, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { errorText } from '@/lib/admin/client/api'
 import type { QueryState } from '@/lib/admin/client/use-query'
+import { useAccount } from '../account/AccountProvider'
 import Button from './Button'
 import { EmptyState, Notice, Skeleton } from './Layout'
 
@@ -80,14 +81,26 @@ export function SkeletonStats({ count = 3 }: { count?: number }) {
   )
 }
 
-type Failure = Error & { status?: number; code?: string }
+type Failure = Error & { status?: number; code?: string; refusal?: { kind?: string } }
+
+/**
+ * Le refus vient du compte (suspendu ou banni, ou le Core l'a dit ainsi) : un nouvel essai serait refusé de la même façon,
+ * donc pas de « Réessayer ». Un compte seulement restreint lit toujours : un 403 en lecture n'a alors rien à voir avec lui.
+ */
+function useAccountRefusal(error: unknown): boolean {
+  const { account } = useAccount()
+  const e = error as Failure | undefined
+  const blocked = account?.status === 'SUSPENDED' || account?.status === 'BANNED'
+  return e?.status === 403 && (e.refusal?.kind === 'ACCOUNT' || blocked)
+}
 
 /** Échec d'une lecture : ce qui s'est passé, le message du Core, et le moyen de réessayer. */
 export function ErrorState({ error, onRetry, retrying, note }: { error: unknown; onRetry?: () => void; retrying?: boolean; note?: ReactNode }) {
   const t = useTranslations('admin.states.error')
   const status = (error as Failure | undefined)?.status
-  const kind = status === 403 ? 'forbidden' : status === 404 ? 'missing' : status === 0 || (status ?? 0) >= 502 ? 'offline' : 'generic'
-  const Icon = { forbidden: Lock, missing: PackageX, offline: CloudOff, generic: TriangleAlert }[kind]
+  const accountRefusal = useAccountRefusal(error)
+  const kind = accountRefusal ? 'account' : status === 403 ? 'forbidden' : status === 404 ? 'missing' : status === 0 || (status ?? 0) >= 502 ? 'offline' : 'generic'
+  const Icon = { account: ShieldAlert, forbidden: Lock, missing: PackageX, offline: CloudOff, generic: TriangleAlert }[kind]
   return (
     <div role="alert" className="flex items-start gap-3 rounded-xl border border-adm-bad/25 bg-adm-bad/[0.04] px-4 py-3.5">
       <Icon size={17} className="mt-0.5 shrink-0 text-adm-bad" aria-hidden />
@@ -96,7 +109,7 @@ export function ErrorState({ error, onRetry, retrying, note }: { error: unknown;
         <p className="mt-0.5 break-words text-adm-mute">{errorText(error)}</p>
         {note && <div className="mt-2 text-adm-mute">{note}</div>}
       </div>
-      {onRetry && (
+      {onRetry && !accountRefusal && (
         <Button size="sm" onClick={onRetry} loading={retrying} icon={<RotateCw size={13} />}>
           {t('retry')}
         </Button>
@@ -108,8 +121,9 @@ export function ErrorState({ error, onRetry, retrying, note }: { error: unknown;
 /** Rechargement en échec alors que d'anciennes données restent à l'écran : le dire, sans les effacer. */
 export function StaleNotice({ error, onRetry, retrying }: { error: unknown; onRetry: () => void; retrying?: boolean }) {
   const t = useTranslations('admin.states.error')
+  const accountRefusal = useAccountRefusal(error)
   return (
-    <Notice tone="warn" title={t('stale')} action={<Button size="sm" onClick={onRetry} loading={retrying}>{t('retry')}</Button>}>
+    <Notice tone="warn" title={t('stale')} action={accountRefusal ? undefined : <Button size="sm" onClick={onRetry} loading={retrying}>{t('retry')}</Button>}>
       {errorText(error)}
     </Notice>
   )

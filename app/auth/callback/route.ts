@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { AdminConfigError, requireAdminConfig } from '@/lib/admin/server/config'
 import { verifyPlatformAdmin } from '@/lib/admin/server/gateway'
-import { jwtClaims, writeSession, type AdminSession } from '@/lib/admin/server/session'
+import { clearSupportPass, jwtClaims, writeSession, writeSupportPass, type AdminSession } from '@/lib/admin/server/session'
+import { refusalFields } from '@/lib/admin/refusal'
 import { decodePending, PENDING_COOKIE, ssoConfig } from '@/lib/admin/server/sso/config'
 import { kernelLogout, kernelProfile } from '@/lib/admin/server/sso/kernel'
 import { handleCallback, SsoError, type SsoTokens } from '@/lib/admin/server/sso/yowauth-sso'
@@ -37,14 +38,23 @@ export async function GET(req: NextRequest) {
 
     const tokens = await handleCallback(config, req.nextUrl.searchParams, pending)
     const verdict = await verifyPlatformAdmin(tokens.accessToken)
+    if (typeof verdict === 'object') {
+      // Compte suspendu ou banni : aucune session, mais un laissez-passer de quelques minutes pour écrire au support.
+      const res = failed(verdict.refused.code)
+      writeSupportPass(res, { accessToken: tokens.accessToken, refusal: refusalFields(verdict.refused) })
+      return res
+    }
     if (verdict !== 'admin') {
       // Rien n'est gardé : la session ouverte au Kernel est révoquée.
       await kernelLogout(config, tokens.accessToken, tokens.refreshToken ?? undefined)
-      return failed(verdict === 'forbidden' ? 'NOT_PLATFORM_ADMIN' : 'CORE_UNAVAILABLE')
+      const res = failed(verdict === 'forbidden' ? 'NOT_PLATFORM_ADMIN' : 'CORE_UNAVAILABLE')
+      clearSupportPass(res) // le laissez-passer d'une autre personne, resté sur ce navigateur, ne survit pas à cette connexion
+      return res
     }
 
     const res = go(`/${locale}/admin`)
     writeSession(res, await toSession(tokens))
+    clearSupportPass(res)
     return res
   } catch (err) {
     if (err instanceof SsoError) return failed(err.code)

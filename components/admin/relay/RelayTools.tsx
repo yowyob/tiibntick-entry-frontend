@@ -79,7 +79,7 @@ export default function RelayTools() {
       {!loaded && !busy && !error && <EmptyState title={t('emptyTitle')}>{t('emptyText')}</EmptyState>}
       {loaded && !busy && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <Panel title={t('pricing.title')} description={t('pricing.description')} actions={<Button onClick={() => setDialog('pricing')}>{t('pricing.edit')}</Button>}>
+          <Panel title={t('pricing.title')} description={t('pricing.description')} actions={<Button write onClick={() => setDialog('pricing')}>{t('pricing.edit')}</Button>}>
             {loaded.pricing ? <JsonView value={loaded.pricing} /> : <p className="text-[13px] text-adm-mute">{t('pricing.none')}</p>}
           </Panel>
           <Panel
@@ -88,15 +88,15 @@ export default function RelayTools() {
             actions={
               core ? (
                 <div className="flex gap-2">
-                  <Button onClick={() => setDialog('subscribe')}>{t('subscription.subscribe')}</Button>
-                  <Button variant="danger" onClick={() => setDialog('cancel')}>{t('subscription.cancel')}</Button>
+                  <Button write onClick={() => setDialog('subscribe')}>{t('subscription.subscribe')}</Button>
+                  <Button write variant="danger" onClick={() => setDialog('cancel')}>{t('subscription.cancel')}</Button>
                 </div>
               ) : undefined
             }
           >
             {loaded.subscription ? <JsonView value={{ ...loaded.subscription, eligible: loaded.eligible }} /> : <p className="text-[13px] text-adm-mute">{t('subscription.none')}</p>}
           </Panel>
-          <Panel title={t('profile.title')} description={t('profile.description')} actions={<div className="flex gap-2"><Button onClick={() => setDialog('sync')} disabled={!core}>{t('profile.sync')}</Button><Button variant="danger" onClick={() => setDialog('delete')}>{t('profile.delete')}</Button></div>} className="lg:col-span-2">
+          <Panel title={t('profile.title')} description={t('profile.description')} actions={<div className="flex gap-2"><Button write onClick={() => setDialog('sync')} disabled={!core}>{t('profile.sync')}</Button><Button write variant="danger" onClick={() => setDialog('delete')}>{t('profile.delete')}</Button></div>} className="lg:col-span-2">
             <JsonView value={loaded.profile} />
           </Panel>
         </div>

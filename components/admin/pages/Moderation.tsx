@@ -48,7 +48,7 @@ function Ratings() {
       {row && (
         <div className="mt-6 space-y-5 border-t border-adm-hair pt-6">
           <EntityDetails row={row} />
-          <div className="flex justify-end"><Button variant="danger" icon={<Trash2 size={14} />} onClick={() => setRemove(true)}>{t('remove')}</Button></div>
+          <div className="flex justify-end"><Button write variant="danger" icon={<Trash2 size={14} />} onClick={() => setRemove(true)}>{t('remove')}</Button></div>
         </div>
       )}
       <ConfirmDialog open={remove} onClose={() => setRemove(false)} title={t('removeTitle')} description={t('removeText')} confirmLabel={t('remove')} tone="danger" reason="required"
@@ -106,7 +106,7 @@ function Chats() {
                     <p className="flex flex-wrap items-center gap-x-3 text-[12.5px] text-adm-faint"><Id value={pick(m, 'senderId', 'sender_id', 'authorId', 'userId')} /><span>{formatDateTime(pick(m, 'createdAt', 'created_at', 'sentAt'), locale)}</span></p>
                     <p className="mt-1 whitespace-pre-wrap break-words text-[14px] text-adm-ink">{String(pick(m, 'text', 'content', 'message', 'body') ?? '—')}</p>
                   </div>
-                  {m.id && <Button size="sm" variant="ghost" className="shrink-0 text-adm-bad hover:text-adm-bad" icon={<Trash2 size={13} />} onClick={() => setTarget(m)}>{t('remove')}</Button>}
+                  {m.id && <Button write size="sm" variant="ghost" className="shrink-0 text-adm-bad hover:text-adm-bad" icon={<Trash2 size={13} />} onClick={() => setTarget(m)}>{t('remove')}</Button>}
                 </li>
               ))}
             </ul>

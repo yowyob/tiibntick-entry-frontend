@@ -12,6 +12,8 @@ import { Notice, PageHeader, Panel } from '../ui/Layout'
 import { Id } from '../ui/Misc'
 import Tabs from '../ui/Tabs'
 import { useToast } from '../ui/Toast'
+import AccountGate from './AccountGate'
+import HandoverRules from './HandoverRules'
 
 type Row = Record<string, any>
 
@@ -93,7 +95,7 @@ function Thresholds() {
         <p className="text-[12.5px] text-adm-faint">{t('journaled', { version: q.data?.version ?? 0 })}</p>
         <div className="flex gap-2">
           <Button variant="ghost" disabled={!dirty || busy} onClick={() => q.data && setDraft(Object.fromEntries(ALL_FIELDS.map((f) => [f.key, String(q.data![f.key] ?? '')])))}>{t('reset')}</Button>
-          <Button variant="primary" loading={busy} disabled={!dirty || Object.keys(problems).length > 0} onClick={save}>{t('save')}</Button>
+          <Button write variant="primary" loading={busy} disabled={!dirty || Object.keys(problems).length > 0} onClick={save}>{t('save')}</Button>
         </div>
       </div>
 
@@ -169,7 +171,7 @@ function Options() {
         <p className="text-[12.5px] text-adm-faint">{t('journaled')}</p>
         <div className="flex gap-2">
           <Button variant="ghost" disabled={!dirty || busy} onClick={() => q.data && setDraft({ ...q.data })}>{t('reset')}</Button>
-          <Button variant="primary" loading={busy} disabled={!dirty || !String(draft.defaultCurrency ?? '').trim()} onClick={save}>{t('save')}</Button>
+          <Button write variant="primary" loading={busy} disabled={!dirty || !String(draft.defaultCurrency ?? '').trim()} onClick={save}>{t('save')}</Button>
         </div>
       </div>
     </div>
@@ -183,8 +185,11 @@ export default function Settings() {
     <>
       <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
       <div className="space-y-6">
-        <Tabs value={tab} onChange={setTab} items={[{ id: 'thresholds', label: t('tabs.thresholds') }, { id: 'options', label: t('tabs.options') }]} />
-        {tab === 'thresholds' ? <Thresholds /> : <Options />}
+        <Tabs value={tab} onChange={setTab} items={[{ id: 'thresholds', label: t('tabs.thresholds') }, { id: 'handover', label: t('tabs.handover') }, { id: 'gate', label: t('tabs.gate') }, { id: 'options', label: t('tabs.options') }]} />
+        {tab === 'thresholds' && <Thresholds />}
+        {tab === 'handover' && <HandoverRules onOpenThresholds={() => setTab('thresholds')} />}
+        {tab === 'gate' && <AccountGate />}
+        {tab === 'options' && <Options />}
       </div>
     </>
   )

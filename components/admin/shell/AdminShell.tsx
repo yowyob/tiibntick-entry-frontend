@@ -1,6 +1,8 @@
 'use client'
 
 import { broadcastLogout } from '@/lib/admin/client/idle'
+import AccountNotice from '@/components/admin/account/AccountNotice'
+import { AccountProvider } from '@/components/admin/account/AccountProvider'
 import AppLauncher from './AppLauncher'
 import IdleGuard from './IdleGuard'
 import ThemeToggle from '@/components/layout/ThemeToggle'
@@ -152,7 +154,7 @@ export default function AdminShell({ user, children }: { user: User; children: R
   useEffect(() => setDrawer(false), [pathname])
 
   return (
-    <>
+    <AccountProvider>
     <IdleGuard />
     <div id="adm-shell" className="min-h-screen">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-[248px] flex-col border-r border-adm-line bg-adm-paper lg:flex">
@@ -199,9 +201,9 @@ export default function AdminShell({ user, children }: { user: User; children: R
             <UserMenu user={user} />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-[1240px] px-5 pb-24 pt-10 lg:px-10">{children}</main>
+        <main className="mx-auto w-full max-w-[1240px] px-5 pb-24 pt-10 lg:px-10"><AccountNotice />{children}</main>
       </div>
     </div>
-    </>
+    </AccountProvider>
   )
 }

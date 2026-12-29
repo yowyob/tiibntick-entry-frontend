@@ -2,7 +2,9 @@
 
 import clsx from 'clsx'
 import { Loader2 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { useAccount } from '../account/AccountProvider'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'danger-solid' | 'accent'
 export type ButtonSize = 'sm' | 'md'
@@ -37,13 +39,23 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   size?: ButtonSize
   loading?: boolean
   icon?: ReactNode
+  /**
+   * Action qui écrit au Core. Grisée tant que le compte est restreint, suspendu ou banni (le Core la refuserait) : le
+   * bandeau du compte dit pourquoi. Hors de la console (pas de bandeau), le bouton reste actif.
+   */
+  write?: boolean
 }
 
-export default function Button({ variant = 'secondary', size = 'md', loading, icon, className, children, disabled, type = 'button', ...rest }: Props) {
-  return (
-    <button type={type} disabled={disabled || loading} className={buttonClass(variant, size, className)} {...rest}>
+export default function Button({ variant = 'secondary', size = 'md', loading, icon, className, children, disabled, type = 'button', write, ...rest }: Props) {
+  const { canWrite } = useAccount()
+  const t = useTranslations('admin.account')
+  const blocked = !!write && !canWrite
+  const button = (
+    <button type={type} disabled={disabled || loading || blocked} className={buttonClass(variant, size, className)} {...rest}>
       {loading ? <Loader2 size={14} className="animate-spin" aria-hidden /> : icon}
       {children}
     </button>
   )
+  // Un bouton désactivé ne reçoit pas la souris : l'explication est portée par l'enveloppe.
+  return blocked ? <span title={t('writeDisabled')} className="inline-flex">{button}</span> : button
 }

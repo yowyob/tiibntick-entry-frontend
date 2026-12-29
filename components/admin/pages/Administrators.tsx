@@ -46,7 +46,7 @@ function GrantDialog({ open, onClose, onDone }: { open: boolean; onClose: () => 
     }
   }
   return (
-    <Modal open={open} onClose={onClose} title={t('title')} description={t('text')} footer={<><Button variant="ghost" onClick={onClose}>{c('cancel')}</Button><Button variant="primary" loading={busy} disabled={!valid} onClick={submit}>{t('submit')}</Button></>}>
+    <Modal open={open} onClose={onClose} title={t('title')} description={t('text')} footer={<><Button variant="ghost" onClick={onClose}>{c('cancel')}</Button><Button write variant="primary" loading={busy} disabled={!valid} onClick={submit}>{t('submit')}</Button></>}>
       <div className="space-y-4">
         <UuidField data-autofocus label={t('userId')} hint={t('userIdHint')} kind="user" placeholder="00000000-0000-0000-0000-000000000000" value={userId} onChange={setUserId} />
         <Input label={t('email')} hint={t('emailHint')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -92,7 +92,7 @@ function ForeignTenantDialog({ open, onClose, onDone }: { open: boolean; onClose
   }
   return (
     <Modal open={open} onClose={onClose} size="lg" title={t('title')} description={t('text')}
-      footer={<><Button variant="ghost" onClick={onClose}>{c('cancel')}</Button>{!preview ? <Button variant="primary" loading={busy} onClick={load}>{t('preview')}</Button> : <Button variant="danger-solid" loading={busy} disabled={!token || reason.trim().length < 3} onClick={confirm}>{t('confirm')}</Button>}</>}>
+      footer={<><Button variant="ghost" onClick={onClose}>{c('cancel')}</Button>{!preview ? <Button write variant="primary" loading={busy} onClick={load}>{t('preview')}</Button> : <Button write variant="danger-solid" loading={busy} disabled={!token || reason.trim().length < 3} onClick={confirm}>{t('confirm')}</Button>}</>}>
       <div className="space-y-4">
         {preview ? (
           <>
@@ -123,9 +123,9 @@ export default function Administrators() {
   return (
     <>
       <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} actions={<>
-        <Button variant="ghost" icon={<Crown size={14} />} onClick={() => setClaim(true)}>{t('claim.button')}</Button>
-        <Button variant="secondary" icon={<ShieldOff size={14} />} onClick={() => setBulk(true)}>{t('bulk.button')}</Button>
-        <Button variant="primary" icon={<Plus size={14} />} onClick={() => setGrant(true)}>{t('grant.button')}</Button>
+        <Button write variant="ghost" icon={<Crown size={14} />} onClick={() => setClaim(true)}>{t('claim.button')}</Button>
+        <Button write variant="secondary" icon={<ShieldOff size={14} />} onClick={() => setBulk(true)}>{t('bulk.button')}</Button>
+        <Button write variant="primary" icon={<Plus size={14} />} onClick={() => setGrant(true)}>{t('grant.button')}</Button>
       </>} />
       <ResourceList<Row>
         key={version}

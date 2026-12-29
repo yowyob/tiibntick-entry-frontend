@@ -46,7 +46,7 @@ function AssignDialog({ mode, onClose }: { mode: 'assign' | 'remove' | null; onC
     }
   }
   return (
-    <Modal open={!!mode} onClose={onClose} title={mode === 'assign' ? t('title') : t('removeTitle')} description={mode === 'assign' ? t('text') : t('removeText')} footer={<><Button variant="ghost" onClick={onClose}>{c('cancel')}</Button><Button variant={mode === 'remove' ? 'danger-solid' : 'primary'} loading={busy} disabled={!ok} onClick={submit}>{mode === 'assign' ? t('submit') : t('removeSubmit')}</Button></>}>
+    <Modal open={!!mode} onClose={onClose} title={mode === 'assign' ? t('title') : t('removeTitle')} description={mode === 'assign' ? t('text') : t('removeText')} footer={<><Button variant="ghost" onClick={onClose}>{c('cancel')}</Button><Button write variant={mode === 'remove' ? 'danger-solid' : 'primary'} loading={busy} disabled={!ok} onClick={submit}>{mode === 'assign' ? t('submit') : t('removeSubmit')}</Button></>}>
       <div className="space-y-4">
         <UuidField data-autofocus label={t('tenantId')} kind="tenant" value={v.tenantId} onChange={setVal('tenantId')} />
         {mode === 'assign' ? (
@@ -106,7 +106,7 @@ export default function Access() {
   const perms = (r: Row) => (Array.isArray(r.permissions ?? r.permissionCodes) ? (r.permissions ?? r.permissionCodes) : []) as string[]
   return (
     <>
-      <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} actions={<><Button variant="ghost" icon={<UserMinus size={14} />} onClick={() => setMode('remove')}>{t('assign.removeButton')}</Button><Button variant="primary" icon={<UserPlus size={14} />} onClick={() => setMode('assign')}>{t('assign.button')}</Button></>} />
+      <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} actions={<><Button write variant="ghost" icon={<UserMinus size={14} />} onClick={() => setMode('remove')}>{t('assign.removeButton')}</Button><Button write variant="primary" icon={<UserPlus size={14} />} onClick={() => setMode('assign')}>{t('assign.button')}</Button></>} />
       <div className="space-y-6">
         <Tabs value={tab} onChange={setTab} items={[{ id: 'roles', label: t('tabs.roles') }, { id: 'definitions', label: t('tabs.definitions') }, { id: 'permissions', label: t('tabs.permissions') }, { id: 'manage', label: t('tabs.manage') }]} />
         {tab === 'roles' && (

@@ -30,6 +30,7 @@ export default function CaseActions<T>({ row, actions, onDone }: { row: T; actio
     <>
       {visible.map((a) => (
         <Button
+          write
           key={a.id}
           variant={a.tone === 'danger' ? 'danger' : a.id === primaryId ? 'primary' : 'secondary'}
           onClick={() => {
@@ -49,6 +50,7 @@ export default function CaseActions<T>({ row, actions, onDone }: { row: T; actio
           confirmLabel={action.confirmLabel ?? action.label}
           tone={action.tone === 'danger' ? 'danger' : 'primary'}
           reason={action.reason ?? 'required'}
+          reasonMin={action.reasonMin}
           disabled={missing}
           onConfirm={async (reason) => {
             // `onResult?.(await run())` ne lancerait jamais `run` quand `onResult` est absent : on attend d'abord la décision.

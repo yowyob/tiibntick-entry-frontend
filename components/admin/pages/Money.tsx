@@ -14,6 +14,7 @@ import { Notice, PageHeader, Panel } from '../ui/Layout'
 import { Id } from '../ui/Misc'
 import { Status } from '../ui/Status'
 import Tabs from '../ui/Tabs'
+import { CashClosures, Reconciliation, Statements, UnpaidSettlements } from './MoneyBoard'
 
 type Row = Record<string, any>
 const pick = (r: Row, ...keys: string[]) => keys.map((k) => r[k]).find((v) => v !== undefined && v !== null)
@@ -26,8 +27,8 @@ function Escrows() {
   const open = (r: Row) => ['HELD', 'FROZEN'].includes(String(pick(r, 'status')).toUpperCase())
   const id = (r: Row) => String(pick(r, 'delivery_id', 'deliveryId', 'id'))
   const actions: ActionDef<Row>[] = [
-    { id: 'release', label: t('actions.release'), show: open, title: t('actions.releaseTitle'), text: t('actions.releaseText'), confirmLabel: t('actions.release'), success: t('actions.releaseDone'), reason: 'required', run: (r, reason) => post(`/api/v1/admin/escrows/${id(r)}/release`, undefined, { reason }) },
-    { id: 'refund', label: t('actions.refund'), tone: 'danger', show: open, title: t('actions.refundTitle'), text: t('actions.refundText'), confirmLabel: t('actions.refund'), success: t('actions.refundDone'), reason: 'required', run: (r, reason) => post(`/api/v1/admin/escrows/${id(r)}/refund`, undefined, { reason }) },
+    { id: 'release', label: t('actions.release'), show: open, title: t('actions.releaseTitle'), text: t('actions.releaseText'), confirmLabel: t('actions.release'), success: t('actions.releaseDone'), reason: 'required', reasonMin: 10, run: (r, reason) => post(`/api/v1/admin/escrows/${id(r)}/release`, undefined, { reason }) },
+    { id: 'refund', label: t('actions.refund'), tone: 'danger', show: open, title: t('actions.refundTitle'), text: t('actions.refundText'), confirmLabel: t('actions.refund'), success: t('actions.refundDone'), reason: 'required', reasonMin: 10, run: (r, reason) => post(`/api/v1/admin/escrows/${id(r)}/refund`, undefined, { reason }) },
   ]
   return (
     <ResourceList<Row>
@@ -93,9 +94,9 @@ function Debts() {
   const options = useStatusOptions(['PENDING', 'OPEN', 'REPAID', 'CANCELLED'])
   const filters: FilterDef[] = [{ key: 'status', label: t('filters.status'), type: 'select', options }]
   const actions: ActionDef<Row>[] = [
-    { id: 'assign', label: t('actions.assign'), show: (r) => r.status === 'PENDING', title: t('actions.assignTitle'), text: t('actions.assignText'), confirmLabel: t('actions.assign'), success: t('actions.assignDone'), reason: 'none', fields: [{ name: 'debtorId', label: t('actions.debtorId'), required: true, placeholder: 'UUID' }], run: (r, _x, v) => post(`/api/v1/billing/debts/${r.id}/assign`, { debtorId: v.debtorId.trim() }) },
+    { id: 'assign', label: t('actions.assign'), show: (r) => r.status === 'PENDING', title: t('actions.assignTitle'), text: t('actions.assignText'), confirmLabel: t('actions.assign'), success: t('actions.assignDone'), reason: 'required', reasonMin: 10, fields: [{ name: 'debtorId', label: t('actions.debtorId'), required: true, placeholder: 'UUID' }], run: (r, reason, v) => post(`/api/v1/billing/debts/${r.id}/assign`, { debtorId: v.debtorId.trim(), reason }) },
     { id: 'recovery', label: t('actions.recovery'), show: (r) => ['PENDING', 'OPEN'].includes(r.status), title: t('actions.recoveryTitle'), text: t('actions.recoveryText'), confirmLabel: t('actions.recovery'), success: t('actions.recoveryDone'), reason: 'none', run: (r) => post(`/api/v1/billing/debts/${r.id}/recovery`) },
-    { id: 'writeoff', label: t('actions.writeOff'), tone: 'danger', show: (r) => ['PENDING', 'OPEN'].includes(r.status), title: t('actions.writeOffTitle'), text: t('actions.writeOffText'), confirmLabel: t('actions.writeOff'), success: t('actions.writeOffDone'), reason: 'required', run: (r, reason) => post(`/api/v1/billing/debts/${r.id}/write-off`, { note: reason }) },
+    { id: 'writeoff', label: t('actions.writeOff'), tone: 'danger', show: (r) => ['PENDING', 'OPEN'].includes(r.status), title: t('actions.writeOffTitle'), text: t('actions.writeOffText'), confirmLabel: t('actions.writeOff'), success: t('actions.writeOffDone'), reason: 'required', reasonMin: 10, run: (r, reason) => post(`/api/v1/billing/debts/${r.id}/write-off`, { reason }) },
   ]
   return (
     <ResourceList<Row>
@@ -153,11 +154,15 @@ export default function Money() {
     <>
       <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
       <div className="space-y-6">
-        <Tabs value={tab} onChange={setTab} items={[{ id: 'escrows', label: t('tabs.escrows') }, { id: 'wallet', label: t('tabs.wallet') }, { id: 'debts', label: t('tabs.debts') }, { id: 'accounting', label: t('tabs.accounting') }]} />
+        <Tabs value={tab} onChange={setTab} items={[{ id: 'escrows', label: t('tabs.escrows') }, { id: 'wallet', label: t('tabs.wallet') }, { id: 'debts', label: t('tabs.debts') }, { id: 'accounting', label: t('tabs.accounting') }, { id: 'cash', label: t('tabs.cash') }, { id: 'settlements', label: t('tabs.settlements') }, { id: 'statements', label: t('tabs.statements') }, { id: 'reconciliation', label: t('tabs.reconciliation') }]} />
         {tab === 'escrows' && <Escrows />}
         {tab === 'wallet' && <PlatformWallet />}
         {tab === 'debts' && <Debts />}
         {tab === 'accounting' && <Accounting />}
+        {tab === 'cash' && <CashClosures />}
+        {tab === 'settlements' && <UnpaidSettlements />}
+        {tab === 'statements' && <Statements />}
+        {tab === 'reconciliation' && <Reconciliation />}
       </div>
     </>
   )

@@ -84,7 +84,7 @@ function Probe() {
         <div className="sm:col-span-2"><Switch checked={matrix} onChange={setMatrix} label={t('matrix')} hint={t('matrixHint')} /></div>
       </div>
       <div className="mt-5 flex items-center gap-3">
-        <Button variant="primary" loading={busy} disabled={!(UUID.test(userId.trim()) || email.trim())} onClick={run}>{t('run')}</Button>
+        <Button write variant="primary" loading={busy} disabled={!(UUID.test(userId.trim()) || email.trim())} onClick={run}>{t('run')}</Button>
         {error && <span className="text-[13px] text-adm-bad">{error}</span>}
       </div>
       {result !== undefined && <div className="mt-6"><p className="mb-2 text-[12px] font-medium uppercase tracking-[0.1em] text-adm-faint">{t('result')}</p><JsonView value={result} /></div>}
@@ -123,7 +123,7 @@ function Broadcast() {
         </div>
         {kind === 'CRITICAL' && <div className="mt-5"><Notice tone="warn">{t('criticalWarning')}</Notice></div>}
         <div className="mt-5 flex justify-end">
-          <Button variant="primary" icon={<Send size={14} />} disabled={!ready} onClick={() => setConfirm(true)}>{t('send')}</Button>
+          <Button write variant="primary" icon={<Send size={14} />} disabled={!ready} onClick={() => setConfirm(true)}>{t('send')}</Button>
         </div>
       </Panel>
       {last && (

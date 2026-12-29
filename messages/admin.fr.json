@@ -62,7 +62,14 @@
       "marketContracts": "Contrats et devis",
       "marketStats": "Indicateurs",
       "parcels": "Colis",
-      "chat": "Chat"
+      "chat": "Chat",
+      "parcelRules": "Règles colis",
+      "destinationRules": "Changement de lieu",
+      "supplements": "Suppléments à régler",
+      "deliveryOpsRules": "Règles de livraison",
+      "marketRules": "Règles du Market",
+      "moneyRules": "Règles d’argent",
+      "terms": "Conditions d’utilisation"
     },
     "common": {
       "all": "Tous",
@@ -98,7 +105,8 @@
       "save": "Enregistrer",
       "sending": "Envoi de la demande…",
       "refused": "La demande n’a pas abouti",
-      "matching": "{shown} sur {total}"
+      "matching": "{shown} sur {total}",
+      "reasonHintMin": "Ce motif est conservé dans le journal d'audit, avec votre identifiant et l'heure de l'action. {min} caractères au moins."
     },
     "fields": {
       "yes": "Oui",
@@ -268,7 +276,10 @@
         "token_error": "La connexion n'a pas pu être finalisée. Recommencez.",
         "sso_failed": "La connexion n'a pas pu être finalisée. Recommencez.",
         "sso_unavailable": "La connexion Yowyob n'est pas configurée sur ce serveur.",
-        "SSO_REQUIRED": "La connexion se fait avec Yowyob One ID."
+        "SSO_REQUIRED": "La connexion se fait avec Yowyob One ID.",
+        "ACCOUNT_BANNED": "Ce compte est banni.",
+        "ACCOUNT_SUSPENDED": "Ce compte est suspendu.",
+        "ACCOUNT_RESTRICTED": "Ce compte est en lecture seule."
       },
       "idleOut": "Vous avez été déconnecté après une longue période d'inactivité. Reconnectez-vous pour continuer.",
       "sso": {
@@ -871,7 +882,11 @@
         "escrows": "Séquestres",
         "wallet": "Portefeuille",
         "debts": "Dettes",
-        "accounting": "Comptabilité"
+        "accounting": "Comptabilité",
+        "cash": "Caisses",
+        "settlements": "Impayés",
+        "reconciliation": "Contrôle",
+        "statements": "Relevés"
       },
       "escrows": {
         "detail": "Séquestre",
@@ -957,6 +972,111 @@
           "retryTitle": "Rejouer cette écriture ?",
           "retryText": "L'écriture est renvoyée vers la comptabilité du Kernel.",
           "retryDone": "Écriture rejouée."
+        }
+      },
+      "cashClosures": {
+        "detail": "Clôture de caisse",
+        "filters": {
+          "status": "Statut"
+        },
+        "cols": {
+          "at": "Date",
+          "courier": "Livreur",
+          "expected": "Attendu",
+          "remitted": "Remis",
+          "variance": "Écart",
+          "status": "Résultat",
+          "debt": "Dette"
+        },
+        "varianceKind": {
+          "short": "manque",
+          "surplus": "excédent"
+        },
+        "close": {
+          "title": "Clôturer la caisse d’un livreur",
+          "text": "Comptez les espèces remises par le livreur, puis clôturez. Un manque au-dessus du seuil ouvre une dette à son nom et un cas ; en dessous, il est seulement noté. Un excédent ouvre un cas.",
+          "courier": "Livreur",
+          "courierHint": "Choisissez-le dans la liste ou collez son identifiant.",
+          "look": "Voir l’attendu",
+          "lookFailed": "L’attendu n’a pas pu être lu.",
+          "expected": "À remettre : {amount}",
+          "lines": "{count, plural, =0 {Aucun encaissement} one {Un encaissement} other {# encaissements}} non clôturé(s).",
+          "amount": "Montant réellement remis",
+          "amountHint": "Deux décimales au plus, virgule acceptée.",
+          "note": "Remarque (facultative)",
+          "errors": {
+            "required": "Renseignez ce champ.",
+            "number": "Saisissez un nombre.",
+            "negative": "Le montant ne peut pas être négatif.",
+            "decimals": "Deux décimales au plus."
+          },
+          "review": "Clôturer…",
+          "confirmTitle": "Clôturer cette caisse ?",
+          "confirmText": "La clôture est définitive et s’inscrit au journal.",
+          "confirmSummary": "Attendu {expected}, remis {remitted}.",
+          "confirm": "Clôturer",
+          "done": "Caisse clôturée."
+        }
+      },
+      "settlements": {
+        "detail": "Règlement impayé",
+        "filters": {
+          "type": "Type",
+          "anyType": "Tous les types",
+          "olderThanDays": "Plus ancien que (jours)"
+        },
+        "cols": {
+          "type": "Type",
+          "reference": "Référence",
+          "amount": "Montant",
+          "age": "Ancienneté",
+          "reminders": "Rappels",
+          "payee": "Bénéficiaire"
+        },
+        "days": "{count, plural, one {# jour} other {# jours}}",
+        "actions": {
+          "markPaid": "Marquer comme payé",
+          "markPaidTitle": "Marquer ce règlement comme payé ?",
+          "markPaidText": "À utiliser quand le règlement a été fait hors plateforme (espèces, virement). Indiquez la référence du paiement : elle est inscrite au journal.",
+          "markPaidDone": "Règlement marqué comme payé."
+        }
+      },
+      "reconciliation": {
+        "title": "Contrôle Core ↔ Kernel",
+        "text": "Chaque nuit à 03:30, les séquestres et les caisses sont comparés au Kernel. Chaque écart ouvre un cas d’argent, jamais deux pour le même.",
+        "run": "Lancer le contrôle",
+        "never": "Aucun contrôle lancé depuis cet écran.",
+        "clean": "Aucun écart",
+        "gaps": "{count, plural, one {Un écart trouvé} other {# écarts trouvés}}",
+        "checked": "{escrows} séquestres et {cash} caisses vérifiés.",
+        "confirmTitle": "Lancer le contrôle maintenant ?",
+        "confirmText": "Le contrôle quotidien est lancé à la main. Les écarts apparaissent dans les cas d’argent."
+      },
+      "statements": {
+        "title": "Relevé mensuel",
+        "text": "Ce qui a été payé à une personne ou à une organisation sur un mois (UTC), ce qui reste dû et la commission prélevée.",
+        "party": "Personne ou organisation",
+        "partyHint": "Choisissez-la dans la liste ou collez son identifiant.",
+        "month": "Mois (AAAA-MM)",
+        "read": "Afficher",
+        "failed": "Le relevé n’a pas pu être lu.",
+        "paid": "Payé",
+        "unpaid": "Resté dû",
+        "commission": "Commission",
+        "noLines": "Aucun règlement ce mois-ci.",
+        "csv": "Télécharger en CSV",
+        "cols": {
+          "at": "Date",
+          "type": "Type",
+          "reference": "Référence",
+          "amount": "Montant",
+          "commission": "Commission",
+          "status": "Statut"
+        },
+        "errors": {
+          "required": "Renseignez le mois.",
+          "format": "Format attendu : AAAA-MM.",
+          "future": "Ce mois n’a pas encore commencé."
         }
       }
     },
@@ -1115,7 +1235,9 @@
       "description": "Les règles de la plateforme. Chaque modification est versionnée et journalisée.",
       "tabs": {
         "thresholds": "Seuils de livraison",
-        "options": "Options de la plateforme"
+        "options": "Options de la plateforme",
+        "handover": "Codes de remise",
+        "gate": "Filtre de compte"
       },
       "thresholds": {
         "groups": {
@@ -1899,7 +2021,15 @@
         "cancel": "Annuler la commande",
         "cancelTitle": "Annuler la commande",
         "cancelText": "Décision sur de l'argent : le motif est obligatoire et conservé au journal.",
-        "cancelDone": "Commande annulée"
+        "cancelDone": "Commande annulée",
+        "refundGrant": "Rembourser le client",
+        "refundGrantTitle": "Rembourser le client ?",
+        "refundGrantText": "Le prix retenu en séquestre retourne au client. Décision sur de l'argent : le motif est obligatoire et conservé au journal.",
+        "refundGrantDone": "Remboursement accordé.",
+        "refundDeny": "Refuser le remboursement",
+        "refundDenyTitle": "Refuser le remboursement ?",
+        "refundDenyText": "La commande reprend son cours et le prix reste retenu pour le prestataire. Le motif est obligatoire et conservé au journal.",
+        "refundDenyDone": "Remboursement refusé."
       },
       "contracts": {
         "by": "Chercher par",
@@ -2723,7 +2853,8 @@
         "missing": "Information introuvable ou route indisponible",
         "offline": "Le service ne répond pas",
         "stale": "Actualisation impossible : les données affichées sont les précédentes",
-        "retry": "Réessayer"
+        "retry": "Réessayer",
+        "account": "Compte indisponible"
       },
       "search": {
         "placeholder": "Rechercher dans la liste…",
@@ -2934,8 +3065,476 @@
         "NOT_PLATFORM_ADMIN": "Ce compte n’est pas administrateur de la plateforme dans ce contexte. Vous restez dans le contexte actuel.",
         "CORE_UNAVAILABLE": "Le Core ne répond pas : impossible de vérifier vos droits. Vous restez dans le contexte actuel.",
         "KERNEL_UNREACHABLE": "Yowyob ne répond pas. Réessayez.",
-        "generic": "Changement impossible."
+        "generic": "Changement impossible.",
+        "ACCOUNT_BANNED": "Ce compte est banni.",
+        "ACCOUNT_SUSPENDED": "Ce compte est suspendu.",
+        "ACCOUNT_RESTRICTED": "Ce compte est en lecture seule."
       }
+    },
+    "account": {
+      "banner": {
+        "banned": "Votre compte est banni",
+        "suspended": "Votre compte est suspendu",
+        "suspendedUntil": "Votre compte est suspendu jusqu’au {until}",
+        "restricted": "Votre compte est en lecture seule",
+        "reason": "Motif : {reason}",
+        "blockedHelp": "Vous ne pouvez plus utiliser TiiBnTick pour le moment. Vous pouvez écrire au support pour contester cette décision.",
+        "restrictedHelp": "Vous pouvez consulter les données, mais pas faire de nouvelle opération tant que la restriction n’est pas levée. Le Core refusera vos écritures.",
+        "identityHelp": "Cette action demande une identité vérifiée. Elle se fait depuis l’application TiiBnTick de votre rôle (livreur ou point relais).",
+        "dismiss": "Masquer",
+        "identityScope": {
+          "delivery": "Pour accepter une livraison, faites d’abord vérifier votre identité depuis l’application TiiBnTick de livreur.",
+          "withdrawal": "Pour retirer de l’argent, faites d’abord vérifier votre identité depuis l’application TiiBnTick de livreur.",
+          "relayOps": "Pour gérer un point relais, faites d’abord vérifier votre identité depuis l’application du point relais."
+        }
+      },
+      "refused": {
+        "banned": "Votre compte est banni",
+        "suspended": "Votre compte est suspendu",
+        "restricted": "Votre compte est en lecture seule",
+        "identity": "Une identité vérifiée est nécessaire"
+      },
+      "support": {
+        "open": "Écrire au support",
+        "title": "Écrire au support",
+        "intro": "Votre message est lu par l’équipe TiiBnTick. Vous pouvez l’utiliser même si votre compte est restreint, suspendu ou banni.",
+        "label": "Votre message",
+        "hint": "{max} caractères au plus. Cinq messages par heure au maximum.",
+        "send": "Envoyer",
+        "sent": "Votre message a été transmis au support. Vous serez contacté par l’équipe.",
+        "error": "Le message n’a pas pu être envoyé. Réessayez dans un instant.",
+        "tooMany": "Vous avez déjà envoyé cinq messages cette heure-ci. Réessayez plus tard.",
+        "expired": "Votre connexion a expiré : reconnectez-vous puis renvoyez votre message."
+      },
+      "writeDisabled": "Action indisponible : votre compte est en lecture seule, suspendu ou banni."
+    },
+    "rules": {
+      "refresh": "Actualiser",
+      "errors": {
+        "required": "Renseignez ce champ.",
+        "integer": "Saisissez un nombre entier.",
+        "number": "Saisissez un nombre.",
+        "range": "Entre {min, number} et {max, number}.",
+        "decimals": "Au plus {decimals} chiffres après la virgule.",
+        "order": "Le premier rappel doit venir avant le second.",
+        "alert": "Le seuil d’alerte ne peut pas être inférieur au nombre d’essais."
+      },
+      "save": {
+        "review": "Enregistrer…",
+        "confirm": "Enregistrer",
+        "reason": "Motif (obligatoire, 3 à 500 caractères)",
+        "reset": "Annuler les modifications",
+        "footer": "Chaque modification est inscrite au journal immuable, avec votre motif.",
+        "footerDelay": "Chaque modification est inscrite au journal immuable, avec votre motif. Effet sous {seconds} secondes au plus."
+      },
+      "journal": {
+        "title": "Journal des modifications",
+        "text": "Les dix dernières décisions inscrites au journal immuable.",
+        "emptyTitle": "Aucune décision enregistrée",
+        "emptyText": "Rien n’a encore été inscrit au journal pour cette rubrique.",
+        "by": "par",
+        "to": "devient",
+        "reason": "Motif",
+        "value": "Valeur"
+      }
+    },
+    "parcelRules": {
+      "eyebrow": "Activité",
+      "title": "Règles colis",
+      "description": "Le frais fixe d’un changement de destinataire après la collecte, et les rappels envoyés au destinataire d’un colis gardé au point relais.",
+      "scope": "Ces réglages valent pour toute la plateforme : il n’y a pas de réglage par organisation. Un changement ne déplace pas les rappels déjà planifiés, qui sont fixés au dépôt du colis.",
+      "groups": {
+        "fee": {
+          "title": "Changement de destinataire après la collecte",
+          "text": "Frais fixe ajouté au prix de la livraison quand l’expéditeur change le destinataire alors que le colis est déjà collecté. Avant la collecte, le changement est gratuit."
+        },
+        "reminders": {
+          "title": "Rappels au point relais",
+          "text": "Jours après le dépôt au relais où le destinataire reçoit un rappel, en plus du rappel de la veille de l’échéance. 0 = aucun rappel."
+        }
+      },
+      "fields": {
+        "recipientChangeFee": {
+          "label": "Frais fixe",
+          "hint": "Entre {min, number} et {max, number}, deux décimales au plus."
+        },
+        "currency": {
+          "label": "Devise",
+          "hint": "Devise du frais."
+        },
+        "firstEarlyReminderDay": {
+          "label": "Premier rappel (jour)",
+          "hint": "0 = aucun, sinon entre 1 et {max}. Avant le second rappel."
+        },
+        "secondEarlyReminderDay": {
+          "label": "Second rappel (jour)",
+          "hint": "0 = aucun, sinon entre 1 et {max}. Après le premier rappel."
+        }
+      },
+      "save": {
+        "title": "Enregistrer les règles colis",
+        "text": "Ces règles s’appliquent à tous les colis de la plateforme. Vérifiez les changements puis indiquez le motif.",
+        "done": "Règles colis enregistrées."
+      },
+      "effect": "Les nouvelles règles s’appliquent sous {seconds} secondes au plus."
+    },
+    "destinationRules": {
+      "eyebrow": "Activité",
+      "title": "Changement de lieu",
+      "description": "Comment le supplément d’un changement d’adresse ou de point relais après la collecte est calculé, et le temps laissé au livreur pour répondre.",
+      "howTitle": "Comment le supplément est calculé",
+      "how": "Pour chaque colis : kilomètres ajoutés par le détour × tarif du livreur × état de la route (plafonné), jamais moins que le frais minimum. Le livreur doit accepter le nouveau lieu dans le délai de réponse.",
+      "groups": {
+        "route": {
+          "title": "Itinéraire",
+          "text": "Utilisé pour estimer le détour et son coût."
+        },
+        "fee": {
+          "title": "Frais",
+          "text": "Plancher du supplément, quel que soit le détour."
+        },
+        "answer": {
+          "title": "Réponse du livreur",
+          "text": "Passé ce délai sans réponse, la demande expire."
+        }
+      },
+      "fields": {
+        "referenceSpeedKmh": {
+          "label": "Vitesse de référence (km/h)",
+          "hint": "Entre {min, number} et {max, number} km/h."
+        },
+        "maxRoadFactor": {
+          "label": "Plafond du coefficient de route",
+          "hint": "Entre {min, number} et {max, number}. Un coefficient de 1 = route idéale."
+        },
+        "minimumFee": {
+          "label": "Frais minimum",
+          "hint": "Entre {min, number} et {max, number}, deux décimales au plus."
+        },
+        "consentMinutes": {
+          "label": "Délai de réponse du livreur (minutes)",
+          "hint": "Entre {min, number} et {max, number} minutes."
+        }
+      },
+      "save": {
+        "title": "Enregistrer les règles de changement de lieu",
+        "text": "Ces règles servent au calcul de chaque nouveau supplément. Vérifiez les changements puis indiquez le motif.",
+        "done": "Règles de changement de lieu enregistrées."
+      },
+      "effect": "Les nouvelles règles s’appliquent sous {seconds} secondes au plus."
+    },
+    "supplements": {
+      "eyebrow": "Finances",
+      "title": "Suppléments à régler",
+      "description": "Changements de destinataire et de lieu faits après la collecte, dont le frais attend une décision de l’administration.",
+      "outside": "Le séquestre du Kernel n’est pas utilisé pour ces frais : l’argent se règle hors plateforme et vous enregistrez ici la décision, une seule fois par supplément.",
+      "tabs": {
+        "due": "À régler",
+        "settled": "Décisions prises"
+      },
+      "filters": {
+        "kind": "Type de changement",
+        "all": "Tous"
+      },
+      "kind": {
+        "CONTACT": "Changement de destinataire",
+        "PLACE": "Changement de lieu",
+        "ADDRESS": "Changement de lieu : adresse",
+        "RELAY_TARGET": "Changement de lieu : point relais"
+      },
+      "cols": {
+        "when": "Date",
+        "kind": "Type",
+        "need": "Besoin d’envoi",
+        "delivery": "Livraison",
+        "by": "Demandé par",
+        "amount": "Montant",
+        "before": "Avant (masqué)",
+        "after": "Après (masqué)",
+        "note": "Note"
+      },
+      "detail": "Supplément à régler",
+      "empty": "Aucun supplément n’attend de décision.",
+      "moneyTitle": "Décision sur de l’argent",
+      "moneyText": "Elle est définitive, demande un motif et s’inscrit au journal immuable. Aucun mouvement d’argent n’est fait par la plateforme.",
+      "actions": {
+        "paid": "Encaissé hors plateforme",
+        "paidTitle": "Supplément encaissé hors plateforme",
+        "paidText": "Vous confirmez que ce montant a été encaissé en dehors de la plateforme. Rien n’est débité ni crédité par TiiBnTick ; la décision est seulement enregistrée.",
+        "paidConfirm": "Confirmer : encaissé hors plateforme",
+        "paidDone": "Supplément enregistré comme encaissé hors plateforme.",
+        "waived": "Abandonner",
+        "waivedTitle": "Abandonner ce supplément",
+        "waivedText": "Le montant ne sera jamais réclamé. Cette décision est définitive.",
+        "waivedConfirm": "Confirmer l’abandon",
+        "waivedDone": "Supplément abandonné."
+      },
+      "alreadySettled": "Ce supplément a déjà été réglé par une autre décision. Actualisez la liste.",
+      "notFound": "Ce supplément n’existe plus. Actualisez la liste.",
+      "outcome": {
+        "PAID": "Encaissé hors plateforme",
+        "WAIVED": "Abandonné"
+      },
+      "settled": {
+        "title": "Décisions prises",
+        "text": "Les dix dernières décisions sur des suppléments, inscrites au journal immuable."
+      }
+    },
+    "handover": {
+      "elsewhereTitle": "Durée de garde et tentatives de livraison",
+      "elsewhere": "La durée de conservation au point relais et le nombre de tentatives de livraison se règlent dans les seuils de livraison.",
+      "elsewhereGo": "Ouvrir les seuils de livraison",
+      "groups": {
+        "limits": {
+          "title": "Limite d’essais",
+          "text": "Après ce nombre de codes faux de suite sur un colis et une étape, l’étape est bloquée, même pour le bon code."
+        },
+        "alert": {
+          "title": "Alerte d’administration",
+          "text": "Une alerte est envoyée une seule fois par étape quand le total des codes faux atteint ce seuil."
+        }
+      },
+      "fields": {
+        "maxAttempts": {
+          "label": "Essais avant blocage",
+          "hint": "Entre {min, number} et {max, number}."
+        },
+        "blockMinutes": {
+          "label": "Durée du blocage (minutes)",
+          "hint": "Entre {min, number} et {max, number} minutes."
+        },
+        "alertThreshold": {
+          "label": "Seuil d’alerte (codes faux cumulés)",
+          "hint": "Entre {min, number} et {max, number}, pas sous le nombre d’essais."
+        }
+      },
+      "save": {
+        "title": "Enregistrer les règles de remise",
+        "text": "Elles s’appliquent à toutes les étapes à code : collecte, livraison, dépôt et sortie au relais.",
+        "done": "Règles de remise enregistrées."
+      },
+      "effect": "Les nouvelles règles s’appliquent sous {seconds} secondes au plus."
+    },
+    "gate": {
+      "title": "Filtre de compte",
+      "text": "Refuse ou observe les requêtes des personnes dont le compte est restreint, suspendu ou banni. Réglage de toute la plateforme.",
+      "inForce": "En vigueur",
+      "modes": {
+        "OFF": {
+          "label": "Désactivé (OFF)",
+          "text": "Le filtre ne touche à rien : aucune personne n’est enregistrée ni refusée."
+        },
+        "OBSERVE": {
+          "label": "Observation (OBSERVE)",
+          "text": "Les personnes sont enregistrées et les refus qu’ENFORCE prononcerait sont comptés, sans rien refuser."
+        },
+        "ENFORCE": {
+          "label": "Blocage actif (ENFORCE)",
+          "text": "Les personnes bannies ou suspendues sont refusées, et les personnes restreintes en écriture."
+        }
+      },
+      "chosen": "Mode choisi le {when} par",
+      "fromDeployment": "Aucun choix n’a été fait : la valeur de déploiement s’applique ({mode}).",
+      "same": "Choisissez un autre mode pour l’appliquer.",
+      "apply": "Appliquer : {mode}",
+      "done": "Mode du filtre de compte enregistré.",
+      "effect": "Effet immédiat sur le serveur qui a reçu le changement, sous 15 secondes au plus sur les autres.",
+      "confirm": {
+        "title": "Passer le filtre au mode {mode}",
+        "text": "Le changement est inscrit au journal immuable avec votre motif.",
+        "go": "Appliquer ce mode",
+        "scope": "Les refus ne frappent que les personnes restreintes, suspendues ou bannies.",
+        "ENFORCE": {
+          "title": "Les refus deviennent réels",
+          "text": "Les personnes bannies et suspendues seront refusées partout, les personnes restreintes pour toute écriture. Vérifiez d’abord les compteurs d’observation."
+        },
+        "OFF": {
+          "title": "Le filtre ne protège plus",
+          "text": "Plus aucun refus ne sera prononcé et les personnes ne seront plus enregistrées : une personne bannie peut de nouveau agir."
+        }
+      },
+      "counters": {
+        "title": "Compteurs",
+        "text": "Ce que le filtre a compté depuis le démarrage du serveur interrogé.",
+        "scope": "Compteurs du serveur qui répond à cette page : ils repartent de zéro à son redémarrage et ne couvrent pas les autres serveurs.",
+        "wouldBlock": {
+          "label": "Refus qu’ENFORCE aurait prononcés",
+          "hint": "À regarder avant d’activer le blocage."
+        },
+        "blocked": {
+          "label": "Refus prononcés",
+          "hint": "Non nuls seulement en ENFORCE."
+        },
+        "registryFailures": {
+          "label": "Lectures du registre en échec",
+          "hint": "Le registre des personnes n’a pas pu être lu."
+        }
+      }
+    },
+    "moneyRules": {
+      "eyebrow": "Finance",
+      "title": "Règles d’argent",
+      "description": "Seuils et pourcentages appliqués à la caisse des livreurs, au contre-remboursement, à la part d’agence et aux frais d’annulation.",
+      "howTitle": "Ce que ces règles font",
+      "how": "Un écart de caisse au-dessus du seuil ouvre une dette au nom du livreur et un cas ; en dessous il est seulement noté. Le contre-remboursement est plafonné. La part d’agence et les frais d’annulation sont des pourcentages.",
+      "groups": {
+        "cash": {
+          "title": "Caisse du livreur",
+          "text": "Écart toléré et délai de remise des espèces."
+        },
+        "shares": {
+          "title": "Parts et frais",
+          "text": "Part d’agence sur une livraison et frais d’une annulation après encaissement."
+        },
+        "cod": {
+          "title": "Contre-remboursement et impayés",
+          "text": "Plafond d’un encaissement à la livraison et rappel des règlements impayés."
+        }
+      },
+      "fields": {
+        "cashVarianceThreshold": {
+          "label": "Écart de caisse toléré",
+          "hint": "Entre {min, number} et {max, number}. Au-dessus, une dette est ouverte."
+        },
+        "cashRemitDeadlineHours": {
+          "label": "Délai de remise des espèces (heures)",
+          "hint": "Entre {min, number} et {max, number} heures. Au-delà, une alerte part."
+        },
+        "agencySharePercent": {
+          "label": "Part d’agence (%)",
+          "hint": "Entre {min, number} et {max, number} %, deux décimales au plus."
+        },
+        "codMaxAmount": {
+          "label": "Plafond du contre-remboursement",
+          "hint": "Entre {min, number} et {max, number}, deux décimales au plus."
+        },
+        "cancellationFeePercent": {
+          "label": "Frais d’annulation après encaissement (%)",
+          "hint": "Entre {min, number} et {max, number} %, deux décimales au plus."
+        },
+        "unpaidReminderDays": {
+          "label": "Rappel d’un règlement impayé (jours)",
+          "hint": "Entre {min, number} et {max, number} jours."
+        }
+      },
+      "save": {
+        "title": "Enregistrer les règles d’argent",
+        "text": "Ces règles s’appliquent aux prochaines clôtures et aux prochains règlements. Vérifiez les changements puis indiquez le motif.",
+        "done": "Règles d’argent enregistrées."
+      },
+      "effect": "Les nouvelles règles s’appliquent sous {seconds} secondes au plus."
+    },
+    "deliveryOpsRules": {
+      "eyebrow": "Activité",
+      "title": "Règles de livraison",
+      "description": "Preuve de livraison, nombre de livreurs notifiés, plafond d’indemnité et seuil de valeur déclarée.",
+      "howTitle": "Ce que ces règles font",
+      "how": "Avec « preuve obligatoire », une livraison ne se clôt qu’avec une photo ou une signature (le retrait au comptoir par code du destinataire en est exempté). Au-delà du seuil de valeur déclarée, l’expéditeur doit avoir une identité vérifiée ; l’indemnité d’un litige est plafonnée à la valeur déclarée et à ce plafond.",
+      "groups": {
+        "proof": {
+          "title": "Preuve de livraison",
+          "text": "Exiger une photo ou une signature à la clôture."
+        },
+        "matching": {
+          "title": "Mise en relation",
+          "text": "Combien de livreurs, les mieux classés d’abord, reçoivent une offre."
+        },
+        "value": {
+          "title": "Valeur déclarée et indemnité",
+          "text": "Seuil d’identité, plafond d’indemnité et devise."
+        }
+      },
+      "fields": {
+        "proofRequired": {
+          "label": "Preuve obligatoire",
+          "hint": "Désactivée par défaut.",
+          "options": {
+            "true": "Oui, exiger la preuve",
+            "false": "Non"
+          }
+        },
+        "matchingMaxNotified": {
+          "label": "Livreurs notifiés par offre",
+          "hint": "Entre {min, number} et {max, number}."
+        },
+        "compensationCap": {
+          "label": "Plafond d’indemnité",
+          "hint": "Entre {min, number} et {max, number}, deux décimales au plus."
+        },
+        "declaredValueIdentityThreshold": {
+          "label": "Seuil de valeur déclarée exigeant une identité vérifiée",
+          "hint": "Entre {min, number} et {max, number}, deux décimales au plus."
+        },
+        "currency": {
+          "label": "Devise des montants",
+          "hint": "Code de la devise de la plateforme."
+        }
+      },
+      "save": {
+        "title": "Enregistrer les règles de livraison",
+        "text": "Ces règles s’appliquent aux prochaines livraisons et aux prochains litiges. Vérifiez les changements puis indiquez le motif.",
+        "done": "Règles de livraison enregistrées."
+      },
+      "effect": "Les nouvelles règles s’appliquent sous {seconds} secondes au plus."
+    },
+    "marketRules": {
+      "eyebrow": "Market",
+      "title": "Règles du Market",
+      "description": "Commission de la plateforme sur une commande et délai d’expiration des demandes de devis.",
+      "howTitle": "Ce que ces règles font",
+      "how": "La commission est une fraction du prix avant remise (0,10 = 10 %), figée dans chaque commande à sa création. Une demande de devis sans suite expire après le délai ; le client et le prestataire sont prévenus.",
+      "groups": {
+        "commission": {
+          "title": "Commission",
+          "text": "Part retenue par la plateforme sur le prix d’une commande."
+        },
+        "quotes": {
+          "title": "Devis",
+          "text": "Durée de vie d’une demande de devis restée sans suite."
+        }
+      },
+      "fields": {
+        "commissionRate": {
+          "label": "Taux de commission",
+          "hint": "Entre {min, number} et {max, number} (0,10 = 10 %), quatre décimales au plus."
+        },
+        "quoteExpiryDays": {
+          "label": "Expiration d’une demande de devis (jours)",
+          "hint": "Entre {min, number} et {max, number} jours."
+        }
+      },
+      "save": {
+        "title": "Enregistrer les règles du Market",
+        "text": "Ces règles s’appliquent aux prochaines commandes et demandes de devis. Vérifiez les changements puis indiquez le motif.",
+        "done": "Règles du Market enregistrées."
+      },
+      "effect": "Les nouvelles règles s’appliquent sous {seconds} secondes au plus."
+    },
+    "terms": {
+      "eyebrow": "Plateforme",
+      "title": "Conditions d’utilisation",
+      "description": "La version que chaque personne doit avoir acceptée avant une action sensible.",
+      "howTitle": "Comment cela fonctionne",
+      "how": "Tant qu’aucune version n’est publiée, rien n’est demandé. Une fois publiée, publier une annonce, créer un besoin de livraison, retirer ou remettre un colis… répond « conditions à accepter » aux personnes qui ne l’ont pas acceptée. Publier une autre version la redemande à tout le monde.",
+      "current": "Version en vigueur",
+      "none": "Aucune",
+      "accepted": "Personnes l’ayant acceptée",
+      "acceptedHint": "Sur l’ensemble des personnes connues de la plateforme.",
+      "publishTitle": "Publier une version",
+      "publishText": "1 à 16 caractères, sans espace. Laisser vide pour ne plus rien exiger.",
+      "version": "Version",
+      "versionHint": "Par exemple 2027-01.",
+      "errors": {
+        "tooLong": "16 caractères au plus.",
+        "spaces": "Sans espace."
+      },
+      "published": "Version publiée.",
+      "cleared": "Plus aucune version n’est exigée.",
+      "confirmPublish": "Publier cette version ?",
+      "confirmPublishText": "La version {version} sera demandée à toutes les personnes avant une action sensible.",
+      "confirmClear": "Ne plus rien exiger ?",
+      "confirmClearText": "Plus aucune acceptation ne sera demandée.",
+      "fields": {}
     }
   }
 }

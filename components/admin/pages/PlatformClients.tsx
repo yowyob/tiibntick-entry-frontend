@@ -47,7 +47,7 @@ function CreateDialog({ open, onClose, onDone }: { open: boolean; onClose: () =>
     }
   }
   return (
-    <Modal open={open} onClose={onClose} title={t('title')} description={t('text')} footer={<><Button variant="ghost" onClick={onClose}>{c('cancel')}</Button><Button variant="primary" loading={busy} disabled={!v.name.trim() || !v.platformCode.trim()} onClick={submit}>{t('submit')}</Button></>}>
+    <Modal open={open} onClose={onClose} title={t('title')} description={t('text')} footer={<><Button variant="ghost" onClick={onClose}>{c('cancel')}</Button><Button write variant="primary" loading={busy} disabled={!v.name.trim() || !v.platformCode.trim()} onClick={submit}>{t('submit')}</Button></>}>
       <div className="space-y-4">
         <Input data-autofocus label={t('name')} value={v.name} onChange={set('name')} />
         <div className="grid grid-cols-2 gap-4">
@@ -85,7 +85,7 @@ function Keys({ client }: { client: Row }) {
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <p className="text-[13.5px] text-adm-mute">{t('text')}</p>
-        <Button size="sm" variant="primary" icon={<Plus size={13} />} onClick={() => setIssue(true)}>{t('issue')}</Button>
+        <Button write size="sm" variant="primary" icon={<Plus size={13} />} onClick={() => setIssue(true)}>{t('issue')}</Button>
       </div>
       <div className="overflow-hidden rounded-xl border border-adm-line">
         <DataTable<Row>
@@ -107,8 +107,8 @@ function Keys({ client }: { client: Row }) {
               cell: (r) =>
                 ['ACTIVE', 'ROTATING'].includes(r.status) ? (
                   <span className="inline-flex gap-1 whitespace-nowrap">
-                    <Button size="sm" variant="ghost" icon={<RefreshCw size={12} />} onClick={() => setRotate(r)}>{t('rotate')}</Button>
-                    <Button size="sm" variant="ghost" className="text-adm-bad hover:text-adm-bad" onClick={() => setRevoke(r)}>{t('revoke')}</Button>
+                    <Button write size="sm" variant="ghost" icon={<RefreshCw size={12} />} onClick={() => setRotate(r)}>{t('rotate')}</Button>
+                    <Button write size="sm" variant="ghost" className="text-adm-bad hover:text-adm-bad" onClick={() => setRevoke(r)}>{t('revoke')}</Button>
                   </span>
                 ) : null,
             },
@@ -198,7 +198,7 @@ function Scopes({ client }: { client: Row }) {
       {error && <Notice tone="bad">{error}</Notice>}
       <div className="flex justify-end gap-2">
         {dirty && <Button variant="ghost" onClick={() => setDraft(undefined)}>{t('reset')}</Button>}
-        <Button variant="primary" disabled={!dirty} loading={busy} onClick={save}>{t('save')}</Button>
+        <Button write variant="primary" disabled={!dirty} loading={busy} onClick={save}>{t('save')}</Button>
       </div>
     </div>
   )
@@ -262,7 +262,7 @@ export default function PlatformClients() {
   ]
   return (
     <>
-      <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} actions={<Button variant="primary" icon={<Plus size={14} />} onClick={() => setCreate(true)}>{t('create.button')}</Button>} />
+      <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} actions={<Button write variant="primary" icon={<Plus size={14} />} onClick={() => setCreate(true)}>{t('create.button')}</Button>} />
       <ResourceList<Row>
         key={version}
         path={BASE}

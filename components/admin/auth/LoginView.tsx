@@ -9,6 +9,9 @@ import Brand from '@/components/admin/shell/Brand'
 import Button, { buttonClass } from '@/components/admin/ui/Button'
 import { Input } from '@/components/admin/ui/Field'
 import { Notice } from '@/components/admin/ui/Layout'
+import SanctionNotice from '@/components/admin/account/SanctionNotice'
+import SupportMessageDialog from '@/components/admin/account/SupportMessageDialog'
+import { accountRefusalFromFields, isAccountCode, type AccountRefusal } from '@/lib/admin/refusal'
 
 type Step = 'credentials' | 'context' | 'mfa'
 type Ctx = { contextId: string; organizationId?: string; label: string; kind?: string; tenantId?: string }
@@ -47,6 +50,7 @@ function RoutesMotif() {
 
 export default function LoginView({ sso = false, stale = false }: { sso?: boolean; stale?: boolean }) {
   const t = useTranslations('admin.login')
+  const ta = useTranslations('admin.account')
   const locale = useLocale()
   const [step, setStep] = useState<Step>('credentials')
   const [principal, setPrincipal] = useState('')
@@ -59,10 +63,23 @@ export default function LoginView({ sso = false, stale = false }: { sso?: boolea
   const [idleOut, setIdleOut] = useState(false)
   const [ssoError, setSsoError] = useState<string>()
   const [leaving, setLeaving] = useState(false)
+  // Compte suspendu ou banni : le Core refuse la connexion ; le motif est dit et le message au support reste possible.
+  const [refusal, setRefusal] = useState<AccountRefusal>()
+  const [supportOpen, setSupportOpen] = useState(false)
   useEffect(() => {
     const query = new URLSearchParams(window.location.search)
     setIdleOut(query.get('reason') === 'idle')
-    setSsoError(query.get('error') ?? undefined)
+    const err = query.get('error') ?? undefined
+    setSsoError(err)
+    if (isAccountCode(err)) {
+      // Le motif vient du laissez-passer posé au retour du portail ; sans lui, le code seul suffit à dire « suspendu » ou « banni ».
+      const fallback = accountRefusalFromFields({ code: err })
+      setRefusal(fallback ?? undefined)
+      fetch('/api/admin/auth/refusal', { credentials: 'same-origin', cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((f) => { const r = f && accountRefusalFromFields(f); if (r) setRefusal(r) })
+        .catch(() => undefined)
+    }
     // Retour arrière depuis le portail (cache du navigateur) : le bouton doit redevenir actif.
     const restore = () => setLeaving(false)
     window.addEventListener('pageshow', restore)
@@ -70,17 +87,26 @@ export default function LoginView({ sso = false, stale = false }: { sso?: boolea
   }, [])
 
   // Après une inactivité, une session expirée ou un refus, le portail redemande le mot de passe (ou un autre compte).
-  const forcePrompt = stale || idleOut || ssoError === 'NOT_PLATFORM_ADMIN'
+  const forcePrompt = stale || idleOut || ssoError === 'NOT_PLATFORM_ADMIN' || isAccountCode(ssoError)
   const ssoHref = `/api/admin/auth/sso/start?locale=${locale}${forcePrompt ? '&prompt=login' : ''}`
-  const ssoMessage = ssoError && sso ? (t.has(`errors.${ssoError}`) ? t(`errors.${ssoError}`) : t('errors.sso_failed')) : undefined
+  const ssoMessage = ssoError && sso && !isAccountCode(ssoError) ? (t.has(`errors.${ssoError}`) ? t(`errors.${ssoError}`) : t('errors.sso_failed')) : undefined
 
   function explain(json: any, fallback: string): string {
     const known = json?.code && t.has(`errors.${json.code}`) ? t(`errors.${json.code}`) : undefined
     return known ?? json?.message ?? fallback
   }
 
-  function handle(res: { ok: boolean; json: any }, onFail?: () => void) {
+  function handle(res: { ok: boolean; status?: number; json: any }, onFail?: () => void) {
     if (!res.ok) {
+      const refused = res.status === 403 ? accountRefusalFromFields(res.json ?? {}) : null
+      if (refused) {
+        setRefusal(refused)
+        setStep('credentials')
+        setPassword('')
+        setCode('')
+        onFail?.()
+        return
+      }
       setError(explain(res.json, t('errors.generic')))
       onFail?.()
       return
@@ -105,6 +131,7 @@ export default function LoginView({ sso = false, stale = false }: { sso?: boolea
     if (busy) return
     setBusy(true)
     setError(undefined)
+    setRefusal(undefined)
     try {
       if (step === 'credentials') handle(await call('login', { principal, password }))
       else if (step === 'mfa' && mfa) handle(await call('mfa', { mfaToken: mfa.token, code }))
@@ -157,6 +184,18 @@ export default function LoginView({ sso = false, stale = false }: { sso?: boolea
               <Notice tone="info">{t('idleOut')}</Notice>
             </div>
           )}
+
+          {refusal && (
+            <div className="adm-pop mt-6">
+              <SanctionNotice
+                status={refusal.status}
+                reason={refusal.reason}
+                until={refusal.until}
+                action={<Button size="sm" onClick={() => setSupportOpen(true)}>{ta('support.open')}</Button>}
+              />
+            </div>
+          )}
+          <SupportMessageDialog open={supportOpen} onClose={() => setSupportOpen(false)} />
 
           {(error ?? ssoMessage) && (
             <div className="adm-pop mt-6">

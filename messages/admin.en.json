@@ -62,7 +62,14 @@
       "marketContracts": "Contracts and quotes",
       "marketStats": "Indicators",
       "parcels": "Parcels",
-      "chat": "Chat"
+      "chat": "Chat",
+      "parcelRules": "Parcel rules",
+      "destinationRules": "Change of place",
+      "supplements": "Supplements to settle",
+      "deliveryOpsRules": "Delivery rules",
+      "marketRules": "Market rules",
+      "moneyRules": "Money rules",
+      "terms": "Terms of use"
     },
     "common": {
       "all": "All",
@@ -98,7 +105,8 @@
       "save": "Save",
       "sending": "Sending your request…",
       "refused": "The request did not go through",
-      "matching": "{shown} of {total}"
+      "matching": "{shown} of {total}",
+      "reasonHintMin": "This reason is kept in the audit log, together with your identifier and the time of the action. At least {min} characters."
     },
     "fields": {
       "yes": "Yes",
@@ -268,7 +276,10 @@
         "token_error": "Sign-in could not be completed. Please start again.",
         "sso_failed": "Sign-in could not be completed. Please start again.",
         "sso_unavailable": "Yowyob sign-in is not configured on this server.",
-        "SSO_REQUIRED": "Sign-in goes through Yowyob One ID."
+        "SSO_REQUIRED": "Sign-in goes through Yowyob One ID.",
+        "ACCOUNT_BANNED": "This account is banned.",
+        "ACCOUNT_SUSPENDED": "This account is suspended.",
+        "ACCOUNT_RESTRICTED": "This account is read-only."
       },
       "idleOut": "You were signed out after a long period of inactivity. Sign in again to continue.",
       "sso": {
@@ -871,7 +882,11 @@
         "escrows": "Escrows",
         "wallet": "Wallet",
         "debts": "Debts",
-        "accounting": "Accounting"
+        "accounting": "Accounting",
+        "cash": "Cash",
+        "settlements": "Unpaid",
+        "reconciliation": "Check",
+        "statements": "Statements"
       },
       "escrows": {
         "detail": "Escrow",
@@ -957,6 +972,111 @@
           "retryTitle": "Replay this entry?",
           "retryText": "The entry is sent again to the Kernel accounting.",
           "retryDone": "Entry replayed."
+        }
+      },
+      "cashClosures": {
+        "detail": "Cash closing",
+        "filters": {
+          "status": "Status"
+        },
+        "cols": {
+          "at": "Date",
+          "courier": "Courier",
+          "expected": "Expected",
+          "remitted": "Handed over",
+          "variance": "Gap",
+          "status": "Result",
+          "debt": "Debt"
+        },
+        "varianceKind": {
+          "short": "shortage",
+          "surplus": "surplus"
+        },
+        "close": {
+          "title": "Close a courier’s cash",
+          "text": "Count the cash the courier hands over, then close. A shortage above the threshold opens a debt in their name and a case; below it, it is only noted. A surplus opens a case.",
+          "courier": "Courier",
+          "courierHint": "Pick from the list or paste the identifier.",
+          "look": "See what is expected",
+          "lookFailed": "The expected amount could not be read.",
+          "expected": "To hand over: {amount}",
+          "lines": "{count, plural, =0 {No collection} one {One collection} other {# collections}} not closed yet.",
+          "amount": "Amount really handed over",
+          "amountHint": "Two decimals at most.",
+          "note": "Note (optional)",
+          "errors": {
+            "required": "Fill in this field.",
+            "number": "Enter a number.",
+            "negative": "The amount cannot be negative.",
+            "decimals": "Two decimals at most."
+          },
+          "review": "Close…",
+          "confirmTitle": "Close this cash?",
+          "confirmText": "The closing is final and is written to the journal.",
+          "confirmSummary": "Expected {expected}, handed over {remitted}.",
+          "confirm": "Close",
+          "done": "Cash closed."
+        }
+      },
+      "settlements": {
+        "detail": "Unpaid settlement",
+        "filters": {
+          "type": "Type",
+          "anyType": "All types",
+          "olderThanDays": "Older than (days)"
+        },
+        "cols": {
+          "type": "Type",
+          "reference": "Reference",
+          "amount": "Amount",
+          "age": "Age",
+          "reminders": "Reminders",
+          "payee": "Payee"
+        },
+        "days": "{count, plural, one {# day} other {# days}}",
+        "actions": {
+          "markPaid": "Mark as paid",
+          "markPaidTitle": "Mark this settlement as paid?",
+          "markPaidText": "Use it when the settlement was made outside the platform (cash, transfer). Give the payment reference: it is written to the journal.",
+          "markPaidDone": "Settlement marked as paid."
+        }
+      },
+      "reconciliation": {
+        "title": "Core ↔ Kernel check",
+        "text": "Every night at 03:30, escrows and cash are compared with the Kernel. Each gap opens one money case, never two for the same.",
+        "run": "Run the check",
+        "never": "No check run from this screen.",
+        "clean": "No gap",
+        "gaps": "{count, plural, one {One gap found} other {# gaps found}}",
+        "checked": "{escrows} escrows and {cash} cash drawers checked.",
+        "confirmTitle": "Run the check now?",
+        "confirmText": "The daily check is started by hand. Gaps show up in the money cases."
+      },
+      "statements": {
+        "title": "Monthly statement",
+        "text": "What was paid to a person or an organisation over a month (UTC), what is still owed and the commission taken.",
+        "party": "Person or organisation",
+        "partyHint": "Pick from the list or paste the identifier.",
+        "month": "Month (YYYY-MM)",
+        "read": "Show",
+        "failed": "The statement could not be read.",
+        "paid": "Paid",
+        "unpaid": "Still owed",
+        "commission": "Commission",
+        "noLines": "No settlement this month.",
+        "csv": "Download as CSV",
+        "cols": {
+          "at": "Date",
+          "type": "Type",
+          "reference": "Reference",
+          "amount": "Amount",
+          "commission": "Commission",
+          "status": "Status"
+        },
+        "errors": {
+          "required": "Fill in the month.",
+          "format": "Expected format: YYYY-MM.",
+          "future": "This month has not started yet."
         }
       }
     },
@@ -1115,7 +1235,9 @@
       "description": "The platform's rules. Every change is versioned and logged.",
       "tabs": {
         "thresholds": "Delivery thresholds",
-        "options": "Platform options"
+        "options": "Platform options",
+        "handover": "Handover codes",
+        "gate": "Account filter"
       },
       "thresholds": {
         "groups": {
@@ -1899,7 +2021,15 @@
         "cancel": "Cancel the order",
         "cancelTitle": "Cancel the order",
         "cancelText": "A decision about money: the reason is required and kept in the journal.",
-        "cancelDone": "Order cancelled"
+        "cancelDone": "Order cancelled",
+        "refundGrant": "Refund the client",
+        "refundGrantTitle": "Refund the client?",
+        "refundGrantText": "The price held in escrow goes back to the client. A decision on money: the reason is mandatory and kept in the journal.",
+        "refundGrantDone": "Refund granted.",
+        "refundDeny": "Deny the refund",
+        "refundDenyTitle": "Deny the refund?",
+        "refundDenyText": "The order resumes and the price stays held for the provider. The reason is mandatory and kept in the journal.",
+        "refundDenyDone": "Refund denied."
       },
       "contracts": {
         "by": "Search by",
@@ -2723,7 +2853,8 @@
         "missing": "Not found, or this route is not available",
         "offline": "The service is not responding",
         "stale": "Refresh failed: the data shown is the previous one",
-        "retry": "Retry"
+        "retry": "Retry",
+        "account": "Account unavailable"
       },
       "search": {
         "placeholder": "Search this list…",
@@ -2934,8 +3065,476 @@
         "NOT_PLATFORM_ADMIN": "This account is not a platform administrator in that context. You stay where you are.",
         "CORE_UNAVAILABLE": "The Core does not answer, so your rights cannot be checked. You stay where you are.",
         "KERNEL_UNREACHABLE": "Yowyob does not answer. Try again.",
-        "generic": "The switch failed."
+        "generic": "The switch failed.",
+        "ACCOUNT_BANNED": "This account is banned.",
+        "ACCOUNT_SUSPENDED": "This account is suspended.",
+        "ACCOUNT_RESTRICTED": "This account is read-only."
       }
+    },
+    "account": {
+      "banner": {
+        "banned": "Your account is banned",
+        "suspended": "Your account is suspended",
+        "suspendedUntil": "Your account is suspended until {until}",
+        "restricted": "Your account is read-only",
+        "reason": "Reason: {reason}",
+        "blockedHelp": "You can no longer use TiiBnTick for now. You can write to support to contest this decision.",
+        "restrictedHelp": "You can view the data, but you cannot perform new operations until the restriction is lifted. The Core will refuse your writes.",
+        "identityHelp": "This action requires a verified identity. It is done from the TiiBnTick app for your role (deliverer or relay point).",
+        "dismiss": "Dismiss",
+        "identityScope": {
+          "delivery": "To accept a delivery, first have your identity verified from the TiiBnTick deliverer app.",
+          "withdrawal": "To withdraw money, first have your identity verified from the TiiBnTick deliverer app.",
+          "relayOps": "To manage a relay point, first have your identity verified from the relay point app."
+        }
+      },
+      "refused": {
+        "banned": "Your account is banned",
+        "suspended": "Your account is suspended",
+        "restricted": "Your account is read-only",
+        "identity": "A verified identity is required"
+      },
+      "support": {
+        "open": "Write to support",
+        "title": "Write to support",
+        "intro": "Your message is read by the TiiBnTick team. You can use it even if your account is restricted, suspended or banned.",
+        "label": "Your message",
+        "hint": "{max} characters at most. Five messages per hour at most.",
+        "send": "Send",
+        "sent": "Your message has been sent to support. The team will contact you.",
+        "error": "The message could not be sent. Try again in a moment.",
+        "tooMany": "You have already sent five messages this hour. Try again later.",
+        "expired": "Your sign-in has expired: sign in again, then send your message again."
+      },
+      "writeDisabled": "Action unavailable: your account is read-only, suspended or banned."
+    },
+    "rules": {
+      "refresh": "Refresh",
+      "errors": {
+        "required": "Fill in this field.",
+        "integer": "Enter a whole number.",
+        "number": "Enter a number.",
+        "range": "Between {min, number} and {max, number}.",
+        "decimals": "At most {decimals} digits after the decimal point.",
+        "order": "The first reminder must come before the second.",
+        "alert": "The alert threshold cannot be lower than the number of attempts."
+      },
+      "save": {
+        "review": "Save…",
+        "confirm": "Save",
+        "reason": "Reason (required, 3 to 500 characters)",
+        "reset": "Discard changes",
+        "footer": "Every change is written to the immutable journal, with your reason.",
+        "footerDelay": "Every change is written to the immutable journal, with your reason. Takes effect within {seconds} seconds."
+      },
+      "journal": {
+        "title": "Change journal",
+        "text": "The ten latest decisions written to the immutable journal.",
+        "emptyTitle": "No decision recorded",
+        "emptyText": "Nothing has been written to the journal for this section yet.",
+        "by": "by",
+        "to": "becomes",
+        "reason": "Reason",
+        "value": "Value"
+      }
+    },
+    "parcelRules": {
+      "eyebrow": "Operations",
+      "title": "Parcel rules",
+      "description": "The fixed fee for changing the recipient after the pickup, and the reminders sent to the recipient of a parcel held at the relay point.",
+      "scope": "These settings apply to the whole platform: there is no per-organisation setting. A change does not move reminders already scheduled, which are fixed when the parcel is dropped off.",
+      "groups": {
+        "fee": {
+          "title": "Recipient change after the pickup",
+          "text": "Fixed fee added to the delivery price when the sender changes the recipient once the parcel has been picked up. Before the pickup, the change is free."
+        },
+        "reminders": {
+          "title": "Reminders at the relay point",
+          "text": "Days after the drop-off at the relay when the recipient gets a reminder, on top of the reminder the day before the deadline. 0 = no reminder."
+        }
+      },
+      "fields": {
+        "recipientChangeFee": {
+          "label": "Fixed fee",
+          "hint": "Between {min, number} and {max, number}, two decimals at most."
+        },
+        "currency": {
+          "label": "Currency",
+          "hint": "Currency of the fee."
+        },
+        "firstEarlyReminderDay": {
+          "label": "First reminder (day)",
+          "hint": "0 = none, otherwise between 1 and {max}. Before the second reminder."
+        },
+        "secondEarlyReminderDay": {
+          "label": "Second reminder (day)",
+          "hint": "0 = none, otherwise between 1 and {max}. After the first reminder."
+        }
+      },
+      "save": {
+        "title": "Save the parcel rules",
+        "text": "These rules apply to every parcel on the platform. Check the changes, then give the reason.",
+        "done": "Parcel rules saved."
+      },
+      "effect": "The new rules apply within {seconds} seconds."
+    },
+    "destinationRules": {
+      "eyebrow": "Operations",
+      "title": "Change of place",
+      "description": "How the supplement for a change of address or relay point after the pickup is computed, and how long the courier has to answer.",
+      "howTitle": "How the supplement is computed",
+      "how": "For each parcel: kilometres added by the detour × the courier’s rate × the state of the road (capped), never less than the minimum fee. The courier must accept the new place within the answer time.",
+      "groups": {
+        "route": {
+          "title": "Route",
+          "text": "Used to estimate the detour and its cost."
+        },
+        "fee": {
+          "title": "Fee",
+          "text": "Floor of the supplement, whatever the detour."
+        },
+        "answer": {
+          "title": "Courier’s answer",
+          "text": "Without an answer after this time, the request expires."
+        }
+      },
+      "fields": {
+        "referenceSpeedKmh": {
+          "label": "Reference speed (km/h)",
+          "hint": "Between {min, number} and {max, number} km/h."
+        },
+        "maxRoadFactor": {
+          "label": "Road coefficient ceiling",
+          "hint": "Between {min, number} and {max, number}. A coefficient of 1 = ideal road."
+        },
+        "minimumFee": {
+          "label": "Minimum fee",
+          "hint": "Between {min, number} and {max, number}, two decimals at most."
+        },
+        "consentMinutes": {
+          "label": "Courier’s answer time (minutes)",
+          "hint": "Between {min, number} and {max, number} minutes."
+        }
+      },
+      "save": {
+        "title": "Save the change-of-place rules",
+        "text": "These rules are used to compute every new supplement. Check the changes, then give the reason.",
+        "done": "Change-of-place rules saved."
+      },
+      "effect": "The new rules apply within {seconds} seconds."
+    },
+    "supplements": {
+      "eyebrow": "Finance",
+      "title": "Supplements to settle",
+      "description": "Recipient and place changes made after the pickup whose fee is waiting for a decision from the administration.",
+      "outside": "The Kernel escrow is not used for these fees: the money is settled outside the platform and you record the decision here, once per supplement.",
+      "tabs": {
+        "due": "To settle",
+        "settled": "Decisions made"
+      },
+      "filters": {
+        "kind": "Type of change",
+        "all": "All"
+      },
+      "kind": {
+        "CONTACT": "Recipient change",
+        "PLACE": "Change of place",
+        "ADDRESS": "Change of place: address",
+        "RELAY_TARGET": "Change of place: relay point"
+      },
+      "cols": {
+        "when": "Date",
+        "kind": "Type",
+        "need": "Delivery need",
+        "delivery": "Delivery",
+        "by": "Requested by",
+        "amount": "Amount",
+        "before": "Before (masked)",
+        "after": "After (masked)",
+        "note": "Note"
+      },
+      "detail": "Supplement to settle",
+      "empty": "No supplement is waiting for a decision.",
+      "moneyTitle": "A decision about money",
+      "moneyText": "It is final, needs a reason and is written to the immutable journal. The platform moves no money.",
+      "actions": {
+        "paid": "Collected outside the platform",
+        "paidTitle": "Supplement collected outside the platform",
+        "paidText": "You confirm this amount was collected outside the platform. TiiBnTick debits and credits nothing; the decision is only recorded.",
+        "paidConfirm": "Confirm: collected outside the platform",
+        "paidDone": "Supplement recorded as collected outside the platform.",
+        "waived": "Waive",
+        "waivedTitle": "Waive this supplement",
+        "waivedText": "The amount will never be claimed. This decision is final.",
+        "waivedConfirm": "Confirm the waiver",
+        "waivedDone": "Supplement waived."
+      },
+      "alreadySettled": "This supplement was already settled by another decision. Refresh the list.",
+      "notFound": "This supplement no longer exists. Refresh the list.",
+      "outcome": {
+        "PAID": "Collected outside the platform",
+        "WAIVED": "Waived"
+      },
+      "settled": {
+        "title": "Decisions made",
+        "text": "The ten latest decisions on supplements, written to the immutable journal."
+      }
+    },
+    "handover": {
+      "elsewhereTitle": "Holding time and delivery attempts",
+      "elsewhere": "How long a parcel is kept at the relay point and how many delivery attempts are allowed are set in the delivery thresholds.",
+      "elsewhereGo": "Open the delivery thresholds",
+      "groups": {
+        "limits": {
+          "title": "Attempt limit",
+          "text": "After this many wrong codes in a row on a parcel and a step, the step is blocked, even for the right code."
+        },
+        "alert": {
+          "title": "Administration alert",
+          "text": "An alert is sent once per step when the total of wrong codes reaches this threshold."
+        }
+      },
+      "fields": {
+        "maxAttempts": {
+          "label": "Attempts before the block",
+          "hint": "Between {min, number} and {max, number}."
+        },
+        "blockMinutes": {
+          "label": "Block duration (minutes)",
+          "hint": "Between {min, number} and {max, number} minutes."
+        },
+        "alertThreshold": {
+          "label": "Alert threshold (total wrong codes)",
+          "hint": "Between {min, number} and {max, number}, not below the number of attempts."
+        }
+      },
+      "save": {
+        "title": "Save the handover rules",
+        "text": "They apply to every step that uses a code: pickup, delivery, drop-off and exit at the relay.",
+        "done": "Handover rules saved."
+      },
+      "effect": "The new rules apply within {seconds} seconds."
+    },
+    "gate": {
+      "title": "Account filter",
+      "text": "Refuses or observes the requests of people whose account is restricted, suspended or banned. A setting for the whole platform.",
+      "inForce": "In force",
+      "modes": {
+        "OFF": {
+          "label": "Off (OFF)",
+          "text": "The filter touches nothing: nobody is recorded or refused."
+        },
+        "OBSERVE": {
+          "label": "Observe (OBSERVE)",
+          "text": "People are recorded and the refusals ENFORCE would make are counted, with nothing refused."
+        },
+        "ENFORCE": {
+          "label": "Blocking (ENFORCE)",
+          "text": "Banned or suspended people are refused, and restricted people for writes."
+        }
+      },
+      "chosen": "Mode chosen on {when} by",
+      "fromDeployment": "No choice was made: the deployment value applies ({mode}).",
+      "same": "Choose another mode to apply it.",
+      "apply": "Apply: {mode}",
+      "done": "Account filter mode saved.",
+      "effect": "Immediate on the server that received the change, within 15 seconds on the others.",
+      "confirm": {
+        "title": "Switch the filter to {mode}",
+        "text": "The change is written to the immutable journal with your reason.",
+        "go": "Apply this mode",
+        "scope": "Refusals only hit restricted, suspended or banned people.",
+        "ENFORCE": {
+          "title": "Refusals become real",
+          "text": "Banned and suspended people will be refused everywhere, restricted people for any write. Check the observation counters first."
+        },
+        "OFF": {
+          "title": "The filter no longer protects",
+          "text": "No refusal will be made and people will no longer be recorded: a banned person can act again."
+        }
+      },
+      "counters": {
+        "title": "Counters",
+        "text": "What the filter has counted since the queried server started.",
+        "scope": "Counters of the server answering this page: they restart from zero when it restarts and do not cover the other servers.",
+        "wouldBlock": {
+          "label": "Refusals ENFORCE would have made",
+          "hint": "Look at this before turning blocking on."
+        },
+        "blocked": {
+          "label": "Refusals made",
+          "hint": "Non-zero only in ENFORCE."
+        },
+        "registryFailures": {
+          "label": "Registry reads that failed",
+          "hint": "The people registry could not be read."
+        }
+      }
+    },
+    "moneyRules": {
+      "eyebrow": "Finance",
+      "title": "Money rules",
+      "description": "Thresholds and percentages applied to courier cash, cash on delivery, agency share and cancellation fees.",
+      "howTitle": "What these rules do",
+      "how": "A cash gap above the threshold opens a debt in the courier’s name and a case; below it, it is only noted. Cash on delivery is capped. The agency share and the cancellation fee are percentages.",
+      "groups": {
+        "cash": {
+          "title": "Courier cash",
+          "text": "Tolerated gap and deadline for handing over cash."
+        },
+        "shares": {
+          "title": "Shares and fees",
+          "text": "Agency share on a delivery and fee of a cancellation after payment."
+        },
+        "cod": {
+          "title": "Cash on delivery and unpaid amounts",
+          "text": "Ceiling of a cash collection at delivery and reminder for unpaid settlements."
+        }
+      },
+      "fields": {
+        "cashVarianceThreshold": {
+          "label": "Tolerated cash gap",
+          "hint": "Between {min, number} and {max, number}. Above it, a debt is opened."
+        },
+        "cashRemitDeadlineHours": {
+          "label": "Deadline to hand over cash (hours)",
+          "hint": "Between {min, number} and {max, number} hours. Beyond it, an alert is sent."
+        },
+        "agencySharePercent": {
+          "label": "Agency share (%)",
+          "hint": "Between {min, number} and {max, number} %, two decimals at most."
+        },
+        "codMaxAmount": {
+          "label": "Cash-on-delivery ceiling",
+          "hint": "Between {min, number} and {max, number}, two decimals at most."
+        },
+        "cancellationFeePercent": {
+          "label": "Cancellation fee after payment (%)",
+          "hint": "Between {min, number} and {max, number} %, two decimals at most."
+        },
+        "unpaidReminderDays": {
+          "label": "Unpaid settlement reminder (days)",
+          "hint": "Between {min, number} and {max, number} days."
+        }
+      },
+      "save": {
+        "title": "Save the money rules",
+        "text": "These rules apply to the next closings and settlements. Check the changes, then give the reason.",
+        "done": "Money rules saved."
+      },
+      "effect": "The new rules apply within {seconds} seconds at most."
+    },
+    "deliveryOpsRules": {
+      "eyebrow": "Activity",
+      "title": "Delivery rules",
+      "description": "Proof of delivery, number of couriers notified, compensation ceiling and declared-value threshold.",
+      "howTitle": "What these rules do",
+      "how": "With “proof required”, a delivery can only be closed with a photo or a signature (a counter pick-up with the recipient’s code is exempt). Above the declared-value threshold, the sender must have a verified identity; a dispute compensation is capped at the declared value and at this ceiling.",
+      "groups": {
+        "proof": {
+          "title": "Proof of delivery",
+          "text": "Require a photo or a signature at closing."
+        },
+        "matching": {
+          "title": "Matching",
+          "text": "How many couriers, best ranked first, receive an offer."
+        },
+        "value": {
+          "title": "Declared value and compensation",
+          "text": "Identity threshold, compensation ceiling and currency."
+        }
+      },
+      "fields": {
+        "proofRequired": {
+          "label": "Proof required",
+          "hint": "Off by default.",
+          "options": {
+            "true": "Yes, require proof",
+            "false": "No"
+          }
+        },
+        "matchingMaxNotified": {
+          "label": "Couriers notified per offer",
+          "hint": "Between {min, number} and {max, number}."
+        },
+        "compensationCap": {
+          "label": "Compensation ceiling",
+          "hint": "Between {min, number} and {max, number}, two decimals at most."
+        },
+        "declaredValueIdentityThreshold": {
+          "label": "Declared value requiring a verified identity",
+          "hint": "Between {min, number} and {max, number}, two decimals at most."
+        },
+        "currency": {
+          "label": "Currency of the amounts",
+          "hint": "Code of the platform currency."
+        }
+      },
+      "save": {
+        "title": "Save the delivery rules",
+        "text": "These rules apply to the next deliveries and disputes. Check the changes, then give the reason.",
+        "done": "Delivery rules saved."
+      },
+      "effect": "The new rules apply within {seconds} seconds at most."
+    },
+    "marketRules": {
+      "eyebrow": "Market",
+      "title": "Market rules",
+      "description": "Platform commission on an order and expiry delay of quote requests.",
+      "howTitle": "What these rules do",
+      "how": "The commission is a fraction of the price before discount (0.10 = 10 %), frozen in each order when it is created. A quote request left without follow-up expires after the delay; the client and the provider are notified.",
+      "groups": {
+        "commission": {
+          "title": "Commission",
+          "text": "Share kept by the platform on the price of an order."
+        },
+        "quotes": {
+          "title": "Quotes",
+          "text": "Lifetime of a quote request left without follow-up."
+        }
+      },
+      "fields": {
+        "commissionRate": {
+          "label": "Commission rate",
+          "hint": "Between {min, number} and {max, number} (0.10 = 10 %), four decimals at most."
+        },
+        "quoteExpiryDays": {
+          "label": "Quote request expiry (days)",
+          "hint": "Between {min, number} and {max, number} days."
+        }
+      },
+      "save": {
+        "title": "Save the Market rules",
+        "text": "These rules apply to the next orders and quote requests. Check the changes, then give the reason.",
+        "done": "Market rules saved."
+      },
+      "effect": "The new rules apply within {seconds} seconds at most."
+    },
+    "terms": {
+      "eyebrow": "Platform",
+      "title": "Terms of use",
+      "description": "The version each person must have accepted before a sensitive action.",
+      "howTitle": "How it works",
+      "how": "As long as no version is published, nothing is asked. Once published, publishing an announcement, creating a delivery need, withdrawing or handing over a parcel… answers “terms to accept” to people who have not accepted it. Publishing another version asks everyone again.",
+      "current": "Current version",
+      "none": "None",
+      "accepted": "People who accepted it",
+      "acceptedHint": "Out of all the people the platform knows.",
+      "publishTitle": "Publish a version",
+      "publishText": "1 to 16 characters, no spaces. Leave empty to require nothing.",
+      "version": "Version",
+      "versionHint": "For example 2027-01.",
+      "errors": {
+        "tooLong": "16 characters at most.",
+        "spaces": "No spaces."
+      },
+      "published": "Version published.",
+      "cleared": "No version is required any more.",
+      "confirmPublish": "Publish this version?",
+      "confirmPublishText": "Version {version} will be asked of everyone before a sensitive action.",
+      "confirmClear": "Require nothing any more?",
+      "confirmClearText": "No acceptance will be asked any more.",
+      "fields": {}
     }
   }
 }

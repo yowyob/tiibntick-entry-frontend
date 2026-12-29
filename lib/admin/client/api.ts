@@ -2,18 +2,23 @@
  * Client de l'API du Core, côté navigateur. Tous les appels passent par le relais /api/admin/core (cookie de session
  * httpOnly) : aucun jeton ni aucune clé n'est jamais manipulé par ce code.
  */
+import { emitRefusal, describeRefusal, readRefusal } from './account'
+import type { Refusal } from '../refusal'
 import { track } from './activity'
 
 export class ApiError extends Error {
   status: number
   code?: string
   violations: string[]
-  constructor(status: number, message: string, code?: string, violations: string[] = []) {
+  /** Refus du Core pour cause de compte (restreint, suspendu, banni) ou d'identité : l'état de la personne, pas une panne. */
+  refusal?: Refusal
+  constructor(status: number, message: string, code?: string, violations: string[] = [], refusal?: Refusal) {
     super(message)
     this.name = 'ApiError'
     this.status = status
     this.code = code
     this.violations = violations
+    this.refusal = refusal
   }
 }
 
@@ -116,10 +121,47 @@ async function request<T>(method: string, path: string, opts: RequestOptions): P
     throw new ApiError(401, 'Session expirée', body?.code)
   }
   if (!res.ok || body?.success === false) {
+    const refusal = readRefusal(res.status, body)
+    if (refusal) {
+      // Le bandeau du compte l'explique ; l'erreur garde le motif du Core, ou la phrase courte de la langue de la page.
+      emitRefusal(refusal)
+      const reason = refusal.kind === 'ACCOUNT' ? refusal.reason : undefined
+      throw new ApiError(res.status, describeRefusal(refusal) ?? reason ?? refusal.code, refusal.code, [], refusal)
+    }
     const e = explain(body, res.status)
     throw new ApiError(res.status, e.message, e.code, e.violations)
   }
   return { body: body as T, headers: res.headers }
+}
+
+/** Lecture d'un contenu texte (CSV) : même relais, même gestion des refus que `api`, mais la réponse n'est pas du JSON. */
+export async function getText(path: string, query?: Query, accept = 'text/csv', signal?: AbortSignal): Promise<string> {
+  return track(async () => {
+    const res = await fetch(buildUrl(path, query), {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: { Accept: accept },
+      cache: 'no-store',
+      signal: signal ?? AbortSignal.timeout(TIMEOUT_MS),
+    }).catch((err) => { throw offline(err) })
+    const text = await res.text()
+    if (res.status === 401 && typeof window !== 'undefined') {
+      window.location.assign(loginPath())
+      throw new ApiError(401, 'Session expirée')
+    }
+    if (!res.ok) {
+      let body: any = null
+      try { body = JSON.parse(text) } catch { body = { message: text.slice(0, 300) } }
+      const refusal = readRefusal(res.status, body)
+      if (refusal) {
+        emitRefusal(refusal)
+        throw new ApiError(res.status, describeRefusal(refusal) ?? refusal.code, refusal.code, [], refusal)
+      }
+      const e = explain(body, res.status)
+      throw new ApiError(res.status, e.message, e.code, e.violations)
+    }
+    return text
+  }, false)
 }
 
 export const get = <T = any>(path: string, query?: Query, signal?: AbortSignal) => api<T>('GET', path, { query, signal })

@@ -75,7 +75,7 @@ export default function ConversationReader({ conversationId, highlight, onRemove
                   <span>{formatDateTime(m.createdAt, locale)}</span>
                   {String(m.id) === highlight && <span className="font-medium text-adm-accent">{t('reported')}</span>}
                   {!m.removed && (
-                    <Button size="sm" variant="ghost" className="ml-auto text-adm-bad hover:text-adm-bad" icon={<Trash2 size={13} />} onClick={() => setTarget(m)}>
+                    <Button write size="sm" variant="ghost" className="ml-auto text-adm-bad hover:text-adm-bad" icon={<Trash2 size={13} />} onClick={() => setTarget(m)}>
                       {t('remove')}
                     </Button>
                   )}

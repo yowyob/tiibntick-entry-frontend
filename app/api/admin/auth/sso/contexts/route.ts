@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { AdminConfigError } from '@/lib/admin/server/config'
 import { refreshSession, verifyPlatformAdmin } from '@/lib/admin/server/gateway'
 import { sameOrigin } from '@/lib/admin/server/proxy'
+import { refusalFields } from '@/lib/admin/refusal'
 import { clearSession, jwtClaims, readSession, writeSession, type AdminSession } from '@/lib/admin/server/session'
 import { ssoConfig } from '@/lib/admin/server/sso/config'
 import { kernelLogout } from '@/lib/admin/server/sso/kernel'
@@ -84,6 +85,11 @@ export async function POST(req: NextRequest) {
       return keep(json({ next: `/api/admin/auth/sso/start?${q}` }))
     }
     const verdict = await verifyPlatformAdmin(next.accessToken)
+    if (typeof verdict === 'object') {
+      // Sanctionné dans l'espace choisi : l'ancienne session reste en place, la raison est dite.
+      await kernelLogout(r.config, next.accessToken, next.refreshToken ?? undefined)
+      return keep(json(refusalFields(verdict.refused), 403))
+    }
     if (verdict !== 'admin') {
       await kernelLogout(r.config, next.accessToken, next.refreshToken ?? undefined)
       return keep(json({ code: verdict === 'forbidden' ? 'NOT_PLATFORM_ADMIN' : 'CORE_UNAVAILABLE' }, verdict === 'forbidden' ? 403 : 503))

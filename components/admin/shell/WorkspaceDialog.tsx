@@ -20,7 +20,7 @@ type Context = {
   current: boolean
 }
 
-const KNOWN = ['NOT_PLATFORM_ADMIN', 'CORE_UNAVAILABLE', 'KERNEL_UNREACHABLE']
+const KNOWN = ['NOT_PLATFORM_ADMIN', 'CORE_UNAVAILABLE', 'KERNEL_UNREACHABLE', 'ACCOUNT_RESTRICTED', 'ACCOUNT_SUSPENDED', 'ACCOUNT_BANNED']
 
 /** Changer d'organisation ou d'agence sans se reconnecter : de nouveaux jetons, puis la console est rechargée. */
 export default function WorkspaceDialog({ onClose }: { onClose: () => void }) {

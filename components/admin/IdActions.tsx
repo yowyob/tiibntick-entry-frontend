@@ -81,7 +81,7 @@ export default function IdActions({ actions, columns = 2 }: { actions: IdAction[
         {actions.map((a, i) => (
           <Panel key={a.id} index={i} title={a.title} description={a.text}>
             <div className="flex justify-end">
-              <Button size="sm" variant={a.tone === 'danger' ? 'danger' : 'secondary'} icon={<ArrowRight size={13} />} onClick={() => open(a)}>
+              <Button write size="sm" variant={a.tone === 'danger' ? 'danger' : 'secondary'} icon={<ArrowRight size={13} />} onClick={() => open(a)}>
                 {c('open')}
               </Button>
             </div>

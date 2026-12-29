@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { gatewayPost } from '@/lib/admin/server/gateway'
-import { clearSession, readSession } from '@/lib/admin/server/session'
+import { clearSession, clearSupportPass, readSession } from '@/lib/admin/server/session'
 import { ssoConfig } from '@/lib/admin/server/sso/config'
 import { kernelLogout } from '@/lib/admin/server/sso/kernel'
 import { logoutUrl } from '@/lib/admin/server/sso/yowauth-sso'
@@ -38,5 +38,6 @@ export async function POST(req: NextRequest) {
   }
   const res = NextResponse.json({ revoked, redirect })
   clearSession(res)
+  clearSupportPass(res)
   return res
 }
