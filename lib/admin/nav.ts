@@ -114,6 +114,7 @@ export const NAV: NavGroup[] = [
       { key: 'disputes', href: '/admin/disputes', icon: Scale },
       { key: 'chat', href: '/admin/chat', icon: MessagesSquare },
       { key: 'moderation', href: '/admin/moderation', icon: MessageSquareWarning },
+      { key: 'compliance', href: '/admin/compliance', icon: ShieldCheck },
     ],
   },
   {

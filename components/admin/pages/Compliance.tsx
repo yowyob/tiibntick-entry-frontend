@@ -1,169 +1,159 @@
 'use client'
 
-import type { PickerKind } from '../pickers/types'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { post, put } from '@/lib/admin/client/api'
-import { formatDateTime, hoursSince } from '@/lib/admin/client/format'
-import CaseBoard from '../cases/CaseBoard'
-import { TempPasswordDialog } from '../cases/account-actions'
-import IdActions from '../IdActions'
-import type { IdAction } from '../IdActions'
-import type { ActionDef } from '../ResourceList'
-import { Notice, PageHeader } from '../ui/Layout'
-import { Status } from '../ui/Status'
+import { AsyncBlock, SkeletonStats } from '../ui/States'
+import { get, getText, post, unwrap, unwrapList } from '@/lib/admin/client/api'
+import { formatDateTime } from '@/lib/admin/client/format'
+import { useQuery } from '@/lib/admin/client/use-query'
+import { DATA_REQUEST_REASON_MIN, EXPORT_KINDS, dataRequestState, exportFileName, periodProblem } from '@/lib/admin/compliance'
+import type { ExportKind } from '@/lib/admin/compliance'
+import ResourceList, { useStatusOptions } from '../ResourceList'
+import type { ActionDef, FilterDef } from '../ResourceList'
+import Button from '../ui/Button'
+import { Input } from '../ui/Field'
+import { Notice, PageHeader, Panel } from '../ui/Layout'
+import { Id } from '../ui/Misc'
+import { Status, Tag } from '../ui/Status'
 import Tabs from '../ui/Tabs'
+import { useToast } from '../ui/Toast'
 
 type Row = Record<string, any>
-const ACTOR_TYPES = ['PERMANENT_DELIVERER', 'FREELANCER', 'FREELANCER_OWNER', 'FREELANCER_SUB', 'RELAY_OPERATOR', 'CLIENT', 'AGENCY_MANAGER', 'BRANCH_MANAGER']
-const KYC_STATUS = ['UNDER_REVIEW', 'VERIFIED', 'REJECTED', 'FLAGGED', 'PENDING']
-const GO = '/api/v1/admin/tnt-go-freelancer'
-const uuid = (name: string, label: string, kind: PickerKind = 'noList', fills?: Record<string, string>) => ({ name, label, kind: 'uuid' as const, required: true, picker: { kind, fills } })
-const byAge = (a: Row, b: Row) => new Date(a.createdAt ?? 0).getTime() - new Date(b.createdAt ?? 0).getTime()
 
-type Source = { id: 'couriers' | 'relayPoints' | 'clients'; path: string; query: Record<string, string>; actorType: string; actorId: (r: Row) => string; title: (r: Row) => string; subtitle: (r: Row) => string }
-const SOURCES: Source[] = [
-  { id: 'couriers', path: `${GO}/freelancers`, query: { status: 'PENDING' }, actorType: 'PERMANENT_DELIVERER', actorId: (r) => String(r.coreFreelancerId ?? r.id), title: (r) => r.commercialName ?? '—', subtitle: (r) => r.description ?? '' },
-  { id: 'relayPoints', path: `${GO}/relay-points`, query: { status: 'PENDING' }, actorType: 'RELAY_OPERATOR', actorId: (r) => String(r.coreFreelancerId ?? r.coreRelayPointId ?? r.id), title: (r) => r.name ?? '—', subtitle: (r) => [r.ownerFirstName, r.ownerLastName].filter(Boolean).join(' ') || r.ownerEmail || '' },
-  { id: 'clients', path: `${GO}/clients`, query: {}, actorType: 'CLIENT', actorId: (r) => String(r.coreClientId ?? r.id), title: (r) => r.user?.fullName ?? r.user?.email ?? '—', subtitle: (r) => r.user?.email ?? '' },
-]
-
-/**
- * Les dossiers KYC à traiter : les inscriptions en attente (livreurs, points relais) et les clients arrivent en cartes ;
- * l'identifiant de l'acteur vient de la carte, il n'y a rien à saisir.
- */
-function KycQueue() {
-  const t = useTranslations('admin.compliance')
+function DataRequests() {
+  const t = useTranslations('admin.compliance.requests')
   const locale = useLocale()
-  const [source, setSource] = useState<Source['id']>('couriers')
-  const [counts, setCounts] = useState<Partial<Record<Source['id'], number>>>({})
+  const options = useStatusOptions(['PENDING', 'COMPLETED', 'REJECTED'])
+  const filters: FilterDef[] = [{ key: 'status', label: t('filters.status'), type: 'select', options, initial: 'PENDING' }]
+  const open = (r: Row) => String(r.status).toUpperCase() === 'PENDING'
+  const decide = (approve: boolean) => (r: Row, reason?: string) => post(`/api/v1/admin/data-requests/${r.id}/decision`, { approve, note: reason })
+  const actions: ActionDef<Row>[] = [
+    { id: 'approve', label: t('actions.approve'), show: open, title: t('actions.approveTitle'), text: t('actions.approveText'), confirmLabel: t('actions.approve'), success: t('actions.approveDone'), reason: 'required', reasonMin: DATA_REQUEST_REASON_MIN, run: decide(true) },
+    { id: 'refuse', label: t('actions.refuse'), tone: 'danger', show: open, title: t('actions.refuseTitle'), text: t('actions.refuseText'), confirmLabel: t('actions.refuse'), success: t('actions.refuseDone'), reason: 'required', reasonMin: DATA_REQUEST_REASON_MIN, run: decide(false) },
+  ]
   return (
-    <div className="space-y-5">
-      <Tabs value={source} onChange={(v) => setSource(v as Source['id'])} items={SOURCES.map((s) => ({ id: s.id, label: t(`queue.sources.${s.id}`), count: counts[s.id] }))} />
-      {SOURCES.map((s) => {
-        const decide = (status: string, reason: 'none' | 'required'): Pick<ActionDef<Row>, 'reason' | 'fields' | 'run'> => ({
-          reason,
-          fields: [{ name: 'actorId', label: t('actorId'), type: 'uuid', picker: { kind: 'actor', fills: { actorType: 'actorType' } }, initial: (r) => s.actorId(r), required: true, hint: t('queue.actorIdHint') }, { name: 'actorType', label: t('actorType'), initial: () => s.actorType, required: true, hint: ACTOR_TYPES.join(' · ') }],
-          run: (_r, why, v) => put(`/api/v1/kyc/${v.actorId.trim()}/validate`, { newKycStatus: status, rejectionReason: why || undefined }, { actorType: v.actorType.trim() }),
-        })
-        const actions: ActionDef<Row>[] = [
-          { id: 'verify', label: t('queue.verify'), title: t('queue.verifyTitle'), text: t('queue.verifyText'), confirmLabel: t('queue.verify'), success: t('actorKyc.done'), ...decide('VERIFIED', 'none') },
-          { id: 'reject', label: t('queue.reject'), tone: 'danger', title: t('queue.rejectTitle'), text: t('queue.rejectText'), confirmLabel: t('queue.reject'), success: t('actorKyc.done'), ...decide('REJECTED', 'required') },
-          { id: 'flag', label: t('queue.flag'), tone: 'danger', title: t('queue.flagTitle'), text: t('queue.flagText'), confirmLabel: t('queue.flag'), success: t('actorKyc.done'), ...decide('FLAGGED', 'required') },
-        ]
-        return (
-          <div key={s.id} hidden={source !== s.id}>
-            <CaseBoard<Row>
-              path={s.path}
-              fixedQuery={s.query}
-              paginate
-              sort={byAge}
-              onLoaded={(rows) => setCounts((c) => (c[s.id] === rows.length ? c : { ...c, [s.id]: rows.length }))}
-              actions={actions}
-              rowKey={(r) => String(r.id)}
-              emptyTitle={t('queue.emptyTitle')}
-              emptyText={t('queue.emptyText')}
-              caseTitle={(r) => s.title(r)}
-              card={(r) => ({
-                title: s.title(r),
-                subtitle: s.subtitle(r),
-                status: r.status,
-                since: r.createdAt,
-                tone: s.query.status && hoursSince(r.createdAt) > 48 ? 'warn' : 'neutral',
-                meta: [
-                  { label: t('actorType'), value: t(`actorTypes.${s.actorType}`) },
-                  { label: t('queue.submitted'), value: formatDateTime(r.createdAt, locale) },
-                ],
-              })}
-              summary={(r) => [
-                { label: t('actorType'), value: t(`actorTypes.${s.actorType}`) },
-                { label: t('queue.account'), value: <Status value={r.status} /> },
-                { label: t('queue.submitted'), value: formatDateTime(r.createdAt, locale) },
-              ]}
-            />
-          </div>
-        )
-      })}
-    </div>
+    <ResourceList<Row>
+      fetchRows={async (f) => unwrapList<Row>(await get('/api/v1/admin/data-requests', { status: f.status || undefined }))}
+      pageSize={200}
+      filters={filters}
+      actions={actions}
+      rowKey={(r, i) => String(r.id ?? i)}
+      detailTitle={() => t('detail')}
+      columns={[
+        { key: 'person', header: t('cols.person'), cell: (r) => <Id value={r.userId} /> },
+        { key: 'kind', header: t('cols.kind'), cell: (r) => <Tag>{t(`kinds.${String(r.kind).toUpperCase()}`)}</Tag> },
+        { key: 'status', header: t('cols.status'), cell: (r) => (dataRequestState(r) === 'overdue' ? <Tag tone="bad">{t('overdue')}</Tag> : <Status value={r.status} />) },
+        { key: 'due', header: t('cols.due'), cell: (r) => <span className="text-adm-mute">{formatDateTime(r.dueAt, locale)}</span> },
+        { key: 'note', header: t('cols.note'), hideBelow: 'lg', cell: (r) => <span className="text-adm-mute">{r.decisionNote ?? '—'}</span> },
+      ]}
+    />
+  )
+}
+
+function usePeriod() {
+  const today = new Date().toISOString().slice(0, 10)
+  const first = `${today.slice(0, 8)}01`
+  const [from, setFrom] = useState(first)
+  const [to, setTo] = useState(today)
+  return { from, to, setFrom, setTo, problem: periodProblem(from, to) }
+}
+
+function Indicators() {
+  const t = useTranslations('admin.compliance.indicators')
+  const p = usePeriod()
+  const [applied, setApplied] = useState<{ from: string; to: string }>()
+  const q = useQuery(async () => (applied ? unwrap<Row>(await get('/api/v1/admin/indicators', { from: applied.from, to: applied.to })) : null), [applied?.from, applied?.to])
+  const d = q.data
+  const cell = (label: string, value: unknown) => (
+    <div key={label}><p className="text-[12px] uppercase tracking-[0.1em] text-adm-faint">{label}</p><p className="tnum mt-1 text-[22px]">{String(value ?? '—')}</p></div>
+  )
+  return (
+    <Panel title={t('title')} description={t('text')}>
+      <div className="grid gap-4 sm:grid-cols-[180px_180px_auto] sm:items-end">
+        <Input label={t('from')} type="date" value={p.from} onChange={(e) => p.setFrom(e.target.value)} />
+        <Input label={t('to')} type="date" value={p.to} onChange={(e) => p.setTo(e.target.value)} error={p.problem ? t(`errors.${p.problem}`) : undefined} />
+        <Button disabled={!!p.problem} onClick={() => setApplied({ from: p.from, to: p.to })}>{t('read')}</Button>
+      </div>
+      {applied && (
+        <div className="mt-5">
+          <AsyncBlock query={q} skeleton={<SkeletonStats />}>
+            {() => d && (
+              <div className="grid gap-4 sm:grid-cols-3">
+                {Object.entries(d).filter(([k, v]) => k !== 'note' && (typeof v === 'number' || typeof v === 'string')).map(([k, v]) => cell(k, v))}
+                {d.note && <div className="sm:col-span-3"><Notice tone="info">{String(d.note)}</Notice></div>}
+              </div>
+            )}
+          </AsyncBlock>
+        </div>
+      )}
+    </Panel>
+  )
+}
+
+function Exports() {
+  const t = useTranslations('admin.compliance.exports')
+  const toast = useToast()
+  const p = usePeriod()
+  const [busy, setBusy] = useState<ExportKind>()
+  async function download(kind: ExportKind) {
+    setBusy(kind)
+    try {
+      const text = await getText(`/api/v1/admin/exports/${kind}.csv`, { from: p.from, to: p.to })
+      const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }))
+      const a = document.createElement('a')
+      a.href = url; a.download = exportFileName(kind, p.from, p.to); a.click()
+      URL.revokeObjectURL(url)
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : t('failed'))
+    } finally { setBusy(undefined) }
+  }
+  return (
+    <Panel title={t('title')} description={t('text')}>
+      <div className="grid gap-4 sm:grid-cols-[180px_180px] sm:items-end">
+        <Input label={t('from')} type="date" value={p.from} onChange={(e) => p.setFrom(e.target.value)} />
+        <Input label={t('to')} type="date" value={p.to} onChange={(e) => p.setTo(e.target.value)} error={p.problem ? t(`errors.${p.problem}`) : undefined} />
+      </div>
+      <div className="mt-4 flex flex-wrap gap-3">
+        {EXPORT_KINDS.map((k) => (
+          <Button key={k} variant="ghost" disabled={!!p.problem} loading={busy === k} onClick={() => download(k)}>{t(`kinds.${k}`)}</Button>
+        ))}
+      </div>
+      <div className="mt-4"><Notice tone="info">{t('limit')}</Notice></div>
+    </Panel>
+  )
+}
+
+function LegalProfiles() {
+  const t = useTranslations('admin.compliance.profiles')
+  return (
+    <ResourceList<Row>
+      fetchRows={async () => unwrapList<Row>(await get('/api/v1/admin/legal-profiles'))}
+      pageSize={200}
+      rowKey={(r, i) => String(r.countryCode ?? i)}
+      detailTitle={() => t('detail')}
+      columns={[
+        { key: 'country', header: t('cols.country'), cell: (r) => <span className="font-medium">{r.countryCode}</span> },
+        { key: 'rate', header: t('cols.rate'), align: 'right', cell: (r) => <span className="tnum">{r.vatRatePercent ?? '—'} %</span> },
+        { key: 'confirmed', header: t('cols.confirmed'), cell: (r) => (r.confirmed ? <Tag tone="ok">{t('yes')}</Tag> : <Tag tone="warn">{t('toConfirm')}</Tag>) },
+        { key: 'footer', header: t('cols.footer'), hideBelow: 'lg', cell: (r) => <span className="text-adm-mute">{r.footerText ?? '—'}</span> },
+      ]}
+    />
   )
 }
 
 export default function Compliance() {
   const t = useTranslations('admin.compliance')
-  const [tab, setTab] = useState('kyc')
-  const [temp, setTemp] = useState<string>()
-
-  const direct: IdAction[] = [
-    {
-      id: 'actor-kyc', title: t('actorKyc.title'), text: t('actorKyc.text'), confirmLabel: t('actorKyc.confirm'), success: t('actorKyc.done'),
-      fields: [
-        uuid('actorId', t('actorId'), 'actor', { actorType: 'actorType' }),
-        { name: 'actorType', label: t('actorType'), kind: 'select', required: true, options: ACTOR_TYPES.map((v) => ({ value: v, label: t(`actorTypes.${v}`) })) },
-        { name: 'newKycStatus', label: t('newStatus'), kind: 'select', required: true, options: KYC_STATUS.map((v) => ({ value: v, label: t(`kycStatus.${v}`) })) },
-        { name: 'rejectionReason', label: t('rejectionReason'), kind: 'textarea', hint: t('rejectionHint') },
-      ],
-      run: (v) => put(`/api/v1/kyc/${v.actorId}/validate`, { newKycStatus: v.newKycStatus, rejectionReason: v.rejectionReason || undefined }, { actorType: v.actorType }),
-    },
-    { id: 'tp-approve', title: t('tpApprove.title'), text: t('tpApprove.text'), confirmLabel: t('tpApprove.confirm'), success: t('tpApprove.done'), fields: [uuid('recordId', t('recordId'), 'tpKyc')], run: (v) => post(`/api/v1/tnt-tp/kyc/${v.recordId}/approve`) },
-    { id: 'tp-reject', title: t('tpReject.title'), text: t('tpReject.text'), confirmLabel: t('tpReject.confirm'), tone: 'danger', reason: 'required', success: t('tpReject.done'), fields: [uuid('recordId', t('recordId'), 'tpKyc')], run: (v, reason) => post(`/api/v1/tnt-tp/kyc/${v.recordId}/reject`, undefined, { reason }) },
-  ]
-
-  const orgField = uuid('orgId', t('orgId'), 'freelancerOrg')
-  const orgs: IdAction[] = [
-    { id: 'org-basic', title: t('orgBasic.title'), text: t('orgBasic.text'), confirmLabel: t('orgBasic.confirm'), success: t('orgBasic.done'), fields: [orgField], run: (v) => post(`/api/v1/admin/freelancer-orgs/${v.orgId}/kyc/basic/approve`) },
-    { id: 'org-full', title: t('orgFull.title'), text: t('orgFull.text'), confirmLabel: t('orgFull.confirm'), success: t('orgFull.done'), fields: [orgField], run: (v) => post(`/api/v1/admin/freelancer-orgs/${v.orgId}/kyc/full/approve`) },
-    { id: 'org-reject', title: t('orgReject.title'), text: t('orgReject.text'), confirmLabel: t('orgReject.confirm'), tone: 'danger', reason: 'required', success: t('orgReject.done'), fields: [orgField], run: (v, reason) => post(`/api/v1/admin/freelancer-orgs/${v.orgId}/kyc/reject`, undefined, { reason }) },
-    { id: 'org-suspend', title: t('orgSuspend.title'), text: t('orgSuspend.text'), confirmLabel: t('orgSuspend.confirm'), tone: 'danger', reason: 'required', success: t('orgSuspend.done'), fields: [orgField], run: (v, reason) => post(`/api/v1/admin/freelancer-orgs/${v.orgId}/suspend`, undefined, { reason }) },
-    { id: 'org-unsuspend', title: t('orgUnsuspend.title'), text: t('orgUnsuspend.text'), confirmLabel: t('orgUnsuspend.confirm'), success: t('orgUnsuspend.done'), fields: [orgField], run: (v) => post(`/api/v1/admin/freelancer-orgs/${v.orgId}/unsuspend`) },
-    { id: 'org-blacklist', title: t('orgBlacklist.title'), text: t('orgBlacklist.text'), confirmLabel: t('orgBlacklist.confirm'), tone: 'danger', reason: 'required', success: t('orgBlacklist.done'), fields: [orgField], run: (v, reason) => post(`/api/v1/admin/freelancer-orgs/${v.orgId}/blacklist`, undefined, { reason }) },
-  ]
-
-  const accounts: IdAction[] = [
-    {
-      id: 'mfa', title: t('mfa.title'), text: t('mfa.text'), confirmLabel: t('mfa.confirm'), reason: 'required', success: t('mfa.done'),
-      fields: [uuid('userId', t('userId'), 'user'), { name: 'exempt', label: t('mfa.mode'), kind: 'select', required: true, initial: 'true', options: [{ value: 'true', label: t('mfa.grant') }, { value: 'false', label: t('mfa.lift') }] }],
-      run: (v, reason) => post(`/api/v1/auth/users/${v.userId}/mfa-exemption`, { exempt: v.exempt === 'true', reason }),
-    },
-    {
-      id: 'reset', title: t('reset.title'), text: t('reset.text'), confirmLabel: t('reset.confirm'), tone: 'danger', success: t('reset.done'),
-      fields: [uuid('userId', t('userId'), 'user')],
-      run: (v) => post(`/api/v1/auth/users/${v.userId}/reset-password`),
-      onResult: (r: any) => {
-        const d = r?.data ?? r
-        if (d?.temporaryPassword) setTemp(String(d.temporaryPassword))
-      },
-    },
-  ]
-
+  const [tab, setTab] = useState('requests')
   return (
     <>
       <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
       <div className="space-y-6">
-        <Tabs value={tab} onChange={setTab} items={[{ id: 'kyc', label: t('tabs.kyc') }, { id: 'orgs', label: t('tabs.orgs') }, { id: 'accounts', label: t('tabs.accounts') }]} />
-        <div hidden={tab !== 'kyc'} className="space-y-8">
-          <KycQueue />
-          <section className="space-y-3 border-t border-adm-hair pt-6">
-            <div>
-              <h2 className="text-[15px] font-medium text-adm-ink">{t('direct.title')}</h2>
-              <p className="mt-1 text-[13px] text-adm-mute">{t('direct.text')}</p>
-            </div>
-            <IdActions actions={direct} columns={3} />
-          </section>
-        </div>
-        {tab === 'orgs' && (
-          <div className="space-y-5">
-            <Notice tone="info">{t('orgsNote')}</Notice>
-            <IdActions actions={orgs} columns={3} />
-          </div>
-        )}
-        {tab === 'accounts' && (
-          <div className="space-y-5">
-            <Notice tone="info">{t('accountsNote')}</Notice>
-            <IdActions actions={accounts} />
-          </div>
-        )}
+        <Tabs value={tab} onChange={setTab} items={[{ id: 'requests', label: t('tabs.requests') }, { id: 'indicators', label: t('tabs.indicators') }, { id: 'exports', label: t('tabs.exports') }, { id: 'profiles', label: t('tabs.profiles') }]} />
+        {tab === 'requests' && <DataRequests />}
+        {tab === 'indicators' && <Indicators />}
+        {tab === 'exports' && <Exports />}
+        {tab === 'profiles' && <LegalProfiles />}
       </div>
-      <TempPasswordDialog value={temp} onClose={() => setTemp(undefined)} />
     </>
   )
 }

@@ -69,6 +69,7 @@
       "deliveryOpsRules": "Règles de livraison",
       "marketRules": "Règles du Market",
       "moneyRules": "Règles d’argent",
+      "compliance": "Conformité",
       "terms": "Conditions d’utilisation"
     },
     "common": {
@@ -774,6 +775,86 @@
           "status": "Statut",
           "type": "Type",
           "at": "Signalé le"
+        }
+      }
+    },
+    "compliance": {
+      "eyebrow": "Pilotage",
+      "title": "Conformité et pilotage",
+      "description": "Demandes de droits des personnes, indicateurs de la plateforme, exports comptables et profils légaux par pays.",
+      "tabs": {
+        "requests": "Droits des personnes",
+        "indicators": "Indicateurs",
+        "exports": "Exports comptables",
+        "profiles": "Profils légaux"
+      },
+      "requests": {
+        "detail": "Demande d’une personne",
+        "overdue": "En retard",
+        "filters": {
+          "status": "Statut"
+        },
+        "kinds": {
+          "EXPORT": "Export des données",
+          "ERASURE": "Effacement"
+        },
+        "cols": {
+          "person": "Personne",
+          "kind": "Demande",
+          "status": "Statut",
+          "due": "Échéance (30 jours)",
+          "note": "Motif de la décision"
+        },
+        "actions": {
+          "approve": "Accepter",
+          "approveTitle": "Accepter la demande",
+          "approveText": "L’export est produit ou l’effacement est exécuté tout de suite. Le journal des décisions, les écritures comptables et le journal d’administration sont gardés. Le compte du Kernel reste à effacer côté Kernel.",
+          "approveDone": "Demande acceptée et exécutée.",
+          "refuse": "Refuser",
+          "refuseTitle": "Refuser la demande",
+          "refuseText": "La personne devra être informée du motif (litige ouvert, obligation de conservation).",
+          "refuseDone": "Demande refusée."
+        }
+      },
+      "indicators": {
+        "title": "Indicateurs de la plateforme",
+        "text": "Livraisons, facturation, dettes et règlements sur la période (366 jours au plus).",
+        "from": "Du",
+        "to": "Au",
+        "read": "Lire",
+        "errors": {
+          "required": "Choisissez deux dates.",
+          "order": "La fin doit suivre le début.",
+          "tooLong": "La période ne peut pas dépasser 366 jours."
+        }
+      },
+      "exports": {
+        "title": "Exports comptables",
+        "text": "Fichiers CSV des factures, des avoirs et des règlements d’une période. Les cellules qui pourraient être lues comme une formule sont neutralisées.",
+        "from": "Du",
+        "to": "Au",
+        "failed": "Le téléchargement a échoué.",
+        "limit": "10 000 lignes au plus par fichier : au-delà, réduisez la période.",
+        "kinds": {
+          "invoices": "Factures",
+          "credit-notes": "Avoirs",
+          "settlements": "Règlements"
+        },
+        "errors": {
+          "required": "Choisissez deux dates.",
+          "order": "La fin doit suivre le début.",
+          "tooLong": "La période ne peut pas dépasser 366 jours."
+        }
+      },
+      "profiles": {
+        "detail": "Profil légal du pays",
+        "yes": "Confirmé",
+        "toConfirm": "À confirmer",
+        "cols": {
+          "country": "Pays",
+          "rate": "TVA",
+          "confirmed": "État",
+          "footer": "Pied de facture"
         }
       }
     },

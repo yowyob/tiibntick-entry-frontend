@@ -69,6 +69,7 @@
       "deliveryOpsRules": "Delivery rules",
       "marketRules": "Market rules",
       "moneyRules": "Money rules",
+      "compliance": "Compliance",
       "terms": "Terms of use"
     },
     "common": {
@@ -774,6 +775,86 @@
           "status": "Status",
           "type": "Type",
           "at": "Reported"
+        }
+      }
+    },
+    "compliance": {
+      "eyebrow": "Oversight",
+      "title": "Compliance and oversight",
+      "description": "Requests of persons about their data, platform indicators, accounting exports and legal profiles per country.",
+      "tabs": {
+        "requests": "Rights of persons",
+        "indicators": "Indicators",
+        "exports": "Accounting exports",
+        "profiles": "Legal profiles"
+      },
+      "requests": {
+        "detail": "Request of a person",
+        "overdue": "Overdue",
+        "filters": {
+          "status": "Status"
+        },
+        "kinds": {
+          "EXPORT": "Data export",
+          "ERASURE": "Erasure"
+        },
+        "cols": {
+          "person": "Person",
+          "kind": "Request",
+          "status": "Status",
+          "due": "Due (30 days)",
+          "note": "Reason of the decision"
+        },
+        "actions": {
+          "approve": "Approve",
+          "approveTitle": "Approve the request",
+          "approveText": "The export is produced or the erasure is carried out right away. The decision journal, the accounting entries and the administration journal are kept. The Kernel account still has to be erased in the Kernel.",
+          "approveDone": "Request approved and carried out.",
+          "refuse": "Refuse",
+          "refuseTitle": "Refuse the request",
+          "refuseText": "The person must be told the reason (open dispute, duty to keep).",
+          "refuseDone": "Request refused."
+        }
+      },
+      "indicators": {
+        "title": "Platform indicators",
+        "text": "Deliveries, billing, debts and settlements over the period (366 days at most).",
+        "from": "From",
+        "to": "To",
+        "read": "Read",
+        "errors": {
+          "required": "Pick two dates.",
+          "order": "The end must follow the start.",
+          "tooLong": "The period cannot exceed 366 days."
+        }
+      },
+      "exports": {
+        "title": "Accounting exports",
+        "text": "CSV files of the invoices, credit notes and settlements of a period. Cells that could be read as a formula are neutralised.",
+        "from": "From",
+        "to": "To",
+        "failed": "The download failed.",
+        "limit": "10,000 rows at most per file: narrow the period beyond that.",
+        "kinds": {
+          "invoices": "Invoices",
+          "credit-notes": "Credit notes",
+          "settlements": "Settlements"
+        },
+        "errors": {
+          "required": "Pick two dates.",
+          "order": "The end must follow the start.",
+          "tooLong": "The period cannot exceed 366 days."
+        }
+      },
+      "profiles": {
+        "detail": "Legal profile of the country",
+        "yes": "Confirmed",
+        "toConfirm": "To confirm",
+        "cols": {
+          "country": "Country",
+          "rate": "VAT",
+          "confirmed": "State",
+          "footer": "Invoice footer"
         }
       }
     },
