@@ -70,7 +70,9 @@
       "marketRules": "Market rules",
       "moneyRules": "Money rules",
       "compliance": "Compliance",
-      "terms": "Terms of use"
+      "terms": "Terms of use",
+      "relayOverrides": "Relay overrides",
+      "handoverSupervision": "Handover supervision"
     },
     "common": {
       "all": "All",
@@ -3616,6 +3618,87 @@
       "confirmClear": "Require nothing any more?",
       "confirmClearText": "No acceptance will be asked any more.",
       "fields": {}
+    },
+    "handoverSupervision": {
+      "eyebrow": "Relay point",
+      "title": "Handover supervision",
+      "description": "Handover codes entered wrong too often, and the journal of every check. You never see a code.",
+      "tabs": {
+        "alerts": "Alerts",
+        "journal": "Journal"
+      },
+      "neverCodeTitle": "No code is shown",
+      "neverCode": "The administration sees the number of failures, the person and the time; never the code typed nor the expected code.",
+      "notBlocked": "Not blocked",
+      "steps": {
+        "PICKUP": "Pickup",
+        "DELIVERY": "Delivery",
+        "RELAY_DEPOSIT": "Relay deposit",
+        "RELAY_EXIT": "Relay exit",
+        "RELAY_RETRIEVAL": "Relay retrieval"
+      },
+      "outcomes": {
+        "OK": "Right code",
+        "WRONG_CODE": "Wrong code",
+        "BLOCKED": "Step blocked"
+      },
+      "cols": {
+        "step": "Step",
+        "delivery": "Delivery",
+        "failures": "Failures in a row",
+        "cumulative": "Total failures",
+        "blockedUntil": "Blocked until",
+        "lastFailure": "Last failure",
+        "alertedAt": "Alerted on",
+        "when": "Date",
+        "outcome": "Result",
+        "person": "Person"
+      },
+      "filters": {
+        "all": "All",
+        "from": "From",
+        "to": "Until"
+      },
+      "alerts": {
+        "detail": "Handover alert",
+        "empty": "No alert: no code has reached the failure threshold."
+      },
+      "journal": {
+        "detail": "Code check",
+        "empty": "No check for these filters."
+      },
+      "actions": {
+        "unblock": "Unblock",
+        "unblockTitle": "Unblock this step",
+        "unblockText": "The series counter goes back to zero and the person can enter the code again. The reason is written to the journal.",
+        "unblockConfirm": "Unblock the step",
+        "unblockDone": "Step unblocked.",
+        "notFound": "No failure is recorded for this step."
+      }
+    },
+    "relayOverrides": {
+      "eyebrow": "Relay point",
+      "title": "Relay overrides",
+      "description": "Decisions of a relay's staff that go against a rule: relay closed or full.",
+      "note": "Every override is recorded with its author and reason; it can never be edited.",
+      "detail": "Override",
+      "empty": "No override recorded.",
+      "kind": {
+        "CLOSED": "Relay closed",
+        "FULL": "Relay full"
+      },
+      "operation": {
+        "DEPOSIT": "Deposit",
+        "WITHDRAWAL": "Withdrawal"
+      },
+      "cols": {
+        "when": "Date",
+        "kind": "Rule bypassed",
+        "operation": "Operation",
+        "relay": "Relay",
+        "by": "Author",
+        "reason": "Reason"
+      }
     }
   }
 }

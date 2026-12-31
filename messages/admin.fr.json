@@ -70,7 +70,9 @@
       "marketRules": "Règles du Market",
       "moneyRules": "Règles d’argent",
       "compliance": "Conformité",
-      "terms": "Conditions d’utilisation"
+      "terms": "Conditions d’utilisation",
+      "relayOverrides": "Dérogations des relais",
+      "handoverSupervision": "Supervision des remises"
     },
     "common": {
       "all": "Tous",
@@ -3616,6 +3618,87 @@
       "confirmClear": "Ne plus rien exiger ?",
       "confirmClearText": "Plus aucune acceptation ne sera demandée.",
       "fields": {}
+    },
+    "handoverSupervision": {
+      "eyebrow": "Point relais",
+      "title": "Supervision des remises",
+      "description": "Les codes de remise saisis faux trop souvent, et le journal de chaque vérification. Vous ne voyez jamais un code.",
+      "tabs": {
+        "alerts": "Alertes",
+        "journal": "Journal"
+      },
+      "neverCodeTitle": "Aucun code n’est affiché",
+      "neverCode": "L’administration voit le nombre d’échecs, la personne et l’heure ; jamais le code saisi ni le code attendu.",
+      "notBlocked": "Non bloquée",
+      "steps": {
+        "PICKUP": "Collecte",
+        "DELIVERY": "Livraison",
+        "RELAY_DEPOSIT": "Dépôt au relais",
+        "RELAY_EXIT": "Sortie du relais",
+        "RELAY_RETRIEVAL": "Retrait au relais"
+      },
+      "outcomes": {
+        "OK": "Code bon",
+        "WRONG_CODE": "Code faux",
+        "BLOCKED": "Étape bloquée"
+      },
+      "cols": {
+        "step": "Étape",
+        "delivery": "Livraison",
+        "failures": "Échecs de suite",
+        "cumulative": "Échecs cumulés",
+        "blockedUntil": "Bloquée jusqu’à",
+        "lastFailure": "Dernier échec",
+        "alertedAt": "Alerte le",
+        "when": "Date",
+        "outcome": "Résultat",
+        "person": "Personne"
+      },
+      "filters": {
+        "all": "Toutes",
+        "from": "Depuis le",
+        "to": "Jusqu’au"
+      },
+      "alerts": {
+        "detail": "Alerte de remise",
+        "empty": "Aucune alerte : aucun code n’a atteint le seuil d’échecs."
+      },
+      "journal": {
+        "detail": "Vérification d’un code",
+        "empty": "Aucune vérification pour ces filtres."
+      },
+      "actions": {
+        "unblock": "Débloquer",
+        "unblockTitle": "Débloquer cette étape",
+        "unblockText": "Le compteur de la série repasse à zéro et la personne peut saisir le code de nouveau. Le motif est inscrit au journal.",
+        "unblockConfirm": "Débloquer l’étape",
+        "unblockDone": "Étape débloquée.",
+        "notFound": "Aucun échec n’est enregistré pour cette étape."
+      }
+    },
+    "relayOverrides": {
+      "eyebrow": "Point relais",
+      "title": "Dérogations des relais",
+      "description": "Les décisions du personnel d’un relais qui sortent de la règle : relais fermé ou plein.",
+      "note": "Chaque dérogation est inscrite avec son auteur et son motif ; elle n’est jamais modifiable.",
+      "detail": "Dérogation",
+      "empty": "Aucune dérogation enregistrée.",
+      "kind": {
+        "CLOSED": "Relais fermé",
+        "FULL": "Relais plein"
+      },
+      "operation": {
+        "DEPOSIT": "Dépôt",
+        "WITHDRAWAL": "Retrait"
+      },
+      "cols": {
+        "when": "Date",
+        "kind": "Règle contournée",
+        "operation": "Opération",
+        "relay": "Relais",
+        "by": "Auteur",
+        "reason": "Motif"
+      }
     }
   }
 }

@@ -86,6 +86,8 @@ export const NAV: NavGroup[] = [
     items: [
       { key: 'relayPoints', href: '/admin/relay-points', icon: Store },
       { key: 'relayHubs', href: '/admin/relay-hubs', icon: Warehouse },
+      { key: 'relayOverrides', href: '/admin/relay-overrides', icon: ClipboardCheck },
+      { key: 'handoverSupervision', href: '/admin/handover-supervision', icon: KeyRound },
     ],
   },
   {
