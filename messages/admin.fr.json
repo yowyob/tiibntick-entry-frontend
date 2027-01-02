@@ -1520,7 +1520,15 @@
         "smsFallback": "SMS seulement si WhatsApp échoue",
         "withoutAddress": "Sans adresse : canal interne",
         "overridden": "Personnalisé",
-        "dedupe": "Une même notification n'est pas renvoyée avant {seconds} secondes."
+        "dedupe": "Une même notification n'est pas renvoyée avant {seconds} secondes.",
+        "sender": {
+          "title": "Expéditeur des notifications",
+          "ACCEPTED": "Le Kernel accepte le Core comme expéditeur de plateforme : les messages partent par la route de plateforme, signés « Administration Yowyob ».",
+          "REFUSED": "Le Kernel refuse encore la route de plateforme : les messages partent par le compte de service. Nouvel essai automatique vers {retryAt}. Il faut que le Kernel liste l'identifiant du Core dans ses expéditeurs de plateforme.",
+          "ON_REFUSED": "Le mode est forcé sur la route de plateforme et le Kernel la refuse : les messages ne partent pas.",
+          "UNKNOWN": "Aucun envoi n'a encore eu lieu depuis le démarrage : l'état sera connu au premier message. La bascule vers la route de plateforme est automatique.",
+          "OFF": "La route de plateforme est désactivée : les messages partent par le compte de service."
+        }
       },
       "probe": {
         "title": "Tester la remise",
@@ -1531,7 +1539,7 @@
         "channels": "Canaux (facultatif)",
         "channelsHint": "Séparés par des virgules. Vide : les canaux prévus.",
         "matrix": "Tester tous les canaux",
-        "matrixHint": "Envoie un test sur chaque canal disponible.",
+        "matrixHint": "Envoie 7 courriels de test par des chemins différents, dont la route de plateforme, et affiche la réponse du Kernel pour chacun. Indiquez une adresse que vous lisez.",
         "run": "Lancer le test",
         "result": "Résultat"
       },

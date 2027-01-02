@@ -1520,7 +1520,15 @@
         "smsFallback": "SMS only if WhatsApp fails",
         "withoutAddress": "No address: in-app channel",
         "overridden": "Customised",
-        "dedupe": "The same notification is not sent again within {seconds} seconds."
+        "dedupe": "The same notification is not sent again within {seconds} seconds.",
+        "sender": {
+          "title": "Notification sender",
+          "ACCEPTED": "The Kernel accepts the Core as a platform sender: messages go through the platform route, signed \"Administration Yowyob\".",
+          "REFUSED": "The Kernel still refuses the platform route: messages go through the service account. Automatic retry around {retryAt}. The Kernel must list the Core's client id among its platform senders.",
+          "ON_REFUSED": "The mode is forced to the platform route and the Kernel refuses it: messages are not sent.",
+          "UNKNOWN": "Nothing has been sent since the start-up: the state will be known at the first message. The switch to the platform route is automatic.",
+          "OFF": "The platform route is disabled: messages go through the service account."
+        }
       },
       "probe": {
         "title": "Test delivery",
@@ -1531,7 +1539,7 @@
         "channels": "Channels (optional)",
         "channelsHint": "Comma-separated. Empty: the planned channels.",
         "matrix": "Test every channel",
-        "matrixHint": "Sends a test on each available channel.",
+        "matrixHint": "Sends 7 test e-mails by different paths, including the platform route, and shows the Kernel's answer for each. Give an address you can read.",
         "run": "Run the test",
         "result": "Result"
       },

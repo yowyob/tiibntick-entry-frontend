@@ -19,7 +19,7 @@ import { useToast } from '../ui/Toast'
 type Row = Record<string, any>
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-function Plan() {
+export function Plan() {
   const t = useTranslations('admin.notifications.plan')
   const q = useQuery(async () => unwrap<Row>(await get('/api/v1/admin/notifications/channel-plan')), [])
   if (!q.data) return <AsyncBlock query={q} skeleton={<SkeletonLines lines={7} />}>{() => null}</AsyncBlock>
@@ -49,7 +49,24 @@ function Plan() {
         </tbody>
       </table>
       <p className="border-t border-adm-hair px-5 py-3 text-[12.5px] text-adm-faint">{t('dedupe', { seconds: q.data?.dedupeSeconds ?? 0 })}</p>
+      {q.data?.platformSender && <PlatformSender value={q.data.platformSender as Row} />}
     </Panel>
+  )
+}
+
+/** D-429: how messages reach the Kernel: as the platform backend (accepted), by the service account (refused), or not known yet. */
+function PlatformSender({ value }: { value: Row }) {
+  const t = useTranslations('admin.notifications.plan.sender')
+  const mode = String(value.mode ?? '')
+  const state = String(value.state ?? 'UNKNOWN')
+  const tone = state === 'ACCEPTED' ? 'ok' : state === 'REFUSED' ? 'warn' : 'info'
+  const key = mode === 'OFF' ? 'OFF' : mode === 'ON' && state === 'REFUSED' ? 'ON_REFUSED' : state
+  return (
+    <div className="border-t border-adm-hair px-5 py-4">
+      <Notice tone={mode === 'OFF' ? 'info' : tone} title={t('title')}>
+        {t(key, { retryAt: value.retryAt ? new Date(String(value.retryAt)).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }) : '' })}
+      </Notice>
+    </div>
   )
 }
 
