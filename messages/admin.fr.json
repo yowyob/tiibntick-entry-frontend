@@ -1007,7 +1007,21 @@
         "found": "Portefeuille trouvé",
         "notFound": "Portefeuille introuvable",
         "missingTitle": "Portefeuille non configuré",
-        "missingText": "Aucun portefeuille n'est associé à la plateforme. Renseignez l'identifiant côté Core :"
+        "missingText": "Aucun portefeuille n'est associé à la plateforme : tant qu'il en manque un, tout paiement de livraison est refusé. Définissez-le ci-dessous.",
+      "source": {"configured": "Défini par l’environnement du serveur", "chosen": "Choisi par un administrateur"},
+      "choose": {
+        "title": "Définir le portefeuille de la plateforme",
+        "text": "La part de la plateforme sur chaque paiement de livraison est versée au portefeuille Kernel du compte avec lequel vous êtes connecté. S’il n’en a pas encore, il est créé.",
+        "set": "Utiliser mon portefeuille",
+        "setTitle": "Utiliser votre portefeuille comme portefeuille de la plateforme ?",
+        "replace": "Remplacer par mon portefeuille",
+        "replaceTitle": "Remplacer le portefeuille de la plateforme ?",
+        "confirmText": "Le portefeuille du compte connecté recevra désormais la part de la plateforme. Le choix est écrit au journal des actions d’administrateur.",
+        "replaceWarning": "Les prochains paiements iront vers votre portefeuille. Les paiements déjà faits ne sont pas déplacés.",
+        "fixedTitle": "Portefeuille fixé par le serveur",
+        "fixedText": "L’identifiant est réglé dans l’environnement du Core (TNT_PAYMENTS_PLATFORM_WALLET_ID) et il l’emporte sur tout choix fait ici. Retirez-le côté serveur pour en choisir un autre.",
+        "done": "Le portefeuille de la plateforme est défini."
+      }
       },
       "debts": {
         "detail": "Dette",

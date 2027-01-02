@@ -10,10 +10,12 @@ import { useQuery } from '@/lib/admin/client/use-query'
 import ResourceList, { useStatusOptions } from '../ResourceList'
 import type { ActionDef, FilterDef } from '../ResourceList'
 import Button from '../ui/Button'
+import ConfirmDialog from '../ui/ConfirmDialog'
 import { Notice, PageHeader, Panel } from '../ui/Layout'
 import { Id } from '../ui/Misc'
 import { Status } from '../ui/Status'
 import Tabs from '../ui/Tabs'
+import { useToast } from '../ui/Toast'
 import { CashClosures, Reconciliation, Statements, UnpaidSettlements } from './MoneyBoard'
 
 type Row = Record<string, any>
@@ -49,11 +51,15 @@ function Escrows() {
   )
 }
 
-function PlatformWallet() {
+export function PlatformWallet() {
   const t = useTranslations('admin.money.wallet')
   const locale = useLocale()
+  const toast = useToast()
+  const [confirm, setConfirm] = useState(false)
   const q = useQuery(async () => unwrap<Row>(await get('/api/v1/admin/payments/platform-wallet')), [])
   const w = q.data
+  // Un identifiant réglé dans l'environnement du serveur l'emporte toujours : le Core refuse alors tout choix (409).
+  const fixedByServer = w?.source === 'CONFIGURED'
   return (
     <Panel title={t('title')} description={t('description')} actions={<Button size="sm" variant="ghost" onClick={q.reload}>{t('refresh')}</Button>}>
       {!w ? (
@@ -68,6 +74,7 @@ function PlatformWallet() {
             <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-adm-faint">{t('wallet')}</p>
             <p className="mt-3"><Id value={w.walletId} full className="break-all" /></p>
             <p className="mt-2 text-[12.5px] text-adm-faint">{w.ownerType}</p>
+            <p className="mt-2 text-[12.5px] text-adm-mute">{t(`source.${w.source === 'CONFIGURED' ? 'configured' : 'chosen'}`)}</p>
           </div>
           <div>
             <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-adm-faint">{t('state')}</p>
@@ -80,10 +87,43 @@ function PlatformWallet() {
         </div>
       ) : (
         <Notice tone="warn" title={t('missingTitle')}>
-          {w?.hint ?? t('missingText')}
-          <p className="mt-2 font-adm-mono text-[12.5px] text-adm-ink">TNT_PAYMENTS_PLATFORM_WALLET_ID=</p>
+          {t('missingText')}
         </Notice>
       )}
+      {w && (
+        <div className="mt-8 border-t border-adm-line pt-6">
+          <h3 className="text-[14px] font-semibold text-adm-ink">{t('choose.title')}</h3>
+          <p className="mt-1.5 max-w-[60ch] text-[13px] text-adm-mute">{t('choose.text')}</p>
+          {fixedByServer ? (
+            <div className="mt-4">
+              <Notice tone="info" title={t('choose.fixedTitle')}>{t('choose.fixedText')}</Notice>
+            </div>
+          ) : (
+            <div className="mt-4">
+              <Button write variant="primary" onClick={() => setConfirm(true)}>
+                {w.configured ? t('choose.replace') : t('choose.set')}
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+      <ConfirmDialog
+        open={confirm}
+        onClose={() => setConfirm(false)}
+        title={w?.configured ? t('choose.replaceTitle') : t('choose.setTitle')}
+        description={t('choose.confirmText')}
+        confirmLabel={w?.configured ? t('choose.replace') : t('choose.set')}
+        reason="none"
+        onConfirm={async () => {
+          await post('/api/v1/admin/payments/platform-wallet')
+        }}
+        onDone={() => {
+          toast.success(t('choose.done'))
+          q.reload()
+        }}
+      >
+        {w?.configured && <Notice tone="warn">{t('choose.replaceWarning')}</Notice>}
+      </ConfirmDialog>
     </Panel>
   )
 }

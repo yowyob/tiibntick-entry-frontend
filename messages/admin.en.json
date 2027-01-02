@@ -1007,7 +1007,21 @@
         "found": "Wallet found",
         "notFound": "Wallet not found",
         "missingTitle": "Wallet not configured",
-        "missingText": "No wallet is linked to the platform. Set the identifier on the Core:"
+        "missingText": "No wallet is linked to the platform: until there is one, every delivery payment is refused. Set it below.",
+      "source": {"configured": "Set by the server environment", "chosen": "Chosen by an administrator"},
+      "choose": {
+        "title": "Set the platform wallet",
+        "text": "The platform's share of every delivery payment goes to the Kernel wallet of the account you are signed in with. If it has none yet, one is created.",
+        "set": "Use my wallet",
+        "setTitle": "Use your wallet as the platform wallet?",
+        "replace": "Replace with my wallet",
+        "replaceTitle": "Replace the platform wallet?",
+        "confirmText": "The signed-in account's wallet will now receive the platform share. The choice is written to the administrator action journal.",
+        "replaceWarning": "Upcoming payments will go to your wallet. Payments already made are not moved.",
+        "fixedTitle": "Wallet fixed by the server",
+        "fixedText": "The identifier is set in the Core environment (TNT_PAYMENTS_PLATFORM_WALLET_ID) and takes precedence over any choice made here. Remove it on the server to pick another.",
+        "done": "The platform wallet is set."
+      }
       },
       "debts": {
         "detail": "Debt",
